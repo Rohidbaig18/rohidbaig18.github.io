@@ -26,8 +26,8 @@ function Portrait() {
           <img
             src={p.photo}
             alt={p.photoAlt}
-            width="900"
-            height="1100"
+            width="960"
+            height="1200"
             fetchPriority="high"
             className="h-full w-full object-cover grayscale-[15%] transition duration-700 group-hover:scale-[1.04] group-hover:grayscale-0"
           />

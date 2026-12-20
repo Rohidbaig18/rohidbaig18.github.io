@@ -23,7 +23,7 @@ export const personalInfo = {
   // Put your portrait in /public/images/ (e.g. rohid.jpg, ideally
   // 900×1100 or larger, portrait orientation) and set the path here (relative, e.g. 'images/rohid.jpg').
   // While this is '', a styled placeholder is shown instead.
-  photo: '', // e.g. 'images/rohid.jpg'  (no leading slash)
+  photo: 'images/rohid.webp',
   photoAlt: 'Portrait of Rohid Baig, freelance web developer',
 
   // ── CONTACT ────────────────────────────────────────────────
