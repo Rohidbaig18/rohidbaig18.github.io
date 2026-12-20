@@ -27,11 +27,9 @@ export const personalInfo = {
   photoAlt: 'Portrait of Rohid Baig, freelance web developer',
 
   // ── CONTACT ────────────────────────────────────────────────
-  // [ADD MY EMAIL]
-  email: '', // e.g. 'hello@yourdomain.com'
-  // [ADD MY NUMBER] — international format, digits only, no + or spaces.
-  // Example for an Indian number: '919876543210'
-  whatsapp: '',
+  email: 'rohidbaiggvl2000@gmail.com',
+  // International format, digits only, no + or spaces (91 = India).
+  whatsapp: '917416147720',
   // Pre-filled text for the WhatsApp chat.
   whatsappMessage: "Hi Rohid, I saw your portfolio and I'd like to talk about a website for my business.",
 

@@ -105,7 +105,7 @@ export default function Contact() {
               {[
                 [User, 'Name', p.name],
                 [Mail, 'Email', p.email || 'Not added yet'],
-                [WhatsappIcon, 'WhatsApp', p.whatsapp ? `+${p.whatsapp}` : 'Not added yet'],
+                [WhatsappIcon, 'WhatsApp', p.whatsapp ? `+${p.whatsapp}`.replace(/^\+(\d{2})(\d{5})(\d{5})$/, "+$1 $2 $3") : 'Not added yet'],
                 [MapPin, 'Location', p.country],
               ].map(([Icon, k, v]) => (
                 <div key={k} className="flex items-center gap-4 p-5">
