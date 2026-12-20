@@ -1,368 +1,465 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>Spice Route Kitchen | Traditional Indian cuisine</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../_engine/engine.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Spice Route Kitchen | Regional Indian dining</title>
+<meta name="description" content="Spice Route Kitchen: regional Indian cooking from Punjab to Kerala, slow-cooked curries, tandoor and a chef's tasting journey. Concept demo website.">
+<meta name="theme-color" content="#140a09">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_premium/common.css">
+<!-- data-handbuilt: this demo is hand-built; scripts/build-demos.mjs leaves it alone -->
+<style>
+:root { --bg:#140a09; --surface:#1e1110; --ink:#f4e9d8; --muted:#bba98f; --line:#3a2620; --accent:#d9a441; --accent-ink:#1a0e08; --red:#8e1f1b; --radius:6px; --btn-r:2px; --display:"Cormorant Garamond"; --body:"Jost"; }
+body { background-image: radial-gradient(ellipse at 50% -10%, #3a1512 0%, transparent 55%); }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.005em; }
+em { font-style: italic; color: var(--accent); font-weight: 500; }
+.eyebrow { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 14px; }
+.eyebrow::before, .eyebrow.c::after { content: ""; width: 34px; height: 1px; background: currentColor; }
+.orn { display: block; margin: 0 auto; width: 120px; color: var(--accent); }
+.btn { letter-spacing: .14em; text-transform: uppercase; font-size: 13px; font-weight: 500; }
+.btn-o { border-color: color-mix(in srgb, var(--accent) 60%, transparent); color: var(--accent); }
+.d-ribbon { background: #000; }
+
+/* header */
+.hdr { position: fixed; top: 34px; left: 0; right: 0; z-index: 50; transition: background .4s, top .3s, border-color .4s; border-bottom: 1px solid transparent; }
+.hdr.scrolled { background: rgba(20,10,9,.92); backdrop-filter: blur(12px); border-color: var(--line); top: 0; }
+.hdr .wrap { height: 84px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; }
+.hdr nav { display: flex; gap: 30px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+.hdr nav a { color: var(--muted); transition: color .2s; } .hdr nav a:hover { color: var(--accent); }
+.hdr nav.r { justify-content: flex-end; align-items: center; }
+.logo { text-align: center; line-height: 1; }
+.logo b { display: block; font-family: var(--display); font-size: 28px; font-weight: 600; letter-spacing: .04em; }
+.logo small { font-size: 10px; letter-spacing: .5em; color: var(--accent); text-transform: uppercase; }
+
+/* hero */
+.hero { min-height: 100svh; display: grid; align-items: center; position: relative; overflow: hidden; padding: 160px 0 80px; }
+.hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; position: relative; z-index: 2; }
+.hero h1 { font-size: clamp(56px, 8vw, 118px); line-height: .92; margin: 26px 0; }
+.hero h1 span { display: block; overflow: hidden; }
+.hero h1 span i { display: block; font-style: normal; transform: translateY(105%); animation: up 1.1s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 120ms + 200ms); }
+.hero h1 em i { font-style: italic; }
+@keyframes up { to { transform: none; } }
+.hero p.lead { color: var(--muted); font-size: 18px; max-width: 480px; font-weight: 300; }
+.hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 38px; }
+.mandala { position: absolute; width: 1100px; height: 1100px; right: -300px; top: 50%; margin-top: -550px; color: var(--accent); opacity: .09; animation: turn 160s linear infinite; z-index: 1; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.hero-art { position: relative; aspect-ratio: 1; width: 100%; max-width: 580px; justify-self: center; }
+.hero-art .ring { position: absolute; inset: -4%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 50%; }
+.hero-art .ring.b { inset: -10%; border-style: dashed; opacity: .4; animation: turn 90s linear infinite reverse; }
+.hero-art .dish { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(48%); box-shadow: 0 60px 120px -40px #000; }
+.hero-art .dish svg { width: 100%; height: 100%; }
+.steam { position: absolute; left: 50%; top: -6%; width: 160px; margin-left: -80px; height: 140px; pointer-events: none; }
+.steam i { position: absolute; bottom: 0; width: 14px; height: 90px; border-radius: 50%; background: linear-gradient(transparent, rgba(255,240,220,.18), transparent); filter: blur(6px); animation: steam 4.5s ease-in infinite; }
+.steam i:nth-child(1) { left: 40px; } .steam i:nth-child(2) { left: 74px; animation-delay: 1.5s; } .steam i:nth-child(3) { left: 108px; animation-delay: 3s; }
+@keyframes steam { 0% { transform: translateY(40px) scaleX(1); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-80px) scaleX(2.4); opacity: 0; } }
+.badge { position: absolute; right: 2%; bottom: 6%; width: 132px; height: 132px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; text-align: center; font-family: var(--display); line-height: 1; }
+.badge b { font-size: 40px; display: block; } .badge small { font-family: var(--body); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.badge svg { position: absolute; inset: 0; animation: turn 24s linear infinite; }
+.scroll-cue { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); display: grid; justify-items: center; gap: 10px; z-index: 2; }
+.scroll-cue::after { content: ""; width: 1px; height: 44px; background: linear-gradient(var(--accent), transparent); animation: cue 2s infinite; }
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+.sec { padding: 130px 0; position: relative; }
+.center { text-align: center; }
+.title { font-size: clamp(42px, 5.6vw, 76px); line-height: 1; margin-top: 18px; }
+.sub { color: var(--muted); max-width: 580px; margin: 22px auto 0; font-weight: 300; font-size: 17px; }
+
+/* philosophy */
+.phil .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+.phil .q { font-family: var(--display); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.2; font-style: italic; }
+.phil .q::before { content: "“"; display: block; font-size: 120px; line-height: .6; color: var(--accent); font-style: normal; }
+.phil p.b { color: var(--muted); margin-top: 24px; font-weight: 300; font-size: 17px; }
+.chef { display: flex; gap: 16px; align-items: center; margin-top: 28px; }
+.chef .av { width: 58px; height: 58px; border-radius: 50%; overflow: hidden; border: 1px solid var(--accent); }
+.chef b { font-family: var(--display); font-size: 22px; display: block; } .chef small { color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.nums { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.nums div { background: var(--bg); padding: 34px 28px; }
+.nums b { font-family: var(--display); font-size: 64px; color: var(--accent); line-height: 1; display: block; font-weight: 600; }
+.nums span { color: var(--muted); font-size: 14px; letter-spacing: .08em; }
+
+/* journey */
+.journey { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.jgrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 60px; align-items: center; margin-top: 60px; }
+.map { position: relative; }
+.map svg { width: 100%; height: auto; }
+.map .pin { cursor: pointer; }
+.map .pin circle.p { fill: var(--bg); stroke: var(--accent); stroke-width: 2; transition: r .3s, fill .3s; }
+.map .pin.on circle.p { fill: var(--accent); }
+.map .pin circle.h { fill: var(--accent); opacity: 0; }
+.map .pin.on circle.h { animation: ping 1.8s infinite; }
+@keyframes ping { 0% { r: 8; opacity: .6; } 100% { r: 30; opacity: 0; } }
+.map .pin text { fill: var(--muted); font: 500 11px var(--body); letter-spacing: .14em; text-transform: uppercase; }
+.map .pin.on text { fill: var(--accent); }
+.route { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 4 6; opacity: .6; }
+.region { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; min-height: 420px; }
+.region .art { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); }
+.region .art svg { width: 100%; height: 100%; }
+.region .txt > * { animation: fadeUp .6s both; } .region .txt > *:nth-child(2) { animation-delay: .08s; } .region .txt > *:nth-child(3) { animation-delay: .16s; } .region .txt > *:nth-child(4) { animation-delay: .24s; }
+.region .art { animation: zoomIn .7s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
+@keyframes zoomIn { from { opacity: 0; transform: scale(.92) rotate(-8deg); } }
+.region h3 { font-size: 44px; margin: 10px 0 12px; }
+.region p { color: var(--muted); font-weight: 300; }
+.region .dl { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
+.region .dl b { font-family: var(--display); font-size: 28px; color: var(--accent); }
+.jtabs { display: flex; gap: 8px; justify-content: center; margin-top: 36px; flex-wrap: wrap; }
+.jtabs button { background: none; border: 1px solid var(--line); color: var(--muted); min-height: 42px; padding: 0 18px; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; border-radius: 2px; }
+.jtabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+/* menu */
+.mtabs { display: flex; justify-content: center; gap: 4px; margin: 50px 0 40px; flex-wrap: wrap; }
+.mtabs button { background: none; border: 0; color: var(--muted); font-family: var(--display); font-size: 26px; padding: 6px 18px; position: relative; }
+.mtabs button[aria-selected="true"] { color: var(--ink); }
+.mtabs button[aria-selected="true"]::after { content: "◆"; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); font-size: 9px; color: var(--accent); }
+.mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 70px; }
+.md { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; align-items: baseline; padding: 18px 0; animation: fadeUp .5s both; }
+.md h4 { font-family: var(--display); font-size: 24px; font-weight: 600; }
+.md .dots { border-bottom: 1px dotted color-mix(in srgb, var(--accent) 45%, transparent); transform: translateY(-6px); }
+.md .pr { font-family: var(--display); font-size: 22px; color: var(--accent); }
+.md p { grid-column: 1 / -1; color: var(--muted); font-size: 14.5px; font-weight: 300; display: flex; justify-content: space-between; gap: 14px; align-items: center; }
+.heat { color: #e0542f; letter-spacing: 2px; font-size: 12px; white-space: nowrap; }
+.mini { background: none; border: 1px solid var(--line); color: var(--ink); min-height: 32px; padding: 0 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-radius: 2px; white-space: nowrap; transition: border-color .2s, color .2s; }
+.mini:hover { border-color: var(--accent); color: var(--accent); }
+
+/* spice library */
+.spices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 60px; }
+.flip { perspective: 1200px; aspect-ratio: 3/4; cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+.flip .inner { position: relative; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.3,.7,.2,1); transform-style: preserve-3d; }
+.flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
+@media (hover: hover) { .flip:hover .inner { transform: rotateY(180deg); } }
+.flip .f, .flip .b { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--line); overflow: hidden; border-radius: var(--radius); }
+.flip .f svg { width: 100%; height: 100%; }
+.flip .f .lbl { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 20px 18px; background: linear-gradient(transparent, rgba(10,5,4,.92)); }
+.flip .f .lbl b { font-family: var(--display); font-size: 28px; display: block; color: var(--ink); }
+.flip .f .lbl small { color: var(--accent); letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
+.flip .b { transform: rotateY(180deg); background: var(--surface); padding: 26px 22px; display: grid; align-content: center; gap: 12px; color: var(--ink); }
+.flip .b h4 { font-family: var(--display); font-size: 30px; color: var(--accent); }
+.flip .b p { color: var(--muted); font-size: 14.5px; font-weight: 300; }
+.flip .b small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 12px; }
+
+/* tasting builder */
+.taste { background: linear-gradient(180deg, #2a0f0d, var(--bg)); border-top: 1px solid var(--line); }
+.tgrid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; margin-top: 60px; align-items: start; }
+.course { border-top: 1px solid var(--line); padding: 26px 0; }
+.course h4 { font-family: var(--body); font-size: 12px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; font-weight: 500; }
+.course h4 span { color: var(--muted); }
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.opt { text-align: left; background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; color: var(--ink); display: grid; gap: 4px; transition: border-color .2s, background .2s; }
+.opt b { font-family: var(--display); font-size: 21px; font-weight: 600; line-height: 1.1; } .opt small { color: var(--muted); font-size: 13px; }
+.opt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.opt[aria-pressed="true"] b::after { content: " ✓"; color: var(--accent); font-family: var(--body); font-size: 15px; }
+.ticket { position: sticky; top: 110px; background: #f4e9d8; color: #24130d; padding: 34px 30px; border-radius: var(--radius); box-shadow: 0 40px 80px -30px #000; }
+.ticket::before, .ticket::after { content: ""; position: absolute; left: 0; right: 0; height: 12px; background: radial-gradient(circle at 8px -2px, transparent 8px, #f4e9d8 8.5px) 0 0 / 16px 12px repeat-x; }
+.ticket::before { top: -11px; transform: scaleY(-1); } .ticket::after { bottom: -11px; }
+.ticket h3 { font-size: 34px; text-align: center; } .ticket .s { text-align: center; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #8e1f1b; }
+.ticket ol { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 12px; counter-reset: c; }
+.ticket li { display: grid; grid-template-columns: 26px 1fr; font-size: 15px; counter-increment: c; }
+.ticket li::before { content: counter(c, upper-roman) "."; font-family: var(--display); color: #8e1f1b; font-weight: 700; }
+.ticket li.empty { color: #9a8670; font-style: italic; }
+.ticket .pair { display: flex; align-items: center; gap: 10px; font-size: 14px; border-top: 1px dashed #c9b597; padding-top: 16px; cursor: pointer; }
+.ticket .pair input { width: 18px; height: 18px; accent-color: #8e1f1b; }
+.ticket .tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px dashed #c9b597; margin-top: 16px; padding-top: 16px; }
+.ticket .tot b { font-family: var(--display); font-size: 40px; }
+.ticket .btn { width: 100%; margin-top: 18px; background: #24130d; color: #f4e9d8; }
+.ticket .form-note { background: #ead9bf; color: #24130d; }
+
+/* gallery strip */
+.strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 14px; height: 440px; margin-top: 60px; }
+.strip > div { overflow: hidden; border-radius: var(--radius); position: relative; transition: flex .5s; }
+.strip > div:nth-child(2) { margin-top: 50px; } .strip > div:nth-child(3) { margin-bottom: 50px; }
+.strip svg { width: 100%; height: 100%; transition: transform 1s; } .strip > div:hover svg { transform: scale(1.08); }
+.strip > div::after { content: attr(data-caption); position: absolute; left: 16px; bottom: 14px; font-family: var(--display); font-size: 20px; font-style: italic; text-shadow: 0 2px 10px #000; }
+
+/* reserve */
+.res .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
+.panel { border: 1px solid var(--line); background: var(--surface); padding: 34px; border-radius: var(--radius); }
+.res .bk-day { border-color: var(--line); color: var(--ink); }
+.res .bk-day[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.res .bk-slot, .res .bk-party { border-color: var(--line); }
+.occ { display: flex; gap: 8px; flex-wrap: wrap; }
+.occ label { cursor: pointer; } .occ input { position: absolute; opacity: 0; }
+.occ span { display: inline-block; border: 1px solid var(--line); padding: 8px 14px; font-size: 13px; border-radius: 2px; }
+.occ input:checked + span { border-color: var(--accent); color: var(--accent); }
+.occ input:focus-visible + span { outline: 2px solid var(--accent); }
+.hours { margin-top: 34px; display: grid; gap: 0; }
+.hours div { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding: 14px 0; color: var(--muted); }
+.hours b { color: var(--ink); font-weight: 500; }
+
+.ftr { border-top: 1px solid var(--line); padding: 80px 0 28px; text-align: center; }
+.ftr .logo b { font-size: 40px; }
+.ftr .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin: 50px 0; color: var(--muted); font-size: 15px; }
+.ftr h5 { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; font-weight: 500; }
+.ftr .bot { border-top: 1px solid var(--line); padding-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 1000px) {
+  .hero .wrap, .phil .wrap, .jgrid, .tgrid, .res .wrap { grid-template-columns: 1fr; }
+  .spices { grid-template-columns: repeat(2, 1fr); }
+  .ticket { position: static; }
+  .hero-art { max-width: 420px; }
+}
+@media (max-width: 820px) {
+  .hdr .wrap { grid-template-columns: auto 1fr auto; }
+  .hdr nav.l { display: none; position: fixed; inset: 118px 0 auto 0; background: var(--bg); flex-direction: column; gap: 0; padding: 10px 24px 24px; border-bottom: 1px solid var(--line); }
+  .hdr.scrolled nav.l { top: 84px; }
+  body.nav-open .hdr nav.l { display: flex; } .hdr nav.l a { padding: 16px 0; border-top: 1px solid var(--line); }
+  .hdr nav.r a { display: none; } .nav-toggle { display: block; color: var(--ink); grid-column: 1; grid-row: 1; }
+  .logo { grid-column: 2; text-align: left; } .logo b { font-size: 22px; } .logo small { letter-spacing: .3em; }
+  .sec { padding: 90px 0; }
+  .mgrid { grid-template-columns: 1fr; } .region { grid-template-columns: 1fr; min-height: 0; } .region .art { max-width: 280px; margin: 0 auto; }
+  .opts { grid-template-columns: 1fr; }
+  .strip { grid-template-columns: 1fr 1fr; height: auto; grid-auto-rows: 200px; } .strip > div { margin: 0 !important; }
+  .ftr .cols { grid-template-columns: 1fr; }
+  .mandala { width: 700px; height: 700px; right: -350px; margin-top: -350px; }
+  .badge { width: 104px; height: 104px; } .badge b { font-size: 30px; }
+}
+@media (max-width: 480px) { .spices { grid-template-columns: 1fr 1fr; gap: 10px; } .flip .f .lbl b { font-size: 21px; } .flip .b { padding: 16px 14px; } .flip .b h4 { font-size: 22px; } .flip .b p { font-size: 12.5px; } }
+</style>
 </head>
-<body>
-  <!-- Concept demo for a fictional business, by Rohid Baig.
-       Edit the config below, or replace this whole file with a hand-built site. -->
-  <script>
-    window.DEMO = {
-      "name": "Spice Route Kitchen",
-      "tagline": "Traditional Indian cuisine",
-      "logoMark": "S",
-      "layout": "full",
-      "palette": [
-        "#3a0f14",
-        "#f6e3c3",
-        "#e39b2d",
-        "#b5371f",
-        "#3f7d3a",
-        "#1d0709"
-      ],
-      "theme": {
-        "bg": "#160a0b",
-        "surface": "#22100f",
-        "card": "#22100f",
-        "ink": "#f6ead7",
-        "muted": "#c3ad91",
-        "line": "#3a2320",
-        "accent": "#e8a33a",
-        "accentInk": "#1b0a0c",
-        "heroInk": "#fff",
-        "footerBg": "#0d0506",
-        "footerInk": "#f6ead7",
-        "heroShade": "linear-gradient(180deg, rgba(22,10,11,.55), rgba(22,10,11,.85))"
-      },
-      "fonts": {
-        "display": "Cormorant Garamond",
-        "body": "Karla",
-        "weight": 600,
-        "axes": {
-          "Cormorant Garamond": "ital,wght@0,500;0,600;1,600"
-        }
-      },
-      "nav": [
-        [
-          "Our Story",
-          "about"
-        ],
-        [
-          "Specials",
-          "specials"
-        ],
-        [
-          "Menu",
-          "menu"
-        ],
-        [
-          "Gallery",
-          "gallery"
-        ],
-        [
-          "Reserve",
-          "reserve"
-        ]
-      ],
-      "cta": [
-        "Reserve",
-        "reserve"
-      ],
-      "hero": {
-        "eyebrow": "Recipes from across India",
-        "title": "Every dish tells<br>the story of a <em>region.</em>",
-        "text": "From Awadhi kebabs to Chettinad curries, we bring traditional Indian cooking to your table with a modern touch.",
-        "primary": [
-          "Book a table",
-          "reserve"
-        ],
-        "secondary": [
-          "Explore the menu",
-          "menu"
-        ],
-        "art": [
-          "thali"
-        ]
-      },
-      "sections": [
-        "hero",
-        "intro",
-        "cards",
-        "menu",
-        "gallery",
-        "reserve"
-      ],
-      "intro": {
-        "eyebrow": "Our story",
-        "title": "Slow-cooked, hand-ground, <em>never rushed.</em>",
-        "text": "Our spices are roasted and ground in-house every morning. Gravies simmer for hours, breads come straight from the tandoor, and every recipe is rooted in a home kitchen somewhere in India.",
-        "art": "bowl",
-        "shape": "arch",
-        "stats": [
-          [
-            "12",
-            "Regional cuisines"
-          ],
-          [
-            "30+",
-            "House spice blends"
-          ],
-          [
-            "1 tandoor",
-            "Always fired up"
-          ]
-        ]
-      },
-      "cards": {
-        "id": "specials",
-        "center": true,
-        "eyebrow": "House specials",
-        "title": "Journey through India",
-        "items": [
-          {
-            "art": "bowl",
-            "name": "Chettinad Chicken",
-            "text": "Fiery Tamil Nadu curry with black pepper and kalpasi.",
-            "meta": "South",
-            "price": "₹480"
-          },
-          {
-            "art": "thali",
-            "name": "Royal Rajasthani Thali",
-            "text": "Dal baati churma, gatte ki sabzi, ker sangri and more.",
-            "meta": "West",
-            "price": "₹650"
-          },
-          {
-            "art": "plate",
-            "name": "Galouti Kebab",
-            "text": "Melt-in-the-mouth Awadhi kebabs on saffron paratha.",
-            "meta": "North",
-            "price": "₹520"
-          }
-        ]
-      },
-      "menu": {
-        "center": true,
-        "eyebrow": "À la carte",
-        "title": "The Menu",
-        "groups": [
-          {
-            "name": "From the Tandoor",
-            "items": [
-              [
-                "Paneer Tikka Angaar",
-                "Smoky, spiced cottage cheese",
-                "₹380"
-              ],
-              [
-                "Tandoori Pomfret",
-                "Whole fish, ajwain marinade",
-                "₹620",
-                "Signature"
-              ],
-              [
-                "Murgh Malai Tikka",
-                "Cream, cardamom, cheese",
-                "₹420"
-              ],
-              [
-                "Bharwan Aloo",
-                "Stuffed potatoes, mint chutney",
-                "₹320"
-              ]
-            ]
-          },
-          {
-            "name": "Curries",
-            "items": [
-              [
-                "Dal Spice Route",
-                "Black lentils simmered overnight",
-                "₹340",
-                "Must try"
-              ],
-              [
-                "Laal Maas",
-                "Rajasthani mutton, mathania chilli",
-                "₹560"
-              ],
-              [
-                "Kerala Fish Moilee",
-                "Coconut milk, curry leaves",
-                "₹520"
-              ],
-              [
-                "Paneer Lababdar",
-                "Tomato, butter, fenugreek",
-                "₹390"
-              ]
-            ]
-          },
-          {
-            "name": "Breads & Rice",
-            "items": [
-              [
-                "Garlic Naan",
-                "Butter, coriander",
-                "₹90"
-              ],
-              [
-                "Lachha Paratha",
-                "Flaky, layered",
-                "₹80"
-              ],
-              [
-                "Hyderabadi Dum Biryani",
-                "Chicken or vegetable",
-                "₹460"
-              ],
-              [
-                "Jeera Rice",
-                "Basmati, cumin, ghee",
-                "₹220"
-              ]
-            ]
-          },
-          {
-            "name": "Desserts",
-            "items": [
-              [
-                "Shahi Tukda",
-                "Saffron rabri, fried bread",
-                "₹240"
-              ],
-              [
-                "Kulfi Falooda",
-                "Pistachio kulfi, rose",
-                "₹220"
-              ],
-              [
-                "Gajar Halwa",
-                "Winter special",
-                "₹200",
-                "Seasonal"
-              ],
-              [
-                "Paan Ice Cream",
-                "House made",
-                "₹190"
-              ]
-            ]
-          }
-        ]
-      },
-      "gallery": {
-        "eyebrow": "Atmosphere",
-        "title": "A warm evening awaits",
-        "items": [
-          [
-            "thali",
-            "Thali night"
-          ],
-          [
-            "bowl"
-          ],
-          [
-            "plate"
-          ],
-          [
-            "bread",
-            "Fresh tandoor breads"
-          ],
-          [
-            "bowl"
-          ],
-          [
-            "pattern"
-          ]
-        ]
-      },
-      "reserve": {
-        "eyebrow": "Reservations",
-        "title": "Join us for dinner",
-        "text": "Private dining for up to 24 guests is available on request.",
-        "formTitle": "Reserve your table",
-        "button": "Request reservation",
-        "fields": [
-          [
-            "Name",
-            "text",
-            "Your name"
-          ],
-          [
-            "Phone",
-            "tel",
-            "+91"
-          ],
-          [
-            "Date",
-            "date"
-          ],
-          [
-            "Time",
-            "select",
-            [
-              "12:30 PM",
-              "1:30 PM",
-              "7:00 PM",
-              "8:00 PM",
-              "9:00 PM"
-            ]
-          ],
-          [
-            "Guests",
-            "select",
-            [
-              "2 guests",
-              "3 guests",
-              "4 guests",
-              "5–8 guests",
-              "Large group"
-            ]
-          ],
-          [
-            "Occasion",
-            "select",
-            [
-              "Just dinner",
-              "Birthday",
-              "Anniversary",
-              "Business meal"
-            ]
-          ],
-          [
-            "Notes",
-            "textarea",
-            "Allergies, seating preference…"
-          ]
-        ]
-      },
-      "info": [
-        [
-          "pin",
-          "Address",
-          "27 MG Road, Indiranagar, Bengaluru"
-        ],
-        [
-          "clock",
-          "Hours",
-          "Lunch 12–3:30 PM · Dinner 7–11:30 PM"
-        ],
-        [
-          "phone",
-          "Phone",
-          "+91 00000 00000"
-        ]
-      ]
-    }
-  </script>
-  <script src="../_engine/engine.js"></script>
+<body data-tax="0.05">
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <nav class="l" aria-label="Main"><a href="#journey">Journey</a><a href="#menu">Menu</a><a href="#spices">Spices</a><a href="#tasting">Tasting</a></nav>
+    <a class="logo" href="#top" aria-label="Spice Route Kitchen home"><b>Spice Route</b><small>Kitchen · Est. 2019</small></a>
+    <nav class="r" aria-label="Actions" style="gap:16px">
+      <a href="#reserve">Reserve</a>
+      <button class="cart-btn" style="color:var(--accent)" data-cart-open aria-label="Open your order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-count>0</b></button>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="mandala" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".4" id="md"></g></svg>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Regional Indian kitchen · Hyderabad</span>
+        <h1 aria-label="A journey of flavours, one plate at a time"><span><i style="--i:0">A journey</i></span><span><i style="--i:1">of <em style="font-style:italic">flavours,</em></i></span><span><i style="--i:2;font-size:.6em">one plate at a time.</i></span></h1>
+        <p class="lead">From the tandoors of Punjab to the coconut groves of Kerala. Slow-cooked curries, hand-ground masalas and recipes carried across generations.</p>
+        <div class="ctas"><a class="btn btn-a" href="#reserve">Reserve a table</a><a class="btn btn-o" href="#tasting">Build a tasting menu</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="ring b"></div><div class="ring"></div>
+        <div class="dish" data-art="thali:#2a0f0d:7"></div>
+        <div class="steam"><i></i><i></i><i></i></div>
+        <div class="badge"><svg viewBox="0 0 132 132"><defs><path id="cp" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text font-size="9.5" letter-spacing="3.2" fill="#1a0e08" font-family="Jost"><textPath href="#cp">HAND-GROUND MASALAS · DAILY · </textPath></text></svg><div><b>32</b><small>Spices</small></div></div>
+      </div>
+    </div>
+    <a class="scroll-cue" href="#story">Scroll</a>
+  </section>
+
+  <section class="sec phil" id="story">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow" data-reveal>Our philosophy</span>
+        <p class="q" style="margin-top:26px" data-reveal>Every region of India has its own story. We tell them through the spices, the fire, and the patience of slow cooking.</p>
+        <p class="b" data-reveal>Our masalas are roasted and ground in-house every morning. Curries simmer for hours, breads come straight from the clay tandoor, and every dish is plated in hand-beaten brass.</p>
+        <div class="chef" data-reveal><div class="av" data-art="spice:saffron:#2a0f0d:3"></div><div><b>Head Chef</b><small>Kitchen team of 14</small></div></div>
+      </div>
+      <div class="nums" data-reveal>
+        <div><b data-count="32">0</b><span>Spices ground in-house</span></div>
+        <div><b data-count="6">0</b><span>Regions on the menu</span></div>
+        <div><b data-count="12" data-suffix="h">0</b><span>Dal makhani simmer time</span></div>
+        <div><b data-count="900" data-suffix="°">0</b><span>Tandoor heat (°F)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec journey" id="journey">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow c">The journey</span><h2 class="title">Travel India <em>by taste.</em></h2><p class="sub">Tap a region on the map to discover its signature dish. Each one is cooked the way it is at home.</p></div>
+      <div class="jgrid">
+        <div class="map" id="map"></div>
+        <div class="region" id="region" aria-live="polite"></div>
+      </div>
+      <div class="jtabs" id="jtabs" role="group" aria-label="Regions"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="center"><svg class="orn" viewBox="0 0 120 20" aria-hidden="true"><path d="M0 10h44M76 10h44" stroke="currentColor"/><path d="M60 2l8 8-8 8-8-8z" fill="none" stroke="currentColor"/><circle cx="60" cy="10" r="2" fill="currentColor"/></svg><h2 class="title">The <em>Menu</em></h2><p class="sub">Heat levels are marked with chillies. Every dish can be made milder; just ask.</p></div>
+      <div class="mtabs" role="tablist" id="mtabs"></div>
+      <div class="mgrid" id="mgrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="spices" style="padding-top:40px">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow c">The spice library</span><h2 class="title">Eight spices, <em>endless stories.</em></h2><p class="sub">Hover or tap a card to learn where each spice comes from and how we use it.</p></div>
+      <div class="spices" id="spicegrid"></div>
+    </div>
+  </section>
+
+  <section class="sec taste" id="tasting">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow c">Chef’s tasting journey</span><h2 class="title">Build your own <em>feast.</em></h2><p class="sub">Choose one dish for each course. Your menu card and price update as you go.</p></div>
+      <div class="tgrid">
+        <div id="courses"></div>
+        <aside class="ticket" aria-live="polite">
+          <p class="s">Your tasting menu</p>
+          <h3>Spice Route</h3>
+          <ol id="tlist"></ol>
+          <label class="pair"><input type="checkbox" id="pair"> Add a mocktail pairing (+₹450)</label>
+          <div class="tot"><span>Per guest</span><b id="ttot">₹0</b></div>
+          <button class="btn" id="tbook">Reserve this menu</button>
+          <p class="form-note" hidden role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom:40px">
+    <div class="wrap">
+      <div class="center"><span class="eyebrow c">Gallery</span><h2 class="title">From our <em>kitchen.</em></h2></div>
+      <div class="strip" data-lightbox>
+        <div data-art="biryani:#2a0f0d:11" data-caption="Dum biryani, sealed with dough"></div>
+        <div data-art="kebab:#1e1110:13" data-caption="Off the tandoor"></div>
+        <div data-art="bowl:butter:#1e1110:15" data-caption="Butter chicken"></div>
+        <div data-art="interior:royal:#140a09:4" data-caption="The dining hall"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec res" id="reserve">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Reservations</span>
+        <h2 class="title" style="margin-top:18px">Your table <em>awaits.</em></h2>
+        <p style="color:var(--muted);margin-top:20px;font-weight:300;font-size:17px">Reserve online, or call us for parties larger than 12 and private dining in the Saffron Room.</p>
+        <div class="hours">
+          <div><span>Lunch</span><b>12:00 – 3:30 PM</b></div>
+          <div><span>Dinner</span><b>7:00 – 11:30 PM</b></div>
+          <div><span>Address</span><b>Road No. 36, Jubilee Hills</b></div>
+          <div><span>Phone</span><b>+91 00000 00000</b></div>
+        </div>
+      </div>
+      <div class="panel" data-reveal>
+        <div class="bk" data-booking data-windows="12:00-15:30,19:00-23:30"></div>
+        <div style="margin-top:22px"><h4 style="font-family:var(--body);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;font-weight:700">Occasion (optional)</h4>
+          <div class="occ"><label><input type="radio" name="occ"><span>Birthday</span></label><label><input type="radio" name="occ"><span>Anniversary</span></label><label><input type="radio" name="occ"><span>Business</span></label><label><input type="radio" name="occ"><span>Just dinner</span></label></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Spice Route</b><small>Kitchen</small></a>
+    <div class="cols">
+      <div><h5>Visit</h5>Road No. 36, Jubilee Hills<br>Hyderabad, Telangana</div>
+      <div><h5>Hours</h5>Lunch 12:00 – 3:30 PM<br>Dinner 7:00 – 11:30 PM</div>
+      <div><h5>Private dining</h5>The Saffron Room seats 24<br>Call to plan your event</div>
+    </div>
+    <div class="bot"><span>© <span id="yr"></span> Spice Route Kitchen. Fictional business, concept demo.</span><a href="../../index.html#projects" target="_top">Website by Rohid Baig</a></div>
+  </div>
+</footer>
+
+<script src="../_premium/art.js"></script>
+<script src="../_premium/common.js"></script>
+<script>
+{
+  const { $, $$, esc, fmt } = window.Demo
+  $('#yr').textContent = new Date().getFullYear()
+  const hdr = $('#hdr')
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), { passive: true })
+
+  // mandala
+  let m = ''
+  for (let i = 0; i < 24; i++) m += `<g transform="rotate(${i * 15})"><path d="M0,-20 C10,-40 10,-60 0,-80 C-10,-60 -10,-40 0,-20Z"/><circle cy="-88" r="4"/><path d="M0,-30 C20,-45 22,-62 8,-70"/></g>`
+  for (const r of [14, 20, 50, 82, 96]) m += `<circle r="${r}"/>`
+  $('#md').innerHTML = m
+
+  // journey
+  const R = [
+    { id: 'punjab', name: 'Punjab', x: 118, y: 92, dish: 'Dal Makhani & Tandoori Roti', text: 'Black lentils simmered overnight on the tandoor’s embers with butter and cream. Rich, smoky and endlessly comforting.', price: 380, art: 'bowl:dal:#1e1110:3', spice: 1 },
+    { id: 'lucknow', name: 'Lucknow', x: 196, y: 140, dish: 'Galouti Kebab', text: 'Melt-in-the-mouth minced kebabs from the Awadhi kitchens, spiced with over twenty aromatics and served on saffron paratha.', price: 520, art: 'kebab:#1e1110:9', spice: 1 },
+    { id: 'bengal', name: 'Bengal', x: 290, y: 190, dish: 'Chingri Malai Curry', text: 'Prawns in a silky coconut-milk gravy, gently sweet and tempered with mustard oil and green chilli.', price: 590, art: 'bowl:moilee:#1e1110:6', spice: 1 },
+    { id: 'hyderabad', name: 'Hyderabad', x: 172, y: 262, dish: 'Hyderabadi Dum Biryani', text: 'Fragrant basmati and marinated meat or vegetables layered and slow-cooked under a dough seal, the way the Nizams liked it.', price: 480, art: 'biryani:#1e1110:11', spice: 2 },
+    { id: 'chettinad', name: 'Chettinad', x: 182, y: 352, dish: 'Chettinad Pepper Chicken', text: 'Fiery, aromatic and deeply savoury. Black pepper, star anise and kalpasi roasted and ground fresh for every batch.', price: 460, art: 'bowl:chettinad:#1e1110:2', spice: 3 },
+    { id: 'kerala', name: 'Kerala', x: 150, y: 382, dish: 'Kerala Fish Moilee', text: 'Delicate fish in turmeric-gold coconut milk with curry leaves and ginger. Served with lacy appam.', price: 540, art: 'bowl:moilee:#1e1110:9', spice: 1 },
+  ]
+  const route = R.map((r) => `${r.x},${r.y}`).join(' ')
+  $('#map').innerHTML = `<svg viewBox="0 0 400 440" role="img" aria-label="Map of India with six regions">
+    <path d="M128 40 C150 30 170 46 168 60 C190 64 205 84 215 104 C240 110 270 120 300 140 C330 145 350 160 345 178 C332 186 312 180 305 200 C296 222 275 236 258 250 C240 270 222 290 210 320 C200 350 190 380 172 410 C164 420 154 418 150 404 C140 370 128 340 116 310 C106 284 92 262 80 240 C64 230 48 222 52 204 C70 196 84 190 86 174 C80 150 94 130 104 112 C108 92 110 64 128 40Z" fill="#2a1714" stroke="#5a3a2c" stroke-width="1.2"/>
+    <polyline points="${route}" class="route"/>
+    ${R.map((r) => `<g class="pin" data-r="${r.id}" tabindex="0" role="button" aria-label="${r.name}"><circle class="h" cx="${r.x}" cy="${r.y}" r="8"/><circle class="p" cx="${r.x}" cy="${r.y}" r="7"/><text x="${r.x + (r.x > 240 ? -14 : 14)}" y="${r.y + 4}" text-anchor="${r.x > 240 ? 'end' : 'start'}">${r.name}</text></g>`).join('')}
+  </svg>`
+  $('#jtabs').innerHTML = R.map((r) => `<button data-r="${r.id}" aria-pressed="false">${r.name}</button>`).join('')
+  let cur = 0, auto
+  function showRegion(i) {
+    cur = i
+    const r = R[i]
+    $$('.pin').forEach((p) => p.classList.toggle('on', p.dataset.r === r.id))
+    $$('#jtabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.r === r.id))
+    $('#region').innerHTML = `<div class="art">${window.Art.draw(r.art)}</div>
+      <div class="txt"><span class="eyebrow">${esc(r.name)}</span><h3>${esc(r.dish)}</h3><p>${esc(r.text)}</p>
+      <div class="dl"><b>${fmt(r.price)}</b><span class="heat" aria-label="Spice level ${r.spice} of 3">${'🌶'.repeat(r.spice)}</span><button class="mini" data-add='${esc(JSON.stringify({ id: r.id, name: r.dish, price: r.price }))}'>Add to order</button></div></div>`
+  }
+  const pick = (id) => { clearInterval(auto); showRegion(R.findIndex((r) => r.id === id)) }
+  $('#map').addEventListener('click', (e) => { const p = e.target.closest('.pin'); if (p) pick(p.dataset.r) })
+  $('#map').addEventListener('keydown', (e) => { const p = e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(p.dataset.r) } })
+  $('#jtabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) pick(b.dataset.r) })
+  showRegion(0)
+  const jio = new IntersectionObserver(([e]) => { clearInterval(auto); if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) auto = setInterval(() => showRegion((cur + 1) % R.length), 5000) })
+  jio.observe($('#journey'))
+
+  // menu
+  const M = {
+    'From the Tandoor': [['Paneer Tikka Angaari', 'Smoked cottage cheese, chilli-yoghurt marinade', 360, 2, 1], ['Murgh Malai Tikka', 'Chicken in cream, cheese and cardamom', 420, 0, 0], ['Tandoori Jhinga', 'Tiger prawns, ajwain, mustard', 690, 2, 0], ['Bharwan Aloo', 'Stuffed potato barrels, dry fruit', 320, 1, 1], ['Seekh Kebab', 'Minced lamb, mint, char-grilled', 480, 2, 0], ['Tandoori Broccoli', 'Cheese, cream, kasuri methi', 340, 0, 1]],
+    'Curries': [['Butter Chicken', 'Tomato-butter gravy, fenugreek, cream', 460, 1, 0], ['Palak Paneer', 'Spinach purée, fresh paneer, garlic', 380, 1, 1], ['Laal Maas', 'Rajasthani lamb, mathania chilli', 560, 3, 0], ['Dal Makhani', 'Black lentils, overnight on the tandoor', 340, 1, 1], ['Chettinad Chicken', 'Black pepper, kalpasi, coconut', 460, 3, 0], ['Kerala Vegetable Stew', 'Coconut milk, curry leaf, ginger', 360, 0, 1]],
+    'Biryani & Breads': [['Hyderabadi Dum Biryani', 'Lamb, chicken or vegetable · raita, salan', 480, 2, 0], ['Lucknowi Subz Biryani', 'Garden vegetables, saffron, kewra', 420, 1, 1], ['Garlic Naan', 'Butter-brushed, from the tandoor', 90, 0, 1], ['Laccha Paratha', 'Flaky, layered, whole wheat', 80, 0, 1], ['Saffron Sheermal', 'Sweet saffron bread, Awadhi style', 120, 0, 1]],
+    'Desserts': [['Shahi Tukda', 'Fried bread, rabri, silver leaf, nuts', 260, 0, 1], ['Kesar Pista Kulfi', 'Slow-reduced milk, saffron, pistachio', 220, 0, 1], ['Gulab Jamun', 'Warm, with cardamom syrup', 180, 0, 1], ['Masala Chai Crème Brûlée', 'Our house signature', 280, 0, 1]],
+  }
+  const tabs = Object.keys(M)
+  $('#mtabs').innerHTML = tabs.map((t, i) => `<button role="tab" aria-selected="${i === 0}" data-t="${esc(t)}">${esc(t)}</button>`).join('')
+  function renderMenu(t) {
+    $$('#mtabs button').forEach((b) => b.setAttribute('aria-selected', b.dataset.t === t))
+    $('#mgrid').innerHTML = M[t].map(([n, d, p, h, v], i) => `<div class="md" style="animation-delay:${i * 50}ms"><h4>${esc(n)}${v ? ' <span title="Vegetarian" style="color:#7fb24a;font-size:14px">●</span>' : ''}</h4><span class="dots"></span><span class="pr">${fmt(p)}</span><p><span>${esc(d)} ${h ? `<span class="heat">${'🌶'.repeat(h)}</span>` : ''}</span><button class="mini" data-add='${esc(JSON.stringify({ id: n.toLowerCase().replace(/\W+/g, '-'), name: n, price: p }))}'>+ Add</button></p></div>`).join('')
+  }
+  $('#mtabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) renderMenu(b.dataset.t) })
+  renderMenu(tabs[0])
+
+  // spices
+  const S = [['cardamom', 'Green Cardamom', 'Idukki, Kerala', 'The queen of spices. Floral and cooling, it lifts our biryani, kulfi and chai.', 'Used in 14 dishes'], ['saffron', 'Saffron', 'Pampore, Kashmir', 'Hand-picked stigmas, bloomed in warm milk for sheermal, biryani and shahi tukda.', 'Used in 8 dishes'], ['chilli', 'Mathania Chilli', 'Jodhpur, Rajasthan', 'Deep red and smoky, the backbone of our laal maas.', 'Used in 6 dishes'], ['pepper', 'Black Pepper', 'Wayanad, Kerala', 'The original spice of the route. Freshly cracked for Chettinad dishes.', 'Used in 11 dishes'], ['staranise', 'Star Anise', 'Northeast India', 'Sweet, liquorice-like warmth for slow braises and garam masala.', 'Used in 7 dishes'], ['turmeric', 'Turmeric', 'Erode, Tamil Nadu', 'Earthy and golden. Gives the moilee its colour and the dal its depth.', 'Used in 22 dishes'], ['cinnamon', 'Cinnamon', 'Western Ghats', 'True cinnamon bark, toasted whole for rice and rich gravies.', 'Used in 12 dishes'], ['clove', 'Clove', 'Kanyakumari', 'Intense and numbing, used sparingly for the smoked dhungar finish.', 'Used in 9 dishes']]
+  $('#spicegrid').innerHTML = S.map(([k, n, o, d, u], i) => `<button class="flip" data-reveal style="--d:${i % 4}" aria-pressed="false" aria-label="${esc(n)}: ${esc(d)}"><div class="inner"><div class="f">${window.Art.spice(k, '#1e1110', i + 3)}<div class="lbl"><small>${esc(o)}</small><b>${esc(n)}</b></div></div><div class="b"><h4>${esc(n)}</h4><p>${esc(d)}</p><small>${esc(o)} · ${esc(u)}</small></div></div></button>`).join('')
+  $$('.flip').forEach((f) => { f.addEventListener('click', () => f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true')); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { f.classList.add('in'); o.disconnect() } }).observe(f) })
+
+  // tasting builder
+  const C = [
+    ['Amuse-bouche', [['Pani Puri Shots', 'Mint water, tamarind', 0], ['Dahi Puri', 'Yoghurt, chutneys', 0], ['Mushroom Galouti', 'Truffle, sheermal', 80]]],
+    ['First course', [['Paneer Tikka Angaari', 'Chilli yoghurt', 0], ['Tandoori Jhinga', 'Ajwain, mustard', 180], ['Galouti Kebab', 'Awadhi spices', 120]]],
+    ['Main course', [['Dum Biryani', 'Hyderabad', 0], ['Laal Maas', 'Rajasthan', 120], ['Fish Moilee & Appam', 'Kerala', 140]]],
+    ['Dessert', [['Kesar Pista Kulfi', 'Saffron, pistachio', 0], ['Shahi Tukda', 'Rabri, nuts', 0], ['Chai Crème Brûlée', 'House signature', 60]]],
+  ]
+  const BASE = 1800
+  const sel = C.map(() => null)
+  $('#courses').innerHTML = C.map(([t, opts], ci) => `<div class="course"><h4>${['I', 'II', 'III', 'IV'][ci]} · ${t} <span>· choose one</span></h4><div class="opts">${opts.map(([n, d, x], oi) => `<button class="opt" data-c="${ci}" data-o="${oi}" aria-pressed="false"><b>${esc(n)}</b><small>${esc(d)}${x ? ` · +${fmt(x)}` : ''}</small></button>`).join('')}</div></div>`).join('')
+  function renderTicket() {
+    $('#tlist').innerHTML = C.map(([t, opts], i) => sel[i] == null ? `<li class="empty">${t}: choose a dish</li>` : `<li>${esc(opts[sel[i]][0])}</li>`).join('')
+    const extra = C.reduce((a, [, opts], i) => a + (sel[i] == null ? 0 : opts[sel[i]][2]), 0)
+    $('#ttot').textContent = fmt(BASE + extra + ($('#pair').checked ? 450 : 0))
+    $$('.ticket .form-note').forEach((n) => (n.hidden = true))
+  }
+  $('#courses').addEventListener('click', (e) => {
+    const b = e.target.closest('.opt'); if (!b) return
+    sel[+b.dataset.c] = +b.dataset.o
+    $$(`.opt[data-c="${b.dataset.c}"]`).forEach((x) => x.setAttribute('aria-pressed', x === b))
+    renderTicket()
+  })
+  $('#pair').addEventListener('change', renderTicket)
+  $('#tbook').addEventListener('click', () => {
+    const n = $('.ticket .form-note')
+    n.textContent = sel.includes(null) ? 'Choose one dish for every course first.' : 'This is a concept demo for a fictional restaurant, so nothing was reserved. On a live site this menu would be sent with your booking.'
+    n.hidden = false
+  })
+  renderTicket()
+}
+</script>
 </body>
 </html>
