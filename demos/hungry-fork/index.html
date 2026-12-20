@@ -36,7 +36,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 /* hero */
 .hero { background: var(--yellow); border-bottom: 2.5px solid var(--ink); overflow: hidden; position: relative; }
 .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 20px; padding-top: 50px; padding-bottom: 70px; position: relative; z-index: 2; }
-.hero h1 { font-family: var(--display); font-size: clamp(60px, 10vw, 150px); margin: 20px 0 18px; }
+.hero h1 { font-family: var(--display); font-size: clamp(60px, 10vw, 150px); margin: 20px 0 18px; position: relative; z-index: 3; }
 .hero h1 .o { color: var(--accent); -webkit-text-stroke: 0; display: inline-block; }
 .hero h1 .s { color: transparent; -webkit-text-stroke: 3px var(--ink); }
 .hero h1 .l { display: block; animation: slam .7s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * 120ms); }
@@ -49,7 +49,8 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 @keyframes spin { to { transform: rotate(360deg); } }
 .hb { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; justify-self: center; }
 .hb > div { position: absolute; inset: 0; }
-.hb .ly { animation: drop .7s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 110ms + 300ms); }
+.hb .hbimg { inset: 10% 4% 12% 16%; border: 3px solid var(--ink); border-radius: 32px; overflow: hidden; box-shadow: 10px 10px 0 var(--ink); transform: rotate(-3deg); animation: popin .8s cubic-bezier(.3,1.5,.5,1) .25s both; background: #fff; }
+@keyframes popin { from { opacity: 0; transform: rotate(-10deg) scale(.8); } }
 @keyframes drop { from { opacity: 0; transform: translateY(-120px); } }
 .hb .price { position: absolute; right: 2%; top: 8%; width: 130px; height: 130px; background: var(--accent); color: #fff; border: 2.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--display); transform: rotate(12deg); box-shadow: 4px 4px 0 var(--ink); z-index: 3; line-height: 1; }
 .hb .price b { font-size: 38px; display: block; } .hb .price small { font-size: 12px; }
@@ -69,14 +70,16 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 .bgrid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
 .stage { position: sticky; top: 100px; background: var(--yellow); border: 2.5px solid #fff; border-radius: 26px; padding: 20px; color: var(--ink); }
 .stage .canvas { aspect-ratio: 1; position: relative; }
-.stage .canvas svg { width: 100%; height: 100%; }
-.stage .canvas .ly { animation: drop .5s cubic-bezier(.3,1.5,.5,1) both; }
-.stage .canvas.settled .ly { animation: none; }
+.stage .canvas { border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; }
+.stage .canvas .photo { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .5s, transform .8s; }
+.stage .canvas .photo.on { opacity: 1; transform: none; }
+.stage .chips { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+.stage .chips span { background: #fff; border: 2px solid var(--ink); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 700; box-shadow: 2px 2px 0 var(--ink); animation: pop .35s cubic-bezier(.3,1.6,.5,1) both; }
 .stage .read { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
 .stage .read div { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 12px; }
 .stage .read small { font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
 .stage .read b { font-family: var(--display); font-size: 26px; display: block; line-height: 1.1; }
-.stage .name { position: absolute; left: 10px; top: 6px; z-index: 2; }
+.stage .name { position: absolute; left: 28px; top: 26px; z-index: 3; }
 .step { margin-bottom: 30px; }
 .step h3 { font-family: var(--display); font-size: 22px; display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
 .step h3 i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 15px; }
@@ -100,7 +103,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 @keyframes pop { from { opacity: 0; transform: scale(.9); } }
 .fc:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 10px 10px 0 var(--ink); }
 .fc .art { aspect-ratio: 4/3; border-bottom: 2.5px solid var(--ink); position: relative; }
-.fc .art svg { width: 100%; height: 100%; }
+.fc .art { overflow: hidden; } .fc .art .photo { transition: transform .6s; } .fc:hover .art .photo { transform: scale(1.06); }
 .fc .art .sticker { position: absolute; top: 14px; left: 14px; }
 .fc .in { padding: 18px 20px 20px; display: grid; gap: 6px; flex: 1; }
 .fc h3 { font-family: var(--display); font-size: 24px; }
@@ -118,7 +121,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 .cd { display: flex; gap: 10px; margin: 26px 0; font-family: var(--display); font-size: 44px; align-items: center; }
 .cd span { background: var(--ink); color: var(--yellow); padding: 8px 14px; border-radius: 12px; min-width: 84px; text-align: center; }
 .deal .art { aspect-ratio: 1; max-width: 440px; width: 100%; justify-self: center; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
-.deal .art svg { width: 100%; height: 100%; }
+
 .combos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .combo { padding: 26px; display: grid; gap: 10px; position: relative; }
 .combo:nth-child(1) { background: var(--pink); } .combo:nth-child(2) { background: var(--yellow); transform: rotate(-1deg); } .combo:nth-child(3) { background: #9fe0bb; }
@@ -131,7 +134,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 .wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 18px; }
 .wall > div { border: 2.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
 .wall > div:nth-child(1) { grid-row: span 2; } .wall > div:nth-child(4) { grid-column: span 2; }
-.wall svg { width: 100%; height: 100%; transition: transform .6s; } .wall > div:hover svg { transform: scale(1.06) rotate(1deg); }
+.wall .photo { transition: transform .6s; } .wall > div:hover .photo { transform: scale(1.06); }
 
 /* locations */
 .locs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -172,7 +175,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
 }
 </style>
 </head>
-<body data-tax="0.05">
+<body data-tax="0.05" data-site="hungry-fork">
 
 <header class="hdr">
   <div class="wrap">
@@ -198,7 +201,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
         <div class="meta"><div><b data-count="12">0</b>min avg. wait</div><div><b data-count="3">0</b>locations</div><div><b data-count="100" data-suffix="%">0</b>fresh beef &amp; veg</div></div>
       </div>
       <div class="hb" aria-hidden="true">
-        <div id="heroBurger"></div>
+        <div class="hbimg" data-photo="hero:0" data-eager></div>
         <div class="price"><div><small>From</small><b>₹199</b><small>Smash Classic</small></div></div>
         <span class="sticker tag2" style="background:#fff;color:var(--ink);border:2.5px solid var(--ink)">Double stack 🍔</span>
       </div>
@@ -250,7 +253,7 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
         <div class="cd" data-countdown aria-label="Time left today"></div>
         <button class="btn btn-y" data-add='{"id":"double-deal","name":"Double Smash (deal)","price":249}'>Grab the deal</button>
       </div>
-      <div class="art" id="dealArt"></div>
+      <div class="art" data-photo="deal:0"></div>
     </div>
   </section>
 
@@ -269,12 +272,12 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
     <div class="wrap">
       <div class="sh"><h2>The wall</h2><p>Tap a photo to see it bigger.</p></div>
       <div class="wall" data-lightbox>
-        <div data-art="shake:berry:#ff9ec4:5" data-caption="Berry Blast shake"></div>
-        <div data-art="fries:#ff4d1c:3" data-caption="Classic salted fries"></div>
-        <div data-art="wings:#161311:7" data-caption="Sticky chilli wings"></div>
-        <div data-art="tacos:#2f8f5b:4" data-caption="Taco Tuesday specials"></div>
-        <div data-art="shake:mango:#ffc233:9" data-caption="Mango Madness shake"></div>
-        <div data-art="pizza:#161311:12" data-caption="Late-night flatbread"></div>
+        <div data-photo="wall:0" data-caption="Berry Blast shake"></div>
+        <div data-photo="wall:1" data-caption="Classic salted fries"></div>
+        <div data-photo="wall:2" data-caption="Sticky chilli wings"></div>
+        <div data-photo="wall:3" data-caption="Taco Tuesday specials"></div>
+        <div data-photo="wall:4" data-caption="Mango Madness shake"></div>
+        <div data-photo="wall:5" data-caption="Late-night flatbread"></div>
       </div>
     </div>
   </section>
@@ -303,20 +306,17 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
   </div>
 </footer>
 
-<script src="../_premium/art.js"></script>
+<script src="../_premium/photos.js"></script>
 <script src="../_premium/common.js"></script>
 <script>
 {
-  const { $, $$, esc, fmt, addToCart, toast } = window.Demo
-  const Art = window.Art
+  const { $, $$, esc, fmt, addToCart, toast, photo } = window.Demo
   $('#yr').textContent = new Date().getFullYear()
 
   // sunburst rays
   const rays = [...Array(18)].map((_, i) => `<path d="M0 0 L${Math.cos(i * 0.349) * 140} ${Math.sin(i * 0.349) * 140} L${Math.cos(i * 0.349 + 0.17) * 140} ${Math.sin(i * 0.349 + 0.17) * 140}Z"/>`).join('')
   $('#rays').innerHTML = rays; $('.rays2').innerHTML = rays
 
-  $('#heroBurger').innerHTML = Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'beef', 'cheese', 'onion', 'tomato', 'lettuce', 'bunTop'])
-  $('#dealArt').innerHTML = Art.burger(['bunBottom', 'mayo', 'beef', 'cheese', 'beef', 'cheese', 'lettuce', 'bunTop'], '#ffc233')
 
   // builder
   const OPTS = {
@@ -336,19 +336,13 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
       if ('single' in g.dataset) state[key] = id
       else if (key === 'cheese') { const had = state.cheese.has(id); state.cheese.clear(); if (!had) state.cheese.add(id) }
       else state[key].has(id) ? state[key].delete(id) : state[key].add(id)
-      renderBuilder(true)
+      renderBuilder()
     })
   })
-  function stack() {
-    const s = ['bunBottom']
-    if (state.sauce !== 'none') s.push(state.sauce)
-    s.push(state.patty)
-    if (state.cheese.size) s.push('cheese')
-    if (state.top.has('beef2')) { s.push('beef'); if (state.cheese.has('cheese2')) s.push('cheese') }
-    ;['egg', 'onion', 'jalapeno', 'tomato', 'lettuce'].forEach((t) => state.top.has(t) && s.push(t))
-    s.push('bunTop')
-    return s
-  }
+  const PATTY = ['beef', 'chicken', 'paneer', 'veg']
+  $('#canvas').innerHTML = PATTY.map((_, i) => photo('patty:' + i)).join('') + '<div class="chips" aria-hidden="true"></div>'
+  const CAL = { beef: 290, chicken: 320, paneer: 260, veg: 210, cheese: 90, cheese2: 180, lettuce: 5, tomato: 5, onion: 5, jalapeno: 4, egg: 90, beef2: 290, sauce: 60, mayo: 70, none: 0 }
+  const nameOf = (k, id) => (OPTS[k].find((o) => o[0] === id) || [])[1]
   const price = () => {
     const f = (k, id) => (OPTS[k].find((o) => o[0] === id) || [0, 0, 0])[2]
     return 60 + f('patty', state.patty) + [...state.cheese].reduce((a, id) => a + f('cheese', id), 0) + [...state.top].reduce((a, id) => a + f('top', id), 0) + f('meal', state.meal)
@@ -359,26 +353,20 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
     const big = state.top.has('beef2') ? 'Double ' : ''
     return `The ${big}${hot}${p}${state.top.has('egg') ? ' Sunrise' : ''}`
   }
-  let lastLen = 0
-  function renderBuilder(changed) {
+  function renderBuilder() {
     $$('.choices').forEach((g) => {
       const key = g.dataset.group, v = state[key]
       $$('.ch', g).forEach((b) => b.setAttribute('aria-pressed', v instanceof Set ? v.has(b.dataset.id) : v === b.dataset.id))
     })
-    const s = stack()
-    const cv = $('#canvas')
-    cv.innerHTML = Art.burger(s)
-    // only animate newly added layers on top
-    if (changed) {
-      const lys = $$('.ly', cv)
-      lys.forEach((l, i) => { l.style.animationDelay = `${Math.max(0, i - Math.min(lastLen, lys.length) + 1) * 60}ms`; if (i < lastLen - 1) l.style.animation = 'none' })
-    }
-    lastLen = s.length
+    $$('#canvas .photo').forEach((img, i) => img.classList.toggle('on', PATTY[i] === state.patty))
+    const extras = [...[...state.cheese].map((id) => nameOf('cheese', id)), ...[...state.top].map((id) => nameOf('top', id)), state.sauce !== 'none' ? nameOf('sauce', state.sauce) : '', state.meal === 'meal' ? 'Fries + drink' : ''].filter(Boolean)
+    $('#canvas .chips').innerHTML = extras.map((e, i) => `<span style="animation-delay:${i * 40}ms">+ ${esc(e)}</span>`).join('')
+    const cal = 260 + CAL[state.patty] + [...state.cheese].reduce((a, id) => a + CAL[id], 0) + [...state.top].reduce((a, id) => a + CAL[id], 0) + CAL[state.sauce] + (state.meal === 'meal' ? 480 : 0)
     $('#bprice').textContent = fmt(price())
-    $('#bcal').textContent = Art.burgerCal(s) + (state.top.has('beef2') ? 290 : 0) + (state.meal === 'meal' ? 480 : 0)
-    $('#blayers').textContent = s.length
+    $('#bcal').textContent = cal
+    $('#blayers').textContent = 3 + state.cheese.size + state.top.size + (state.sauce !== 'none' ? 1 : 0)
     $('#bname').textContent = label()
-    cv.setAttribute('aria-label', `${label()}: ${s.join(', ')}`)
+    $('#canvas').setAttribute('aria-label', `${label()}: ${nameOf('patty', state.patty)}${extras.length ? ' with ' + extras.join(', ') : ''}`)
   }
   $('#badd').addEventListener('click', () => {
     const note = [state.patty, ...state.cheese, ...state.top, state.sauce !== 'none' ? state.sauce : '', state.meal === 'meal' ? 'meal' : ''].filter(Boolean).sort().join('+')
@@ -389,29 +377,29 @@ h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em
     state.patty = pick(OPTS.patty)[0]; state.sauce = pick(OPTS.sauce)[0]
     state.cheese = new Set(Math.random() > 0.3 ? [pick(OPTS.cheese)[0]] : [])
     state.top = new Set(OPTS.top.filter(() => Math.random() > 0.5).map((o) => o[0]))
-    lastLen = 0; renderBuilder(true); toast(`Say hello to ${label()}`)
+    renderBuilder(); toast(`Say hello to ${label()}`)
   })
-  $('#breset').addEventListener('click', () => { Object.assign(state, { patty: 'beef', cheese: new Set(), top: new Set(), sauce: 'none', meal: 'no' }); lastLen = 0; renderBuilder(true) })
-  renderBuilder(false)
+  $('#breset').addEventListener('click', () => { Object.assign(state, { patty: 'beef', cheese: new Set(), top: new Set(), sauce: 'none', meal: 'no' }); renderBuilder() })
+  renderBuilder()
 
   // menu
   const MENU = [
-    { id: 'smash', n: 'Smash Classic', d: 'Beef, cheddar, pickles, house sauce', p: 199, c: 'burgers', art: () => Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'lettuce', 'bunTop'], '#ffc233'), tag: 'Bestseller' },
-    { id: 'cluck', n: 'Cluck Norris', d: 'Crispy chicken, slaw, chipotle mayo', p: 229, c: 'burgers', art: () => Art.burger(['bunBottom', 'mayo', 'chicken', 'lettuce', 'bunTop'], '#ff9ec4') },
-    { id: 'tikka', n: 'Tikka Stack 🌱', d: 'Tandoori paneer, onion, mint mayo', p: 209, c: 'burgers veg', art: () => Art.burger(['bunBottom', 'mayo', 'paneer', 'onion', 'lettuce', 'bunTop'], '#9fe0bb'), tag: 'Veg' },
-    { id: 'fire', n: 'Fire Starter', d: 'Double beef, jalapeños, ghost-chilli sauce', p: 289, c: 'burgers', art: () => Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'jalapeno', 'beef', 'cheese', 'bunTop'], '#ff4d1c'), tag: '🌶 Hot' },
-    { id: 'fries', n: 'Loaded Fries 🌱', d: 'Cheese sauce, jalapeños, spring onion', p: 169, c: 'sides veg', art: () => Art.fries('#ffc233', 4) },
-    { id: 'wings', n: 'Sticky Wings', d: '8 pcs, honey-chilli glaze, ranch', p: 259, c: 'sides', art: () => Art.wings('#2f8f5b', 6), tag: 'Fan fave' },
-    { id: 'tacos', n: 'Street Tacos', d: '3 soft tacos, chicken or veg', p: 219, c: 'sides', art: () => Art.tacos('#ff9ec4', 8) },
-    { id: 'caramel', n: 'Salted Caramel Shake 🌱', d: 'Thick, creamy, whipped top', p: 179, c: 'shakes veg', art: () => Art.shake('caramel', '#9fe0bb', 3) },
-    { id: 'choco', n: 'Choco Lava Shake 🌱', d: 'Brownie bits, fudge drizzle', p: 189, c: 'shakes veg', art: () => Art.shake('choco', '#ffc233', 6), tag: 'New' },
+    { id: 'smash', n: 'Smash Classic', d: 'Beef, cheddar, pickles, house sauce', p: 199, c: 'burgers', photo: 'menu:0', tag: 'Bestseller' },
+    { id: 'cluck', n: 'Cluck Norris', d: 'Crispy chicken, slaw, chipotle mayo', p: 229, c: 'burgers', photo: 'menu:1' },
+    { id: 'tikka', n: 'Tikka Stack 🌱', d: 'Tandoori paneer, onion, mint mayo', p: 209, c: 'burgers veg', photo: 'menu:2', tag: 'Veg' },
+    { id: 'fire', n: 'Fire Starter', d: 'Double beef, jalapeños, ghost-chilli sauce', p: 289, c: 'burgers', photo: 'menu:3', tag: '🌶 Hot' },
+    { id: 'fries', n: 'Loaded Fries 🌱', d: 'Cheese sauce, jalapeños, spring onion', p: 169, c: 'sides veg', photo: 'menu:4' },
+    { id: 'wings', n: 'Sticky Wings', d: '8 pcs, honey-chilli glaze, ranch', p: 259, c: 'sides', photo: 'menu:5', tag: 'Fan fave' },
+    { id: 'tacos', n: 'Street Tacos', d: '3 soft tacos, chicken or veg', p: 219, c: 'sides', photo: 'menu:6' },
+    { id: 'caramel', n: 'Salted Caramel Shake 🌱', d: 'Thick, creamy, whipped top', p: 179, c: 'shakes veg', photo: 'menu:7' },
+    { id: 'choco', n: 'Choco Lava Shake 🌱', d: 'Brownie bits, fudge drizzle', p: 189, c: 'shakes veg', photo: 'menu:8', tag: 'New' },
   ]
   const F = [['all', 'All'], ['burgers', 'Burgers'], ['sides', 'Sides'], ['shakes', 'Shakes'], ['veg', '🌱 Veg']]
   $('.fil').innerHTML = F.map(([k, l], i) => `<button data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')
   function renderCards(f) {
     $$('.fil button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f))
     $('#cards').innerHTML = MENU.filter((m) => f === 'all' || m.c.split(' ').includes(f)).map((m, i) => `
-      <article class="box fc" style="animation-delay:${i * 60}ms"><div class="art">${m.art()}${m.tag ? `<span class="sticker">${esc(m.tag)}</span>` : ''}</div>
+      <article class="box fc" style="animation-delay:${i * 60}ms"><div class="art">${photo(m.photo)}${m.tag ? `<span class="sticker">${esc(m.tag)}</span>` : ''}</div>
       <div class="in"><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p><div class="row"><b>${fmt(m.p)}</b><button class="plus" data-add='${esc(JSON.stringify({ id: m.id, name: m.n, price: m.p }))}' aria-label="Add ${esc(m.n)}">+</button></div></div></article>`).join('')
   }
   $('.fil').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) renderCards(b.dataset.f) })

@@ -230,7 +230,14 @@
   function bean(x, y, s, rot, fill, op) {
     return `<g transform="translate(${x} ${y}) rotate(${rot})" opacity="${op}"><ellipse rx="${s}" ry="${s * 0.68}" fill="${fill}"/><path d="M${-s * 0.8} 0 Q0 ${-s * 0.3} ${s * 0.8} 0" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none"/></g>`
   }
-  const art = (kind, seed = 1) => (ART[kind] || ART.pattern)(seed)
+  // A slot can be a real photo ({ src, alt }) or the name of a drawn illustration.
+  const art = (kind, seed = 1) => {
+    if (kind && typeof kind === 'object' && kind.src) {
+      const eager = seed < 30 // hero images load first
+      return `<img class="photo" src="${esc(kind.src)}" alt="${esc(kind.alt || '')}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+    }
+    return (ART[kind] || ART.pattern)(seed)
+  }
 
   /* ── icons (stroke) ──────────────────────────────────── */
   const IC = {
@@ -393,6 +400,10 @@
     </div></section>`
   }
 
+  function credits() {
+    if (!D.credits || !D.credits.length) return ''
+    return `<details class="credits"><summary>Photo credits</summary><ul>${D.credits.map((c) => `<li><a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a> by ${esc(c.artist)}, ${esc(c.license)}</li>`).join('')}</ul></details>`
+  }
   function footer() {
     const y = new Date().getFullYear()
     return `<footer class="ftr"><div class="wrap"><div class="cols">
@@ -400,7 +411,7 @@
       <div><h5>Visit</h5><ul>${D.info.slice(0, 2).map(([, , d]) => `<li>${esc(d)}</li>`).join('')}</ul></div>
       <div><h5>Explore</h5><ul>${D.nav.map(([l, id]) => `<li><a href="#${id}">${esc(l)}</a></li>`).join('')}</ul></div>
       <div><h5>Follow</h5><ul><li>Instagram</li><li>Facebook</li><li>Google Maps</li></ul></div>
-    </div><div class="bottom"><span>© ${y} ${esc(D.name)}. Fictional business, concept demo.</span><a href="${PORTFOLIO}" target="_top">Website by Rohid Baig</a></div></div></footer>`
+    </div><div class="bottom"><span>© ${y} ${esc(D.name)}. Fictional business, concept demo.</span><a href="${PORTFOLIO}" target="_top">Website by Rohid Baig</a></div>${credits()}</div></footer>`
   }
 
   const RENDER = { hero, bookbar, intro, cards, menu, amenities, gallery, band, reserve }
