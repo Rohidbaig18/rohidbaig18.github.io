@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Brew & Bean | Minimal coffee shop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../_engine/engine.css">
+</head>
+<body>
+  <!-- Concept demo for a fictional business, by Rohid Baig.
+       Edit the config below, or replace this whole file with a hand-built site. -->
+  <script>
+    window.DEMO = {
+      "name": "Brew & Bean",
+      "tagline": "Minimal coffee shop",
+      "layout": "centered",
+      "palette": [
+        "#efeae4",
+        "#ffffff",
+        "#d8cfc4",
+        "#b89f84",
+        "#8a6a4f",
+        "#2b211b"
+      ],
+      "theme": {
+        "bg": "#ffffff",
+        "surface": "#f5f4f2",
+        "card": "#ffffff",
+        "ink": "#111111",
+        "muted": "#7a7a7a",
+        "line": "#e8e6e2",
+        "accent": "#111111",
+        "accentInk": "#ffffff",
+        "radius": "4px",
+        "btnRadius": "4px",
+        "footerBg": "#f5f4f2",
+        "footerInk": "#111111"
+      },
+      "fonts": {
+        "display": "Inter Tight",
+        "body": "Inter Tight",
+        "weight": 600,
+        "spacing": "-0.035em"
+      },
+      "nav": [
+        [
+          "Menu",
+          "menu"
+        ],
+        [
+          "Brewing",
+          "brewing"
+        ],
+        [
+          "About",
+          "about"
+        ],
+        [
+          "Visit",
+          "reserve"
+        ]
+      ],
+      "cta": [
+        "Order ahead",
+        "reserve"
+      ],
+      "hero": {
+        "eyebrow": "Coffee · Tea · Pastries",
+        "title": "Less noise.<br>Better coffee.",
+        "text": "A small, quiet coffee bar for slow mornings and good conversations. Single-origin beans, roasted weekly.",
+        "primary": [
+          "See the menu",
+          "menu"
+        ],
+        "secondary": [
+          "Find us",
+          "reserve"
+        ],
+        "art": [
+          "beans",
+          "cup",
+          "glass"
+        ]
+      },
+      "sections": [
+        "hero",
+        "menu",
+        "cards",
+        "intro",
+        "reserve"
+      ],
+      "menu": {
+        "center": true,
+        "eyebrow": "Menu",
+        "title": "The menu",
+        "groups": [
+          {
+            "name": "Espresso",
+            "items": [
+              [
+                "Espresso",
+                "Double shot",
+                "₹140"
+              ],
+              [
+                "Cortado",
+                "Espresso, warm milk",
+                "₹170"
+              ],
+              [
+                "Flat White",
+                "Velvet microfoam",
+                "₹200",
+                "Popular"
+              ],
+              [
+                "Cappuccino",
+                "Classic",
+                "₹190"
+              ]
+            ]
+          },
+          {
+            "name": "Filter",
+            "items": [
+              [
+                "V60 Pour Over",
+                "Rotating single origin",
+                "₹240"
+              ],
+              [
+                "Aeropress",
+                "Bright, clean",
+                "₹220"
+              ],
+              [
+                "Cold Brew",
+                "18-hour steep",
+                "₹230"
+              ]
+            ]
+          },
+          {
+            "name": "Bakes",
+            "items": [
+              [
+                "Butter Croissant",
+                "Baked in-house",
+                "₹150"
+              ],
+              [
+                "Banana Bread",
+                "Walnuts, brown butter",
+                "₹140"
+              ],
+              [
+                "Cardamom Bun",
+                "Swedish style",
+                "₹160"
+              ]
+            ]
+          }
+        ]
+      },
+      "cards": {
+        "id": "brewing",
+        "eyebrow": "Brewing",
+        "title": "Three ways we brew",
+        "items": [
+          {
+            "art": "cup",
+            "name": "Espresso",
+            "text": "Dialled in every morning for a sweet, balanced shot.",
+            "chips": [
+              "9 bar",
+              "28 sec"
+            ]
+          },
+          {
+            "art": "glass",
+            "name": "Cold brew",
+            "text": "Steeped slowly overnight for a smooth, low-acid cup.",
+            "chips": [
+              "18 hours",
+              "Served over ice"
+            ]
+          },
+          {
+            "art": "beans",
+            "name": "Pour over",
+            "text": "Hand-poured to bring out fruit and floral notes.",
+            "chips": [
+              "V60",
+              "3 minutes"
+            ]
+          }
+        ]
+      },
+      "intro": {
+        "eyebrow": "About",
+        "title": "Small shop. Careful coffee.",
+        "text": "Brew & Bean is a twelve-seat coffee bar. No loud music, no rush. We source directly from estates in Karnataka and roast in small batches every Monday.",
+        "art": "cup",
+        "shape": "rounded",
+        "stats": [
+          [
+            "12",
+            "Seats"
+          ],
+          [
+            "Weekly",
+            "Fresh roast"
+          ],
+          [
+            "4",
+            "Partner estates"
+          ]
+        ]
+      },
+      "reserve": {
+        "tone": "alt",
+        "eyebrow": "Visit",
+        "title": "Drop by",
+        "text": "Order ahead and skip the queue.",
+        "formTitle": "Order ahead",
+        "button": "Place order",
+        "fields": [
+          [
+            "Name",
+            "text",
+            "Your name"
+          ],
+          [
+            "Phone",
+            "tel",
+            "+91"
+          ],
+          [
+            "Drink",
+            "select",
+            [
+              "Flat White",
+              "Cappuccino",
+              "Cold Brew",
+              "V60 Pour Over"
+            ]
+          ],
+          [
+            "Pickup time",
+            "time"
+          ],
+          [
+            "Notes",
+            "textarea",
+            "Oat milk, extra hot…"
+          ]
+        ]
+      },
+      "info": [
+        [
+          "pin",
+          "Address",
+          "21 Church Street, Bengaluru"
+        ],
+        [
+          "clock",
+          "Hours",
+          "Daily · 7:30 AM – 8:00 PM"
+        ],
+        [
+          "phone",
+          "Phone",
+          "+91 00000 00000"
+        ]
+      ]
+    }
+  </script>
+  <script src="../_engine/engine.js"></script>
+</body>
+</html>

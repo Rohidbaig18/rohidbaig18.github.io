@@ -1,0 +1,180 @@
+// ─────────────────────────────────────────────────────────────
+//  PROJECTS — the 15 website showcases.
+//
+//  These are DEMONSTRATION projects for fictional businesses, built to
+//  show what a website for each kind of business can look like. They are
+//  not client work, and the portfolio labels them as concept demos.
+//
+//  Each project has:
+//    id          used for the thumbnail file name
+//    name        business name
+//    category    label shown on the card
+//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries
+//    description one or two lines for the card
+//    tech        badges
+//    demoUrl     the website itself. Local demos live in /public/demos/<id>/ (relative path, no leading slash).
+//                ▸ To use your own build or a hosted site, replace this URL.
+//                ▸ Set it to '' to mark the project as "coming soon": the card
+//                  stays, but its buttons show a notice instead of a broken link.
+//    thumbnail   screenshot in /src/assets/images/projects/ (regenerate with
+//                `npm run thumbs` after changing a demo)
+// ─────────────────────────────────────────────────────────────
+
+const thumbs = import.meta.glob('../assets/images/projects/*.webp', {
+  eager: true,
+  import: 'default',
+})
+const thumb = (id) => thumbs[`../assets/images/projects/${id}.webp`] ?? ''
+
+export const filters = [
+  { id: 'all', label: 'All Projects' },
+  { id: 'restaurants', label: 'Restaurants' },
+  { id: 'cafes', label: 'Cafés' },
+  { id: 'hotels', label: 'Hotels' },
+  { id: 'bakeries', label: 'Bakeries' },
+]
+
+const raw = [
+  // ── Restaurants ──────────────────────────────────────────
+  {
+    id: 'urban-spoon',
+    name: 'The Urban Spoon',
+    category: 'Restaurant',
+    filters: ['restaurants'],
+    description: 'Modern casual dining site with a tabbed menu, chef’s picks and an online table booking form.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/urban-spoon/index.html',
+  },
+  {
+    id: 'spice-route',
+    name: 'Spice Route Kitchen',
+    category: 'Indian Restaurant',
+    filters: ['restaurants'],
+    description: 'Traditional Indian cuisine in a rich, modern dark theme with regional menu sections.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/spice-route/index.html',
+  },
+  {
+    id: 'hungry-fork',
+    name: 'The Hungry Fork',
+    category: 'Restaurant',
+    filters: ['restaurants'],
+    description: 'Bold, editorial food brand with big type, daily specials and quick reservations.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/hungry-fork/index.html',
+  },
+  {
+    id: 'olive-plate',
+    name: 'Olive & Plate',
+    category: 'Restaurant',
+    filters: ['restaurants'],
+    description: 'Premium casual restaurant with a calm, refined layout and seasonal tasting menu.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/olive-plate/index.html',
+  },
+  {
+    id: 'curry-leaf',
+    name: 'Curry Leaf Corner',
+    category: 'Indian Restaurant',
+    filters: ['restaurants'],
+    description: 'Warm, homely site for authentic local Indian food, thalis and family dining.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/curry-leaf/index.html',
+  },
+
+  // ── Cafés ────────────────────────────────────────────────
+  {
+    id: 'brew-bean',
+    name: 'Brew & Bean',
+    category: 'Café',
+    filters: ['cafes'],
+    description: 'Minimal coffee shop site: clean menu, brewing methods and opening hours at a glance.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/brew-bean/index.html',
+  },
+  {
+    id: 'cozy-cup',
+    name: 'The Cozy Cup',
+    category: 'Café',
+    filters: ['cafes'],
+    description: 'Warm, aesthetic café with soft colours, a seasonal drinks menu and a visit-us section.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/cozy-cup/index.html',
+  },
+  {
+    id: 'mocha-street',
+    name: 'Mocha Street Café',
+    category: 'Café',
+    filters: ['cafes'],
+    description: 'Trendy urban café with a dark street-style look, events and an all-day menu.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/mocha-street/index.html',
+  },
+  {
+    id: 'daily-grind',
+    name: 'Daily Grind Coffee',
+    category: 'Coffee Shop',
+    filters: ['cafes'],
+    description: 'Specialty coffee roaster site with origin stories, brew guides and a bean menu.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/daily-grind/index.html',
+  },
+  {
+    id: 'sugar-crumb',
+    name: 'Sugar & Crumb',
+    category: 'Bakery / Café',
+    filters: ['cafes', 'bakeries'],
+    description: 'Pastel bakery and dessert site with bestsellers and a custom cake order form.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/sugar-crumb/index.html',
+  },
+
+  // ── Hotels ───────────────────────────────────────────────
+  {
+    id: 'green-valley',
+    name: 'Green Valley Stay',
+    category: 'Hotel',
+    filters: ['hotels'],
+    description: 'Nature-inspired boutique hotel with a booking bar, room cards and amenities.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/green-valley/index.html',
+  },
+  {
+    id: 'grand-nest',
+    name: 'The Grand Nest',
+    category: 'Hotel',
+    filters: ['hotels'],
+    description: 'Modern small hotel in navy and gold with rooms, rates and an enquiry form.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/grand-nest/index.html',
+  },
+  {
+    id: 'blue-horizon',
+    name: 'Blue Horizon Residency',
+    category: 'Hotel',
+    filters: ['hotels'],
+    description: 'Elegant accommodation site with calm ocean tones, suites and guest services.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/blue-horizon/index.html',
+  },
+  {
+    id: 'palm-grove',
+    name: 'Palm Grove Retreat',
+    category: 'Resort',
+    filters: ['hotels'],
+    description: 'Tropical boutique resort with villas, experiences and a stay-planner form.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/palm-grove/index.html',
+  },
+  {
+    id: 'willow-inn',
+    name: 'The Willow Inn',
+    category: 'Hotel',
+    filters: ['hotels'],
+    description: 'Cozy, welcoming countryside inn with homely rooms, breakfast and local guides.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    demoUrl: 'demos/willow-inn/index.html',
+  },
+]
+
+export const projects = raw.map((p) => ({ ...p, thumbnail: thumb(p.id) }))

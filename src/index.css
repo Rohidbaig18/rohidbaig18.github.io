@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: #f7f5f0;
+  --color-card: #ffffff;
+  --color-ink: #141414;
+  --color-muted: #6b6760;
+  --color-line: #e6e2d9;
+  --color-accent: #b4532a;
+  --color-accent-soft: #f3e6dd;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  section[id] {
+    scroll-margin-top: 68px;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@utility wrap {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium whitespace-nowrap transition duration-300 select-none;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:-translate-y-0.5 hover:bg-black hover:shadow-lg hover:shadow-black/15;
+}
+@utility btn-line {
+  @apply btn border border-ink/15 bg-white/60 text-ink hover:-translate-y-0.5 hover:border-ink/40 hover:bg-white;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.18em] text-accent uppercase;
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition outline-none focus:border-ink/40 focus:ring-4 focus:ring-ink/5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
