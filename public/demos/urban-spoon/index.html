@@ -1,372 +1,409 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>The Urban Spoon | Modern casual dining</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../_engine/engine.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Urban Spoon | Modern casual dining</title>
+<meta name="description" content="The Urban Spoon: a modern casual restaurant with seasonal plates, wood-fired favourites and weekend brunch. Concept demo website.">
+<meta name="theme-color" content="#f6f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_premium/common.css">
+<!-- data-handbuilt: this demo is hand-built; scripts/build-demos.mjs leaves it alone -->
+<style>
+:root { --bg:#f6f1e8; --surface:#fffaf2; --ink:#1c1a17; --muted:#6d665c; --line:#e3d9c8; --accent:#c4532d; --accent-ink:#fff; --mustard:#d9962b; --sage:#5f7f52; --radius:22px; --display:"Fraunces"; --body:"Manrope"; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; font-variation-settings: "opsz" 120; }
+em { font-style: italic; font-weight: 400; color: var(--accent); }
+.eyebrow { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .02em; }
+
+/* header */
+.hdr { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+.hdr.scrolled { border-color: var(--line); }
+.hdr .wrap { display: flex; align-items: center; gap: 24px; height: 76px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--display); font-size: 22px; font-weight: 600; white-space: nowrap; }
+.logo svg { width: 30px; height: 30px; }
+.hdr nav { display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; }
+.hdr nav a { opacity: .75; transition: opacity .2s; } .hdr nav a:hover { opacity: 1; }
+.hdr .act { display: flex; gap: 10px; align-items: center; }
+.open { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 999px; background: #f1e3d6; color: #7a3a1c; }
+.open i { width: 8px; height: 8px; border-radius: 50%; background: #b9483a; }
+.open.is-open { background: #e3efdc; color: #2f5a24; } .open.is-open i { background: #3d8b35; box-shadow: 0 0 0 4px #3d8b3533; animation: pulse 2s infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px #3d8b3511; } }
+
+/* hero */
+.hero { padding: 56px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(48px, 7vw, 96px); line-height: .98; margin: 18px 0 0; }
+.hero h1 .w { display: inline-block; opacity: 0; transform: translateY(40%); animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 80ms + 150ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+.lead { font-size: 18.5px; color: var(--muted); max-width: 520px; margin-top: 24px; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.perks { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 34px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.perks span::before { content: "✦"; color: var(--mustard); margin-right: 8px; }
+.stage { position: relative; aspect-ratio: 1; max-width: 560px; justify-self: center; width: 100%; }
+.stage .disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--mustard); }
+.stage .plate { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; will-change: transform; clip-path: circle(46% at 50% 50%); }
+.stage .plate svg { width: 100%; height: 100%; }
+.float { position: absolute; background: var(--surface); border-radius: 18px; padding: 14px 16px; box-shadow: 0 24px 50px -24px rgba(40,20,5,.45); display: flex; align-items: center; gap: 12px; font-size: 14px; animation: bob 6s ease-in-out infinite; }
+.float b { display: block; font-size: 15px; } .float small { color: var(--muted); }
+.float .add { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; flex: none; }
+.f1 { left: -4%; bottom: 14%; } .f2 { right: -2%; top: 10%; animation-delay: -3s; }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+
+.band { background: var(--ink); color: var(--bg); padding: 18px 0; font-family: var(--display); font-size: 22px; font-style: italic; }
+.band span::after { content: "✦"; font-style: normal; color: var(--mustard); margin-left: 40px; }
+
+/* sections */
+.sec { padding: 112px 0; }
+.head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+.head h2 { font-size: clamp(38px, 5vw, 64px); margin-top: 10px; max-width: 700px; }
+.head p { color: var(--muted); max-width: 420px; }
+
+.story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.story .pic { border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; aspect-ratio: 4/4.6; }
+.story .pic svg { width: 100%; height: 100%; }
+.story p.body { color: var(--muted); font-size: 18px; margin-top: 20px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.stats div { border-top: 2px solid var(--ink); padding-top: 14px; }
+.stats b { font-family: var(--display); font-size: 48px; font-weight: 600; line-height: 1; display: block; }
+.stats span { font-size: 14px; color: var(--muted); }
+
+/* signature cards */
+.sig { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform .4s, box-shadow .4s; display: flex; flex-direction: column; }
+.sig:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(40,20,5,.4); }
+.sig .art { aspect-ratio: 1/.86; overflow: hidden; } .sig .art svg { width: 100%; height: 100%; transition: transform .8s; }
+.sig:hover .art svg { transform: scale(1.06) rotate(-4deg); }
+.sig .in { padding: 22px 22px 24px; display: grid; gap: 8px; flex: 1; }
+.sig h3 { font-size: 26px; } .sig p { color: var(--muted); font-size: 15px; }
+.sig .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; }
+.sig .row b { font-size: 20px; }
+
+/* menu */
+.menu-tools { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin-bottom: 18px; }
+.search { position: relative; }
+.search input { width: 100%; min-height: 52px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--surface); padding: 0 20px 0 48px; font-size: 16px; outline: none; }
+.search input:focus { border-color: var(--ink); }
+.search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; opacity: .5; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--line); background: transparent; font-weight: 600; font-size: 14px; }
+.pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cats { display: flex; gap: 6px; border-bottom: 1px solid var(--line); margin-bottom: 8px; overflow-x: auto; }
+.cat { background: none; border: 0; padding: 14px 16px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; white-space: nowrap; }
+.cat[aria-selected="true"] { color: var(--ink); border-color: var(--accent); }
+.mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; min-height: 200px; }
+.mi { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 0; border-bottom: 1px dashed var(--line); animation: fadeUp .45s both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } }
+.mi h4 { font-family: var(--display); font-size: 21px; font-weight: 600; }
+.mi p { color: var(--muted); font-size: 14.5px; }
+.mi .tags { display: flex; gap: 6px; margin-top: 4px; }
+.tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: #ece3d3; }
+.tag.v { background: #e3efdc; color: #2f5a24; } .tag.s { background: #f6dcd3; color: #8a2a12; } .tag.c { background: #f7e7c6; color: #7a5310; }
+.mi .side { display: grid; justify-items: end; gap: 8px; grid-row: span 3; align-content: start; }
+.mi .side b { font-size: 17px; }
+.addb { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; font-weight: 700; font-size: 13px; transition: background .2s, color .2s; }
+.addb:hover { background: var(--ink); color: var(--bg); }
+.none { grid-column: 1/-1; padding: 40px 0; color: var(--muted); text-align: center; }
+
+/* brunch */
+.brunch { background: var(--sage); color: #f6f1e8; border-radius: 36px; margin: 0 24px; overflow: hidden; }
+.brunch .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.brunch h2 { font-size: clamp(40px, 5vw, 66px); }
+.brunch em { color: #f6d58e; }
+.brunch ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+.brunch li { display: flex; justify-content: space-between; border-bottom: 1px solid #ffffff2e; padding-bottom: 12px; font-size: 17px; }
+.brunch .art { border-radius: 50%; overflow: hidden; aspect-ratio: 1; max-width: 460px; justify-self: center; width: 100%; box-shadow: 0 40px 80px -40px #000; }
+.brunch .art svg { width: 100%; height: 100%; }
+
+/* booking */
+.book .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: 0 30px 60px -40px rgba(40,20,5,.35); }
+.info { display: grid; gap: 18px; margin-top: 30px; }
+.info div { display: flex; gap: 14px; }
+.info svg { width: 22px; height: 22px; color: var(--accent); flex: none; margin-top: 2px; }
+.info b { display: block; } .info span { color: var(--muted); font-size: 15px; }
+
+/* gallery */
+.gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
+.gal > div { border-radius: var(--radius); overflow: hidden; position: relative; }
+.gal > div:nth-child(1) { grid-column: span 2; grid-row: span 2; } .gal > div:nth-child(6) { grid-column: span 2; }
+.gal svg { width: 100%; height: 100%; transition: transform .8s; } .gal > div:hover svg { transform: scale(1.07); }
+
+/* visit */
+.visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.map { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/3; border: 1px solid var(--line); }
+.hours { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+.hours td { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; }
+.hours tr.today td { font-weight: 700; color: var(--accent); }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 700; font-size: 17px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::after { content: "+"; font-size: 22px; line-height: 1; transition: transform .3s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); margin-top: 10px; }
+
+/* footer */
+.ftr { background: var(--ink); color: #e9e2d6; padding: 80px 0 30px; margin-top: 40px; }
+.ftr .top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
+.ftr h2 { font-size: clamp(34px, 4vw, 52px); color: #fff; }
+.ftr form { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+.ftr input { flex: 1; min-width: 200px; min-height: 50px; border-radius: 999px; border: 1px solid #ffffff30; background: transparent; padding: 0 20px; color: #fff; }
+.ftr h5 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; opacity: .55; margin: 0 0 14px; }
+.ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font-size: 15px; }
+.ftr .bot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 60px; padding-top: 22px; border-top: 1px solid #ffffff1f; font-size: 13px; opacity: .6; }
+
+@media (max-width: 980px) {
+  .hero .wrap, .story .wrap, .brunch .wrap, .book .wrap, .visit .wrap { grid-template-columns: 1fr; }
+  .ftr .top { grid-template-columns: 1fr 1fr; }
+  .mlist { grid-template-columns: 1fr; }
+  .gal { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; } .gal > div:nth-child(6) { grid-column: span 1; }
+}
+@media (max-width: 820px) {
+  .hdr nav { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--bg); flex-direction: column; gap: 0; padding: 8px 24px 20px; border-bottom: 1px solid var(--line); }
+  body.nav-open .hdr nav { display: flex; } .hdr nav a { padding: 14px 0; border-top: 1px solid var(--line); opacity: 1; }
+  .nav-toggle { display: block; } .hdr .act .btn, .hdr .open { display: none; } .hdr .act { margin-left: auto; }
+  .sec { padding: 80px 0; } .menu-tools { grid-template-columns: 1fr; }
+  .brunch { margin: 0 12px; border-radius: 26px; } .ftr .top { grid-template-columns: 1fr; }
+  .f1 { left: 0; } .f2 { right: 0; }
+}
+</style>
 </head>
-<body>
-  <!-- Concept demo for a fictional business, by Rohid Baig.
-       Edit the config below, or replace this whole file with a hand-built site. -->
-  <script>
-    window.DEMO = {
-      "name": "The Urban Spoon",
-      "tagline": "Modern casual dining",
-      "layout": "split",
-      "palette": [
-        "#f4efe6",
-        "#fffaf2",
-        "#e2a63b",
-        "#c4532d",
-        "#4f7a4a",
-        "#23211f"
-      ],
-      "theme": {
-        "bg": "#f6f1e8",
-        "surface": "#efe7da",
-        "card": "#fffaf2",
-        "ink": "#1f1d1a",
-        "muted": "#6d665c",
-        "line": "#e0d7c7",
-        "accent": "#d9962b",
-        "accentInk": "#1f1d1a",
-        "radius": "20px"
-      },
-      "fonts": {
-        "display": "DM Serif Display",
-        "body": "DM Sans",
-        "weight": 400,
-        "axes": {
-          "DM Serif Display": "ital@0;1"
-        }
-      },
-      "nav": [
-        [
-          "About",
-          "about"
-        ],
-        [
-          "Signatures",
-          "signatures"
-        ],
-        [
-          "Menu",
-          "menu"
-        ],
-        [
-          "Gallery",
-          "gallery"
-        ],
-        [
-          "Visit",
-          "reserve"
-        ]
-      ],
-      "cta": [
-        "Book a table",
-        "reserve"
-      ],
-      "hero": {
-        "eyebrow": "Open daily · 12 PM – 11 PM",
-        "title": "Good food,<br>great company, <em>every day.</em>",
-        "text": "A relaxed neighbourhood restaurant serving seasonal plates, wood-fired favourites and the best brunch in town.",
-        "primary": [
-          "Reserve a table",
-          "reserve"
-        ],
-        "secondary": [
-          "View menu",
-          "menu"
-        ],
-        "art": [
-          "plate"
-        ],
-        "shape": "arch"
-      },
-      "sections": [
-        "hero",
-        "intro",
-        "cards",
-        "menu",
-        "gallery",
-        "band",
-        "reserve"
-      ],
-      "intro": {
-        "eyebrow": "Our story",
-        "title": "A kitchen built around the table.",
-        "text": "We cook simple food with honest ingredients from local farms, plated with care and served without fuss. Come for lunch, stay for dessert.",
-        "art": "bowl",
-        "stats": [
-          [
-            "40+",
-            "Dishes on the menu"
-          ],
-          [
-            "120",
-            "Seats inside & out"
-          ],
-          [
-            "4.8★",
-            "Average guest rating"
-          ]
-        ]
-      },
-      "cards": {
-        "id": "signatures",
-        "eyebrow": "Chef's picks",
-        "title": "Signature plates",
-        "text": "The dishes our regulars order again and again.",
-        "items": [
-          {
-            "art": "plate",
-            "name": "Smoked Paneer Steak",
-            "text": "Charred paneer, roasted peppers, herb butter and garlic mash.",
-            "meta": "Main",
-            "price": "₹420"
-          },
-          {
-            "art": "bowl",
-            "name": "Urban Ramen Bowl",
-            "text": "Slow-cooked broth, noodles, soft egg, greens and chilli oil.",
-            "meta": "Bowl",
-            "price": "₹360"
-          },
-          {
-            "art": "cake",
-            "name": "Burnt Basque Cheesecake",
-            "text": "Caramelised top, creamy centre, berry compote.",
-            "meta": "Dessert",
-            "price": "₹280"
-          }
-        ]
-      },
-      "menu": {
-        "center": true,
-        "eyebrow": "Menu",
-        "title": "Something for everyone",
-        "groups": [
-          {
-            "name": "Starters",
-            "items": [
-              [
-                "Crispy Corn Bhel",
-                "Sweet corn, onion, tamarind, sev",
-                "₹220"
-              ],
-              [
-                "Garlic Prawns",
-                "Butter, chilli, lemon, toasted bread",
-                "₹390",
-                "Popular"
-              ],
-              [
-                "Mezze Board",
-                "Hummus, baba ganoush, pita, olives",
-                "₹340"
-              ],
-              [
-                "Tomato Basil Soup",
-                "Roasted tomato, cream, croutons",
-                "₹190"
-              ]
-            ]
-          },
-          {
-            "name": "Mains",
-            "items": [
-              [
-                "Wood-fired Margherita",
-                "San Marzano tomato, mozzarella, basil",
-                "₹380"
-              ],
-              [
-                "Grilled Chicken Platter",
-                "Herb rice, salad, peri-peri sauce",
-                "₹450",
-                "Chef pick"
-              ],
-              [
-                "Mushroom Risotto",
-                "Arborio, parmesan, truffle oil",
-                "₹410"
-              ],
-              [
-                "Fish & Chips",
-                "Beer-battered basa, tartare, fries",
-                "₹430"
-              ]
-            ]
-          },
-          {
-            "name": "Desserts",
-            "items": [
-              [
-                "Sizzling Brownie",
-                "With vanilla ice cream",
-                "₹240"
-              ],
-              [
-                "Tiramisu Jar",
-                "Espresso, mascarpone, cocoa",
-                "₹260"
-              ],
-              [
-                "Gulab Jamun Cheesecake",
-                "Our house favourite",
-                "₹270",
-                "New"
-              ],
-              [
-                "Seasonal Sorbet",
-                "Ask for today’s flavour",
-                "₹180"
-              ]
-            ]
-          },
-          {
-            "name": "Drinks",
-            "items": [
-              [
-                "Cold Coffee",
-                "Thick and creamy",
-                "₹180"
-              ],
-              [
-                "Mint Lime Cooler",
-                "Fresh, fizzy, cold",
-                "₹150"
-              ],
-              [
-                "Iced Hibiscus Tea",
-                "Lightly sweet",
-                "₹160"
-              ],
-              [
-                "Mango Lassi",
-                "Seasonal Alphonso",
-                "₹170"
-              ]
-            ]
-          }
-        ]
-      },
-      "gallery": {
-        "eyebrow": "Gallery",
-        "title": "Inside The Urban Spoon",
-        "items": [
-          [
-            "plate",
-            "Weekend brunch"
-          ],
-          [
-            "bowl"
-          ],
-          [
-            "cake"
-          ],
-          [
-            "bread",
-            "Fresh from the oven"
-          ],
-          [
-            "plate"
-          ],
-          [
-            "glass"
-          ]
-        ]
-      },
-      "band": {
-        "title": "Planning a birthday or team dinner? <em>We host groups up to 40.</em>",
-        "cta": [
-          "Enquire now",
-          "reserve"
-        ]
-      },
-      "reserve": {
-        "eyebrow": "Visit us",
-        "title": "Book your table",
-        "text": "Walk-ins are welcome, but weekends fill up fast.",
-        "formTitle": "Reserve a table",
-        "button": "Request booking",
-        "fields": [
-          [
-            "Name",
-            "text",
-            "Your name"
-          ],
-          [
-            "Phone",
-            "tel",
-            "+91"
-          ],
-          [
-            "Date",
-            "date"
-          ],
-          [
-            "Time",
-            "select",
-            [
-              "12:30 PM",
-              "1:30 PM",
-              "7:00 PM",
-              "8:00 PM",
-              "9:00 PM"
-            ]
-          ],
-          [
-            "Guests",
-            "select",
-            [
-              "2 guests",
-              "3 guests",
-              "4 guests",
-              "5–8 guests",
-              "Large group"
-            ]
-          ],
-          [
-            "Occasion",
-            "select",
-            [
-              "Just dinner",
-              "Birthday",
-              "Anniversary",
-              "Business meal"
-            ]
-          ],
-          [
-            "Notes",
-            "textarea",
-            "Allergies, seating preference…"
-          ]
-        ]
-      },
-      "info": [
-        [
-          "pin",
-          "Address",
-          "14 Park Street, Banjara Hills, Hyderabad"
-        ],
-        [
-          "clock",
-          "Hours",
-          "Mon–Sun · 12:00 PM – 11:00 PM"
-        ],
-        [
-          "phone",
-          "Phone",
-          "+91 00000 00000"
-        ]
-      ]
-    }
-  </script>
-  <script src="../_engine/engine.js"></script>
+<body data-tax="0.05">
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="The Urban Spoon home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#c4532d"/><ellipse cx="16" cy="11" rx="5" ry="6.5" fill="#fffaf2"/><rect x="14.8" y="16" width="2.4" height="11" rx="1.2" fill="#fffaf2"/></svg>
+      The Urban Spoon
+    </a>
+    <nav aria-label="Main"><a href="#story">Story</a><a href="#signatures">Signatures</a><a href="#menu">Menu</a><a href="#book">Book</a><a href="#visit">Visit</a></nav>
+    <div class="act">
+      <span class="open" data-open-now data-open="12:00" data-close="23:00" data-close-label="11 PM" data-open-label="12 PM"></span>
+      <button class="cart-btn" data-cart-open aria-label="Open your order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-count>0</b></button>
+      <a class="btn btn-a btn-sm" href="#book">Book a table</a>
+      <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="chip">🌿 New seasonal menu is here</span>
+        <h1 aria-label="Good food, great company, every day.">
+          <span class="w" style="--i:0">Good</span> <span class="w" style="--i:1">food,</span><br>
+          <span class="w" style="--i:2">great</span> <span class="w" style="--i:3">company,</span><br>
+          <em class="w" style="--i:4">every</em> <em class="w" style="--i:5">day.</em>
+        </h1>
+        <p class="lead">A relaxed neighbourhood restaurant serving seasonal plates, wood-fired favourites and the best weekend brunch in Banjara Hills.</p>
+        <div class="ctas">
+          <a class="btn btn-a" href="#book">Reserve a table</a>
+          <a class="btn btn-o" href="#menu">Order online</a>
+        </div>
+        <div class="perks"><span>Wood-fired oven</span><span>Local farm produce</span><span>Brunch on weekends</span></div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="disc"></div>
+        <div class="plate" id="spin" data-art="plate:paneer:#efe5d3:9"></div>
+        <div class="float f1"><div><small>Chef’s pick</small><b>Smoked Paneer Steak</b><small>₹420</small></div><button class="add" data-add='{"id":"paneer","name":"Smoked Paneer Steak","price":420}' aria-label="Add Smoked Paneer Steak">+</button></div>
+        <div class="float f2"><div><small>This weekend</small><b>Brunch · 9 AM – 1 PM</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band marquee" aria-hidden="true"><div><span>Wood-fired</span><span>Seasonal plates</span><span>Local farms</span><span>Weekend brunch</span><span>Craft mocktails</span><span>Private dining</span></div><div><span>Wood-fired</span><span>Seasonal plates</span><span>Local farms</span><span>Weekend brunch</span><span>Craft mocktails</span><span>Private dining</span></div></div>
+
+  <section class="sec story" id="story">
+    <div class="wrap">
+      <div class="pic" data-reveal data-art="interior:warm"></div>
+      <div>
+        <p class="eyebrow" data-reveal>Our story</p>
+        <h2 style="font-size:clamp(38px,5vw,62px);margin-top:10px;--d:1" data-reveal>A kitchen built around the <em>table.</em></h2>
+        <p class="body" data-reveal style="--d:2">We cook simple food with honest ingredients from farms within 100 km, plated with care and served without fuss. Come for lunch, stay for dessert, and bring everyone.</p>
+        <div class="stats" data-reveal style="--d:3">
+          <div><b data-count="40" data-suffix="+">0</b><span>Dishes on the menu</span></div>
+          <div><b data-count="120">0</b><span>Seats inside &amp; out</span></div>
+          <div><b data-count="6">0</b><span>Partner farms</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="signatures" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">Signature plates</p><h2>The dishes our regulars <em>order again.</em></h2></div>
+        <div class="car-ctl"><button data-car-prev="sig" aria-label="Previous dishes">←</button><button data-car-next="sig" aria-label="Next dishes">→</button></div>
+      </div>
+      <div class="car" data-carousel="sig" id="sigs"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu" style="background:var(--surface)">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Menu</p><h2>Something for <em>everyone.</em></h2></div><p>Search the menu, filter by what you like, and add dishes to your order for pickup or delivery.</p></div>
+      <div class="menu-tools">
+        <label class="search"><span class="sr">Search the menu</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search dishes, e.g. paneer, pasta…" autocomplete="off"></label>
+        <div class="pills" role="group" aria-label="Filter">
+          <button class="pill" data-f="all" aria-pressed="true">All</button>
+          <button class="pill" data-f="v" aria-pressed="false">🌱 Veg</button>
+          <button class="pill" data-f="s" aria-pressed="false">🌶 Spicy</button>
+          <button class="pill" data-f="c" aria-pressed="false">★ Chef’s pick</button>
+        </div>
+      </div>
+      <div class="cats" role="tablist" aria-label="Menu sections"></div>
+      <div class="mlist" id="mlist" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-bottom:0">
+    <div class="brunch">
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" style="color:#f6d58e">Saturdays &amp; Sundays · 9 AM – 1 PM</p>
+          <h2 style="margin-top:12px">Weekend brunch, <em>done properly.</em></h2>
+          <ul>
+            <li><span>Shakshuka with sourdough</span><b>₹340</b></li>
+            <li><span>Masala French toast</span><b>₹290</b></li>
+            <li><span>Avocado &amp; feta smash</span><b>₹360</b></li>
+            <li><span>Bottomless filter coffee</span><b>₹160</b></li>
+          </ul>
+          <div class="ctas"><a class="btn" style="background:#f6f1e8;color:var(--sage)" href="#book">Book brunch</a></div>
+        </div>
+        <div class="art" data-art="plate:salad:#4f6c44:21" data-reveal></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec book" id="book">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Reservations</p>
+        <h2 style="font-size:clamp(38px,5vw,62px);margin-top:10px">Book your <em>table.</em></h2>
+        <p class="lead">Pick a day, a time and how many of you are coming. Walk-ins are welcome, but weekends fill up fast.</p>
+        <div class="info">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>14 Park Street, Banjara Hills</b><span>Hyderabad · valet parking available</span></div></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M6 7v13h12V7M9 3h6"/></svg><div><b>Private dining for up to 40</b><span>Birthdays, team dinners and family events</span></div></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><div><b>+91 00000 00000</b><span>Call for groups larger than 12</span></div></div>
+        </div>
+      </div>
+      <div class="card" data-reveal><div class="bk" data-booking data-windows="12:00-15:30,19:00-23:00"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Gallery</p><h2>Inside The Urban <em>Spoon.</em></h2></div><p>Tap any photo to view it larger.</p></div>
+      <div class="gal" data-lightbox>
+        <div data-art="interior:warm:#2a1a12:3" data-caption="The dining room at golden hour"></div>
+        <div data-art="plate:pasta:#e8dfcf:5" data-caption="Pesto pasta with burrata"></div>
+        <div data-art="bowl:ramen:#2b2622:8" data-caption="Urban Ramen Bowl"></div>
+        <div data-art="plate:cheesecake:#efe5d3:4" data-caption="Burnt Basque cheesecake"></div>
+        <div data-art="pizza:#1c1a17:6" data-caption="From the wood-fired oven"></div>
+        <div data-art="plate:steak:#e5dccb:12" data-caption="Mushroom steak, herb butter"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec visit" id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Visit us</p>
+        <h2 style="font-size:clamp(38px,5vw,62px);margin-top:10px">Find your way <em>here.</em></h2>
+        <div class="map" style="margin-top:28px">
+          <svg viewBox="0 0 400 300" aria-label="Map showing The Urban Spoon on Park Street"><rect width="400" height="300" fill="#efe7da"/><path d="M0 210 L400 150" stroke="#fff" stroke-width="22"/><path d="M140 0 L190 300" stroke="#fff" stroke-width="16"/><path d="M0 70 Q200 110 400 40" stroke="#fff" stroke-width="10"/><path d="M300 0 L320 300" stroke="#fff" stroke-width="10"/><rect x="20" y="230" width="90" height="60" rx="8" fill="#cfe0c3"/><circle cx="350" cy="250" r="40" fill="#cfe0c3"/><path d="M0 30 Q100 60 140 0" stroke="#bfd8e8" stroke-width="18" fill="none"/><text x="230" y="168" font-size="11" fill="#8a8173" transform="rotate(-8 230 168)" font-family="Manrope">Park Street</text><g transform="translate(228 128)"><circle r="26" fill="#c4532d" opacity=".18"/><path d="M0 0 C-14 -16 -14 -34 0 -38 C14 -34 14 -16 0 0Z" fill="#c4532d"/><circle cy="-26" r="6" fill="#fff"/></g></svg>
+        </div>
+        <table class="hours" id="hours" aria-label="Opening hours"></table>
+      </div>
+      <div>
+        <p class="eyebrow">Good to know</p>
+        <h3 style="font-size:32px;margin:10px 0 12px">Questions guests ask</h3>
+        <details open><summary>Do you have vegetarian and vegan options?</summary><p>Yes. More than half the menu is vegetarian, and our team can adapt many dishes to be vegan. Look for the 🌱 tag.</p></details>
+        <details><summary>Is there parking?</summary><p>Valet parking is available every evening and all day on weekends.</p></details>
+        <details><summary>Are kids welcome?</summary><p>Absolutely. We have high chairs and a small kids’ menu.</p></details>
+        <details><summary>Can I book the whole space for an event?</summary><p>The private room seats 40 and the full restaurant 120. Use the booking form and mention your event, or call us.</p></details>
+        <details><summary>Do you deliver?</summary><p>Order online for pickup, or through our delivery partners within 5 km.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h2>Hungry for news?</h2>
+        <p style="opacity:.7;margin-top:10px">New menus, brunch specials and events. One email a month.</p>
+        <form data-demo><label class="sr" for="nl">Email</label><input id="nl" type="email" required placeholder="you@email.com"><button class="btn btn-a" type="submit">Subscribe</button></form>
+      </div>
+      <div><h5>Explore</h5><ul><li><a href="#menu">Menu</a></li><li><a href="#signatures">Signatures</a></li><li><a href="#book">Reservations</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+      <div><h5>Visit</h5><ul><li>14 Park Street</li><li>Banjara Hills, Hyderabad</li><li>Daily 12 PM – 11 PM</li><li>Brunch Sat–Sun 9 AM – 1 PM</li></ul></div>
+    </div>
+    <div class="bot"><span>© <span id="yr"></span> The Urban Spoon. Fictional business, concept demo.</span><a href="../../index.html#projects" target="_top">Website by Rohid Baig</a></div>
+  </div>
+</footer>
+
+<script src="../_premium/art.js"></script>
+<script src="../_premium/common.js"></script>
+<script>
+{
+  const { $, $$, esc, fmt } = window.Demo
+  document.getElementById('yr').textContent = new Date().getFullYear()
+
+  // header border + plate rotation on scroll
+  const hdr = $('#hdr'), spin = $('#spin')
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  addEventListener('scroll', () => {
+    hdr.classList.toggle('scrolled', scrollY > 10)
+    if (!reduce && spin) spin.style.transform = `rotate(${scrollY * 0.12}deg)`
+  }, { passive: true })
+
+  // signature dishes
+  const sigs = [
+    { id: 'paneer', name: 'Smoked Paneer Steak', text: 'Charred paneer, roasted peppers, herb butter and garlic mash.', price: 420, art: 'plate:paneer:#efe5d3:9', ingredients: 'Paneer, bell peppers, garlic, potato, butter, microgreens', allergens: 'Dairy', spice: 1, tag: 'Chef’s pick' },
+    { id: 'ramen', name: 'Urban Ramen Bowl', text: 'Slow-cooked broth, noodles, soft egg, greens and chilli oil.', price: 360, art: 'bowl:ramen:#2b2622:8', ingredients: 'Wheat noodles, mushroom broth, egg, bok choy, nori, chilli oil', allergens: 'Gluten, egg, soy', spice: 2, tag: 'Bestseller' },
+    { id: 'pasta', name: 'Pesto Burrata Pasta', text: 'Hand-rolled pasta, basil pesto, burrata and blistered tomatoes.', price: 410, art: 'plate:pasta:#e8dfcf:5', ingredients: 'Pasta, basil, pine nuts, burrata, cherry tomatoes, parmesan', allergens: 'Gluten, dairy, nuts', spice: 0, tag: 'Vegetarian' },
+    { id: 'steak', name: 'Mushroom Steak', text: 'Pressed portobello, chimichurri, crushed potatoes and greens.', price: 440, art: 'plate:steak:#e5dccb:12', ingredients: 'Portobello, parsley, garlic, potato, greens', allergens: 'None listed', spice: 1, tag: 'Vegan' },
+    { id: 'pizza', name: 'Wood-fired Margherita', text: 'San Marzano tomato, fior di latte and basil from the oven.', price: 380, art: 'pizza:#1c1a17:6', ingredients: 'Sourdough base, tomato, mozzarella, basil, olive oil', allergens: 'Gluten, dairy', spice: 0, tag: 'From the oven' },
+    { id: 'cheesecake', name: 'Burnt Basque Cheesecake', text: 'Caramelised top, creamy centre, berry compote.', price: 280, art: 'plate:cheesecake:#efe5d3:4', ingredients: 'Cream cheese, eggs, sugar, berries', allergens: 'Dairy, egg', spice: 0, tag: 'Dessert' },
+  ]
+  $('#sigs').innerHTML = sigs.map((d) => `
+    <article class="sig" data-dish='${esc(JSON.stringify(d))}' tabindex="0" aria-label="${esc(d.name)}, ${fmt(d.price)}. Open details">
+      <div class="art">${window.Art.draw(d.art)}</div>
+      <div class="in"><span class="chip" style="justify-self:start">${esc(d.tag)}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
+      <div class="row"><b>${fmt(d.price)}</b><button class="addb" data-add='${esc(JSON.stringify({ id: d.id, name: d.name, price: d.price }))}'>+ Add</button></div></div>
+    </article>`).join('')
+  $('#sigs').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('.sig')) e.target.click() })
+
+  // menu
+  const M = {
+    Starters: [['Crispy Corn Bhel', 'Sweet corn, onion, tamarind, sev', 220, 'v'], ['Garlic Prawns', 'Butter, chilli, lemon, toasted bread', 390, 'sc'], ['Mezze Board', 'Hummus, baba ganoush, pita, olives', 340, 'v'], ['Tomato Basil Soup', 'Roasted tomato, cream, croutons', 190, 'v'], ['Chilli Paneer Bao', 'Two steamed buns, pickled onion', 280, 'vs'], ['Chicken Satay', 'Peanut sauce, cucumber relish', 320, '']],
+    Mains: [['Wood-fired Margherita', 'San Marzano tomato, mozzarella, basil', 380, 'v'], ['Grilled Chicken Platter', 'Herb rice, salad, peri-peri sauce', 450, 'sc'], ['Mushroom Risotto', 'Arborio, parmesan, truffle oil', 410, 'vc'], ['Fish & Chips', 'Beer-battered basa, tartare, fries', 430, ''], ['Smoked Paneer Steak', 'Peppers, herb butter, mash', 420, 'vc'], ['Thai Green Curry', 'Jasmine rice, veg or chicken', 390, 's']],
+    Desserts: [['Sizzling Brownie', 'With vanilla ice cream', 240, 'v'], ['Tiramisu Jar', 'Espresso, mascarpone, cocoa', 260, 'v'], ['Gulab Jamun Cheesecake', 'Our house favourite', 270, 'vc'], ['Seasonal Sorbet', 'Ask for today’s flavour', 180, 'v']],
+    Drinks: [['Cold Coffee', 'Thick and creamy', 180, 'v'], ['Mint Lime Cooler', 'Fresh, fizzy, cold', 150, 'v'], ['Iced Hibiscus Tea', 'Lightly sweet', 160, 'v'], ['Spiced Mango Lassi', 'Alphonso, cardamom', 170, 'v']],
+  }
+  let cat = 'All', filter = 'all', q = ''
+  const cats = ['All', ...Object.keys(M)]
+  $('.cats').innerHTML = cats.map((c) => `<button class="cat" role="tab" aria-selected="${c === cat}" data-c="${c}">${c}</button>`).join('')
+  const tagHtml = (t) => (t.includes('v') ? '<span class="tag v">🌱 Veg</span>' : '') + (t.includes('s') ? '<span class="tag s">🌶 Spicy</span>' : '') + (t.includes('c') ? '<span class="tag c">★ Chef’s pick</span>' : '')
+  function renderMenu() {
+    const rows = Object.entries(M).filter(([c]) => cat === 'All' || c === cat).flatMap(([c, items]) => items.map((i) => [c, ...i]))
+      .filter(([, n, d, , t]) => (filter === 'all' || t.includes(filter)) && (!q || (n + ' ' + d).toLowerCase().includes(q)))
+    $('#mlist').innerHTML = rows.length ? rows.map(([c, n, d, p, t], i) => `
+      <div class="mi" style="animation-delay:${Math.min(i, 12) * 30}ms"><h4>${esc(n)}</h4><div class="side"><b>${fmt(p)}</b><button class="addb" data-add='${esc(JSON.stringify({ id: n.toLowerCase().replace(/\W+/g, '-'), name: n, price: p }))}'>+ Add</button></div><p>${esc(d)}</p><div class="tags">${tagHtml(t)}</div></div>`).join('')
+      : `<p class="none">No dishes match “${esc(q)}”. Try another search or filter.</p>`
+  }
+  $('.cats').addEventListener('click', (e) => { const b = e.target.closest('.cat'); if (!b) return; cat = b.dataset.c; $$('.cat').forEach((x) => x.setAttribute('aria-selected', x === b)); renderMenu() })
+  $$('.pill').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; $$('.pill').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderMenu() }))
+  $('#q').addEventListener('input', (e) => { q = e.target.value.trim().toLowerCase(); renderMenu() })
+  renderMenu()
+
+  // hours with today highlighted
+  const H = [['Monday', '12 PM – 11 PM'], ['Tuesday', '12 PM – 11 PM'], ['Wednesday', '12 PM – 11 PM'], ['Thursday', '12 PM – 11 PM'], ['Friday', '12 PM – 12 AM'], ['Saturday', '9 AM – 12 AM'], ['Sunday', '9 AM – 11 PM']]
+  const today = (new Date().getDay() + 6) % 7
+  $('#hours').innerHTML = H.map(([d, h], i) => `<tr class="${i === today ? 'today' : ''}"><td>${d}${i === today ? ' · Today' : ''}</td><td>${h}</td></tr>`).join('')
+}
+</script>
 </body>
 </html>

@@ -12,6 +12,7 @@
 //    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries
 //    description one or two lines for the card
 //    tech        badges
+//    featured    true for the hand-built flagship demos (shows a "Featured" badge)
 //    demoUrl     the website itself. Local demos live in /public/demos/<id>/ (relative path, no leading slash).
 //                ▸ To use your own build or a hosted site, replace this URL.
 //                ▸ Set it to '' to mark the project as "coming soon": the card
@@ -41,8 +42,9 @@ const raw = [
     name: 'The Urban Spoon',
     category: 'Restaurant',
     filters: ['restaurants'],
-    description: 'Modern casual dining site with a tabbed menu, chef’s picks and an online table booking form.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Full restaurant site: searchable menu with filters, dish detail pop-ups, live order cart, table booking with time slots and a gallery lightbox.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    featured: true,
     demoUrl: 'demos/urban-spoon/index.html',
   },
   {
@@ -50,8 +52,9 @@ const raw = [
     name: 'Spice Route Kitchen',
     category: 'Indian Restaurant',
     filters: ['restaurants'],
-    description: 'Traditional Indian cuisine in a rich, modern dark theme with regional menu sections.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Luxury dark theme with an interactive map of India’s regions, flip-card spice library and a build-your-own tasting menu.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    featured: true,
     demoUrl: 'demos/spice-route/index.html',
   },
   {
@@ -59,8 +62,9 @@ const raw = [
     name: 'The Hungry Fork',
     category: 'Restaurant',
     filters: ['restaurants'],
-    description: 'Bold, editorial food brand with big type, daily specials and quick reservations.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Bold street-food brand with an animated build-your-burger tool, live price and calories, a deal countdown and a cart.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    featured: true,
     demoUrl: 'demos/hungry-fork/index.html',
   },
   {

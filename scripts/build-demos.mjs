@@ -1,6 +1,6 @@
 // Writes public/demos/<id>/index.html for every config in demos.config.mjs.
 // Usage: npm run demos
-import { mkdirSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import demos from './demos.config.mjs'
@@ -9,6 +9,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'demo
 
 for (const d of demos) {
   const { id, ...cfg } = d
+  // Hand-built sites (marked "data-handbuilt" in their HTML) are never overwritten.
+  const out = join(root, id, 'index.html')
+  if (existsSync(out) && readFileSync(out, 'utf8').includes('data-handbuilt')) {
+    console.log('skip', `demos/${id}/index.html (hand-built)`)
+    continue
+  }
   const html = `<!doctype html>
 <html lang="en">
 <head>

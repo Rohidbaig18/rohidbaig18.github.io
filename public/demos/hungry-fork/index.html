@@ -1,321 +1,422 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <title>The Hungry Fork | Contemporary food & dining</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../_engine/engine.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Hungry Fork | Burgers, wings &amp; shakes</title>
+<meta name="description" content="The Hungry Fork: smash burgers, loaded fries, wings and thick shakes. Build your own burger. Concept demo website.">
+<meta name="theme-color" content="#ffc233">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_premium/common.css">
+<!-- data-handbuilt: this demo is hand-built; scripts/build-demos.mjs leaves it alone -->
+<style>
+:root { --bg:#fff8ea; --surface:#fff; --ink:#161311; --muted:#5c544b; --line:#161311; --accent:#ff4d1c; --accent-ink:#fff; --yellow:#ffc233; --green:#2f8f5b; --pink:#ff9ec4; --radius:18px; --display:"Archivo Black"; --body:"Space Grotesk"; }
+h1, h2, h3 { font-weight: 400; text-transform: uppercase; letter-spacing: -.01em; line-height: .92; }
+.btn { border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); border-radius: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+.btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+.btn-a { background: var(--accent); color: #fff; }
+.btn-y { background: var(--yellow); color: var(--ink); }
+.btn-w { background: #fff; color: var(--ink); }
+.box { border: 2.5px solid var(--ink); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
+.sticker { display: inline-block; font-family: var(--display); text-transform: uppercase; background: var(--ink); color: var(--yellow); padding: 6px 14px; border-radius: 999px; font-size: 14px; transform: rotate(-3deg); }
+
+/* header */
+.hdr { position: sticky; top: 0; z-index: 50; background: var(--yellow); border-bottom: 2.5px solid var(--ink); }
+.hdr .wrap { height: 74px; display: flex; align-items: center; gap: 24px; }
+.logo { font-family: var(--display); font-size: 24px; text-transform: uppercase; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.logo svg { width: 38px; height: 38px; }
+.hdr nav { display: flex; gap: 6px; margin-left: auto; }
+.hdr nav a { font-weight: 700; padding: 10px 14px; border-radius: 10px; text-transform: uppercase; font-size: 14px; }
+.hdr nav a:hover { background: var(--ink); color: var(--yellow); }
+.hdr .cart-btn { border-width: 2.5px; background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+
+/* hero */
+.hero { background: var(--yellow); border-bottom: 2.5px solid var(--ink); overflow: hidden; position: relative; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 20px; padding-top: 50px; padding-bottom: 70px; position: relative; z-index: 2; }
+.hero h1 { font-family: var(--display); font-size: clamp(60px, 10vw, 150px); margin: 20px 0 18px; }
+.hero h1 .o { color: var(--accent); -webkit-text-stroke: 0; display: inline-block; }
+.hero h1 .s { color: transparent; -webkit-text-stroke: 3px var(--ink); }
+.hero h1 .l { display: block; animation: slam .7s cubic-bezier(.2,1.4,.4,1) both; animation-delay: calc(var(--i) * 120ms); }
+@keyframes slam { from { opacity: 0; transform: translateY(-60px) rotate(-4deg) scale(1.2); } }
+.hero p { font-size: 19px; max-width: 470px; font-weight: 500; }
+.hero .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+.hero .meta { display: flex; gap: 26px; margin-top: 34px; font-weight: 700; flex-wrap: wrap; }
+.hero .meta b { font-family: var(--display); font-size: 34px; display: block; line-height: 1; }
+.burst { overflow: visible; position: absolute; width: 900px; height: 900px; right: -220px; top: 50%; margin-top: -450px; animation: spin 50s linear infinite; z-index: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.hb { position: relative; aspect-ratio: 1; max-width: 560px; width: 100%; justify-self: center; }
+.hb > div { position: absolute; inset: 0; }
+.hb .ly { animation: drop .7s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 110ms + 300ms); }
+@keyframes drop { from { opacity: 0; transform: translateY(-120px); } }
+.hb .price { position: absolute; right: 2%; top: 8%; width: 130px; height: 130px; background: var(--accent); color: #fff; border: 2.5px solid var(--ink); border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--display); transform: rotate(12deg); box-shadow: 4px 4px 0 var(--ink); z-index: 3; line-height: 1; }
+.hb .price b { font-size: 38px; display: block; } .hb .price small { font-size: 12px; }
+.hb .tag2 { position: absolute; left: 0; bottom: 14%; z-index: 3; transform: rotate(-6deg); }
+
+.tick { background: var(--ink); color: var(--yellow); padding: 14px 0; font-family: var(--display); font-size: 24px; text-transform: uppercase; border-bottom: 2.5px solid var(--ink); --mq: 22s; }
+.tick span::after { content: "✸"; color: var(--accent); margin-left: 40px; }
+
+.sec { padding: 110px 0; }
+.sh { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 44px; }
+.sh h2 { font-family: var(--display); font-size: clamp(46px, 7vw, 96px); }
+.sh p { max-width: 420px; font-size: 17px; color: var(--muted); font-weight: 500; }
+
+/* builder */
+.builder { background: var(--ink); color: #fff; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); }
+.builder .sh p { color: #cfc6ba; }
+.bgrid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.stage { position: sticky; top: 100px; background: var(--yellow); border: 2.5px solid #fff; border-radius: 26px; padding: 20px; color: var(--ink); }
+.stage .canvas { aspect-ratio: 1; position: relative; }
+.stage .canvas svg { width: 100%; height: 100%; }
+.stage .canvas .ly { animation: drop .5s cubic-bezier(.3,1.5,.5,1) both; }
+.stage .canvas.settled .ly { animation: none; }
+.stage .read { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.stage .read div { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: 10px 12px; }
+.stage .read small { font-size: 11px; text-transform: uppercase; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+.stage .read b { font-family: var(--display); font-size: 26px; display: block; line-height: 1.1; }
+.stage .name { position: absolute; left: 10px; top: 6px; z-index: 2; }
+.step { margin-bottom: 30px; }
+.step h3 { font-family: var(--display); font-size: 22px; display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.step h3 i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-size: 15px; }
+.step h3 small { font-family: var(--body); text-transform: none; font-size: 14px; color: #a89f94; font-weight: 500; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; }
+.ch { background: transparent; color: #fff; border: 2px solid #5a524a; border-radius: 12px; min-height: 48px; padding: 8px 14px; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; text-align: left; transition: border-color .15s, background .15s, transform .15s; }
+.ch:hover { border-color: #fff; }
+.ch small { font-weight: 500; color: #a89f94; font-size: 13px; }
+.ch[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--ink); transform: rotate(-1.5deg); }
+.ch[aria-pressed="true"] small { color: var(--ink); }
+.ch .sw { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; flex: none; }
+.bactions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; }
+.bactions .btn { box-shadow: 4px 4px 0 #fff; border-color: #fff; }
+
+/* menu cards */
+.fil { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+.fil button { min-height: 46px; padding: 0 20px; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; font-weight: 700; text-transform: uppercase; font-size: 14px; }
+.fil button[aria-pressed="true"] { background: var(--ink); color: var(--yellow); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.fc { display: flex; flex-direction: column; overflow: hidden; transition: transform .2s, box-shadow .2s; animation: pop .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.9); } }
+.fc:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 10px 10px 0 var(--ink); }
+.fc .art { aspect-ratio: 4/3; border-bottom: 2.5px solid var(--ink); position: relative; }
+.fc .art svg { width: 100%; height: 100%; }
+.fc .art .sticker { position: absolute; top: 14px; left: 14px; }
+.fc .in { padding: 18px 20px 20px; display: grid; gap: 6px; flex: 1; }
+.fc h3 { font-family: var(--display); font-size: 24px; }
+.fc p { color: var(--muted); font-size: 15px; }
+.fc .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; }
+.fc .row b { font-family: var(--display); font-size: 26px; }
+.plus { width: 48px; height: 48px; border-radius: 14px; background: var(--accent); color: #fff; border: 2.5px solid var(--ink); font-size: 26px; line-height: 1; box-shadow: 3px 3px 0 var(--ink); transition: transform .15s; }
+.plus:hover { transform: rotate(90deg); }
+
+/* combos & deal */
+.deal { background: var(--accent); color: #fff; border-top: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); position: relative; overflow: hidden; }
+.deal .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; }
+.deal h2 { font-family: var(--display); font-size: clamp(50px, 7vw, 100px); }
+.deal h2 span { color: var(--yellow); }
+.cd { display: flex; gap: 10px; margin: 26px 0; font-family: var(--display); font-size: 44px; align-items: center; }
+.cd span { background: var(--ink); color: var(--yellow); padding: 8px 14px; border-radius: 12px; min-width: 84px; text-align: center; }
+.deal .art { aspect-ratio: 1; max-width: 440px; width: 100%; justify-self: center; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.deal .art svg { width: 100%; height: 100%; }
+.combos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.combo { padding: 26px; display: grid; gap: 10px; position: relative; }
+.combo:nth-child(1) { background: var(--pink); } .combo:nth-child(2) { background: var(--yellow); transform: rotate(-1deg); } .combo:nth-child(3) { background: #9fe0bb; }
+.combo h3 { font-family: var(--display); font-size: 30px; }
+.combo ul { margin: 0; padding-left: 18px; font-weight: 500; }
+.combo .row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.combo s { opacity: .55; font-weight: 700; } .combo b { font-family: var(--display); font-size: 32px; }
+
+/* wall */
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 220px; gap: 18px; }
+.wall > div { border: 2.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.wall > div:nth-child(1) { grid-row: span 2; } .wall > div:nth-child(4) { grid-column: span 2; }
+.wall svg { width: 100%; height: 100%; transition: transform .6s; } .wall > div:hover svg { transform: scale(1.06) rotate(1deg); }
+
+/* locations */
+.locs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.loc { padding: 24px; display: grid; gap: 8px; }
+.loc h3 { font-family: var(--display); font-size: 26px; }
+.loc p { color: var(--muted); }
+.st { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+.st i { width: 10px; height: 10px; border-radius: 50%; background: #c0392b; }
+.st.is-open i { background: var(--green); box-shadow: 0 0 0 4px #2f8f5b33; }
+.loc .row { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+
+/* footer */
+.ftr { background: var(--ink); color: #fff; padding: 80px 0 30px; }
+.ftr .big { font-family: var(--display); text-transform: uppercase; font-size: clamp(60px, 13vw, 200px); line-height: .85; color: var(--yellow); letter-spacing: -.02em; }
+.ftr .grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; margin-top: 50px; }
+.ftr h5 { font-family: var(--display); text-transform: uppercase; font-size: 15px; margin: 0 0 12px; color: var(--yellow); font-weight: 400; }
+.ftr ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; color: #cfc6ba; }
+.ftr form { display: flex; gap: 10px; flex-wrap: wrap; }
+.ftr input { flex: 1; min-width: 180px; min-height: 52px; border: 2.5px solid #fff; border-radius: 14px; background: transparent; color: #fff; padding: 0 16px; }
+.ftr .bot { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; border-top: 1px solid #ffffff2b; margin-top: 60px; padding-top: 22px; font-size: 13px; color: #a89f94; }
+
+@media (max-width: 1000px) {
+  .hero .wrap, .bgrid, .deal .wrap { grid-template-columns: 1fr; }
+  .cards, .combos, .locs { grid-template-columns: 1fr 1fr; }
+  .stage { position: relative; top: 0; max-width: 520px; width: 100%; margin: 0 auto; }
+  .ftr .grid { grid-template-columns: 1fr 1fr; }
+  .hb { max-width: 440px; }
+}
+@media (max-width: 760px) {
+  .hdr nav { display: none; position: absolute; top: 74px; left: 0; right: 0; background: var(--yellow); flex-direction: column; padding: 8px 16px 18px; border-bottom: 2.5px solid var(--ink); }
+  body.nav-open .hdr nav { display: flex; } .nav-toggle { display: block; } .hdr .cart-btn { margin-left: auto; }
+  .cards, .combos, .locs, .ftr .grid { grid-template-columns: 1fr; }
+  .wall { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; } .wall > div:nth-child(4) { grid-column: span 2; }
+  .sec { padding: 80px 0; } .cd { font-size: 32px; } .cd span { min-width: 64px; }
+  .hb .price { width: 100px; height: 100px; } .hb .price b { font-size: 28px; }
+  .hero h1 .s { -webkit-text-stroke-width: 2px; }
+  .stage .read b { font-size: 20px; }
+}
+</style>
 </head>
-<body>
-  <!-- Concept demo for a fictional business, by Rohid Baig.
-       Edit the config below, or replace this whole file with a hand-built site. -->
-  <script>
-    window.DEMO = {
-      "name": "The Hungry Fork",
-      "tagline": "Contemporary food & dining",
-      "layout": "editorial",
-      "palette": [
-        "#fbf3e4",
-        "#fffdf8",
-        "#ff4d1c",
-        "#ffc233",
-        "#2f8f5b",
-        "#161311"
-      ],
-      "theme": {
-        "bg": "#fbf3e4",
-        "surface": "#f4e6cc",
-        "card": "#fffdf8",
-        "ink": "#161311",
-        "muted": "#6b6257",
-        "line": "#e8d9bd",
-        "accent": "#ff4d1c",
-        "accentInk": "#fff",
-        "radius": "6px",
-        "btnRadius": "6px"
-      },
-      "fonts": {
-        "display": "Archivo Black",
-        "body": "Archivo",
-        "weight": 400,
-        "upper": true,
-        "spacing": "-0.02em",
-        "axes": {
-          "Archivo Black": "wght@400"
-        }
-      },
-      "nav": [
-        [
-          "Specials",
-          "specials"
-        ],
-        [
-          "Menu",
-          "menu"
-        ],
-        [
-          "Gallery",
-          "gallery"
-        ],
-        [
-          "Book",
-          "reserve"
-        ]
-      ],
-      "cta": [
-        "Book now",
-        "reserve"
-      ],
-      "hero": {
-        "eyebrow": "Kitchen open till midnight",
-        "title": "Big plates.<br>Bold <span style=\"color:var(--accent)\">flavours.</span>",
-        "text": "Contemporary comfort food made for sharing. Loud flavours, generous portions and a menu that changes with the market.",
-        "primary": [
-          "Book a table",
-          "reserve"
-        ],
-        "secondary": [
-          "See the menu",
-          "menu"
-        ],
-        "art": [
-          "plate",
-          "bowl",
-          "glass"
-        ]
-      },
-      "sections": [
-        "hero",
-        "cards",
-        "menu",
-        "band",
-        "gallery",
-        "reserve"
-      ],
-      "cards": {
-        "id": "specials",
-        "tone": "alt",
-        "eyebrow": "Today at the pass",
-        "title": "Daily specials",
-        "text": "Written on the board each morning, gone by the evening.",
-        "items": [
-          {
-            "art": "plate",
-            "name": "Korean Fried Cauliflower",
-            "text": "Gochujang glaze, sesame, spring onion.",
-            "meta": "Share",
-            "price": "₹320"
-          },
-          {
-            "art": "bowl",
-            "name": "Smash Burger Bowl",
-            "text": "Double patty, pickles, fries, house sauce.",
-            "meta": "Main",
-            "price": "₹390"
-          },
-          {
-            "art": "glass",
-            "name": "Fork Shake",
-            "text": "Salted caramel, brownie chunks, whipped cream.",
-            "meta": "Drink",
-            "price": "₹220"
-          }
-        ]
-      },
-      "menu": {
-        "eyebrow": "Menu",
-        "title": "Eat like you mean it",
-        "groups": [
-          {
-            "name": "Small Plates",
-            "items": [
-              [
-                "Loaded Nachos",
-                "Cheese sauce, salsa, jalapeños",
-                "₹280"
-              ],
-              [
-                "Chicken Wings",
-                "Buffalo or honey chilli",
-                "₹340",
-                "Hot"
-              ],
-              [
-                "Truffle Fries",
-                "Parmesan, parsley",
-                "₹240"
-              ],
-              [
-                "Tacos (3)",
-                "Paneer or chicken, slaw",
-                "₹310"
-              ]
-            ]
-          },
-          {
-            "name": "Big Plates",
-            "items": [
-              [
-                "Fork Burger",
-                "Brioche, cheddar, onion jam",
-                "₹380",
-                "Best seller"
-              ],
-              [
-                "Peri-Peri Half Chicken",
-                "Fries, slaw",
-                "₹460"
-              ],
-              [
-                "Pesto Pasta",
-                "Basil, pine nuts, burrata",
-                "₹410"
-              ],
-              [
-                "Butter Chicken Pizza",
-                "Our crossover classic",
-                "₹420"
-              ]
-            ]
-          },
-          {
-            "name": "Sweets",
-            "items": [
-              [
-                "Churros",
-                "Chocolate dip",
-                "₹220"
-              ],
-              [
-                "Banoffee Pie",
-                "Banana, toffee, cream",
-                "₹240"
-              ],
-              [
-                "Nutella Waffle",
-                "Hazelnut, berries",
-                "₹250"
-              ]
-            ]
-          }
-        ]
-      },
-      "band": {
-        "title": "Free dessert on your birthday. <em>Seriously.</em>",
-        "text": "Show your ID when you dine in during your birthday week.",
-        "cta": [
-          "Book your table",
-          "reserve"
-        ]
-      },
-      "gallery": {
-        "eyebrow": "Gallery",
-        "title": "Fresh off the line",
-        "items": [
-          [
-            "plate",
-            "Chef specials"
-          ],
-          [
-            "glass"
-          ],
-          [
-            "bowl"
-          ],
-          [
-            "plate",
-            "Sharing plates"
-          ],
-          [
-            "donut"
-          ],
-          [
-            "bowl"
-          ]
-        ]
-      },
-      "reserve": {
-        "eyebrow": "Book",
-        "title": "Grab a table",
-        "text": "Groups of 8+ please call ahead.",
-        "formTitle": "Book a table",
-        "button": "Book now",
-        "fields": [
-          [
-            "Name",
-            "text",
-            "Your name"
-          ],
-          [
-            "Phone",
-            "tel",
-            "+91"
-          ],
-          [
-            "Date",
-            "date"
-          ],
-          [
-            "Time",
-            "select",
-            [
-              "12:30 PM",
-              "1:30 PM",
-              "7:00 PM",
-              "8:00 PM",
-              "9:00 PM"
-            ]
-          ],
-          [
-            "Guests",
-            "select",
-            [
-              "2 guests",
-              "3 guests",
-              "4 guests",
-              "5–8 guests",
-              "Large group"
-            ]
-          ],
-          [
-            "Occasion",
-            "select",
-            [
-              "Just dinner",
-              "Birthday",
-              "Anniversary",
-              "Business meal"
-            ]
-          ],
-          [
-            "Notes",
-            "textarea",
-            "Allergies, seating preference…"
-          ]
-        ]
-      },
-      "info": [
-        [
-          "pin",
-          "Address",
-          "5 Linking Road, Bandra West, Mumbai"
-        ],
-        [
-          "clock",
-          "Hours",
-          "Tue–Sun · 12 PM – 12 AM"
-        ],
-        [
-          "phone",
-          "Phone",
-          "+91 00000 00000"
-        ]
-      ]
+<body data-tax="0.05">
+
+<header class="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="The Hungry Fork home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff4d1c" stroke="#161311" stroke-width="2.5"/><path d="M14 9v9a6 6 0 0 0 12 0V9M20 9v22M17 9v8M23 9v8" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+      Hungry Fork
+    </a>
+    <nav aria-label="Main"><a href="#build">Build</a><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#find">Find us</a></nav>
+    <button class="cart-btn" data-cart-open aria-label="Open your order"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><b data-cart-count>0</b></button>
+    <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" fill="#ffd25e"></g></svg>
+    <div class="wrap">
+      <div>
+        <span class="sticker">🔥 Smashed fresh, never frozen</span>
+        <h1 aria-label="Big flavour, zero fuss"><span class="l" style="--i:0">Big</span><span class="l o" style="--i:1">flavour.</span><span class="l s" style="--i:2">Zero fuss.</span></h1>
+        <p>Smash burgers, loaded fries, sticky wings and shakes so thick the straw stands up. Built your way, served hot.</p>
+        <div class="ctas"><a class="btn btn-a" href="#build">Build your burger</a><a class="btn btn-w" href="#menu">See the menu</a></div>
+        <div class="meta"><div><b data-count="12">0</b>min avg. wait</div><div><b data-count="3">0</b>locations</div><div><b data-count="100" data-suffix="%">0</b>fresh beef &amp; veg</div></div>
+      </div>
+      <div class="hb" aria-hidden="true">
+        <div id="heroBurger"></div>
+        <div class="price"><div><small>From</small><b>₹199</b><small>Smash Classic</small></div></div>
+        <span class="sticker tag2" style="background:#fff;color:var(--ink);border:2.5px solid var(--ink)">Double stack 🍔</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tick marquee" aria-hidden="true"><div><span>Smash burgers</span><span>Loaded fries</span><span>Sticky wings</span><span>Thick shakes</span><span>Veg options</span><span>Late nights</span></div><div><span>Smash burgers</span><span>Loaded fries</span><span>Sticky wings</span><span>Thick shakes</span><span>Veg options</span><span>Late nights</span></div></div>
+
+  <section class="sec builder" id="build">
+    <div class="wrap">
+      <div class="sh"><h2>Build <span style="color:var(--yellow)">your</span><br>burger</h2><p>Pick a patty, stack your toppings and watch it come together. Price and calories update live.</p></div>
+      <div class="bgrid">
+        <div class="stage">
+          <span class="sticker name" id="bname">Your creation</span>
+          <div class="canvas" id="canvas" aria-label="Preview of your burger" role="img"></div>
+          <div class="read" aria-live="polite">
+            <div><small>Price</small><b id="bprice">₹0</b></div>
+            <div><small>Calories</small><b id="bcal">0</b></div>
+            <div><small>Layers</small><b id="blayers">0</b></div>
+          </div>
+        </div>
+        <div>
+          <div class="step"><h3><i>1</i>Patty <small>choose one</small></h3><div class="choices" data-group="patty" data-single></div></div>
+          <div class="step"><h3><i>2</i>Cheese <small>optional</small></h3><div class="choices" data-group="cheese"></div></div>
+          <div class="step"><h3><i>3</i>Toppings <small>pick as many as you like</small></h3><div class="choices" data-group="top"></div></div>
+          <div class="step"><h3><i>4</i>Sauce <small>choose one</small></h3><div class="choices" data-group="sauce" data-single></div></div>
+          <div class="step"><h3><i>5</i>Make it a meal? <small>fries + drink</small></h3><div class="choices" data-group="meal" data-single></div></div>
+          <div class="bactions"><button class="btn btn-y" id="badd">Add to order</button><button class="btn btn-w" id="brand">🎲 Surprise me</button><button class="btn btn-w" id="breset">Reset</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="menu">
+    <div class="wrap">
+      <div class="sh"><h2>The menu</h2><p>Everything is made to order. Look for the 🌱 for vegetarian picks.</p></div>
+      <div class="fil" role="group" aria-label="Filter menu"></div>
+      <div class="cards" id="cards" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="sec deal" id="deals">
+    <svg class="burst" style="opacity:.12;right:auto;left:-300px" viewBox="-100 -100 200 200" aria-hidden="true"><g class="rays2" fill="#fff"></g></svg>
+    <div class="wrap" style="position:relative;z-index:2">
+      <div>
+        <span class="sticker">Today only</span>
+        <h2 style="margin-top:18px">Double smash<br><span>₹249</span></h2>
+        <p style="font-size:18px;font-weight:500;max-width:440px;margin-top:18px">Two patties, double cheese, pickles and house sauce for the price of a single. The deal ends at midnight.</p>
+        <div class="cd" data-countdown aria-label="Time left today"></div>
+        <button class="btn btn-y" data-add='{"id":"double-deal","name":"Double Smash (deal)","price":249}'>Grab the deal</button>
+      </div>
+      <div class="art" id="dealArt"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sh"><h2>Combos</h2><p>Bigger appetite? These save you up to ₹150.</p></div>
+      <div class="combos">
+        <div class="box combo"><h3>Solo Feast</h3><ul><li>Any single burger</li><li>Regular fries</li><li>Soft drink</li></ul><div class="row"><span><s>₹417</s> <b>₹349</b></span><button class="plus" data-add='{"id":"solo","name":"Solo Feast combo","price":349}' aria-label="Add Solo Feast">+</button></div></div>
+        <div class="box combo"><h3>Date Night</h3><ul><li>2 burgers</li><li>Loaded fries to share</li><li>2 shakes</li></ul><div class="row"><span><s>₹1,046</s> <b>₹899</b></span><button class="plus" data-add='{"id":"date","name":"Date Night combo","price":899}' aria-label="Add Date Night">+</button></div></div>
+        <div class="box combo"><h3>Squad Box</h3><ul><li>4 burgers</li><li>12 wings</li><li>2 large fries</li></ul><div class="row"><span><s>₹1,899</s> <b>₹1,749</b></span><button class="plus" data-add='{"id":"squad","name":"Squad Box","price":1749}' aria-label="Add Squad Box">+</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2>The wall</h2><p>Tap a photo to see it bigger.</p></div>
+      <div class="wall" data-lightbox>
+        <div data-art="shake:berry:#ff9ec4:5" data-caption="Berry Blast shake"></div>
+        <div data-art="fries:#ff4d1c:3" data-caption="Classic salted fries"></div>
+        <div data-art="wings:#161311:7" data-caption="Sticky chilli wings"></div>
+        <div data-art="tacos:#2f8f5b:4" data-caption="Taco Tuesday specials"></div>
+        <div data-art="shake:mango:#ffc233:9" data-caption="Mango Madness shake"></div>
+        <div data-art="pizza:#161311:12" data-caption="Late-night flatbread"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="find" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2>Find us</h2><p>Three spots across the city. Dine in, take away or order for pickup.</p></div>
+      <div class="locs">
+        <div class="box loc" style="background:var(--yellow)"><h3>Gachibowli</h3><p>Food Street, Block C</p><span class="st" data-open-now data-open="11:00" data-close="23:59" data-close-label="midnight" data-open-label="11 AM"></span><div class="row"><a class="btn btn-w btn-sm" href="#menu">Order pickup</a></div></div>
+        <div class="box loc"><h3>Madhapur</h3><p>Lane 4, near the lake</p><span class="st" data-open-now data-open="12:00" data-close="23:00" data-close-label="11 PM" data-open-label="12 PM"></span><div class="row"><a class="btn btn-w btn-sm" href="#menu">Order pickup</a></div></div>
+        <div class="box loc" style="background:var(--pink)"><h3>Kukatpally</h3><p>Main Road, opp. the metro</p><span class="st" data-open-now data-open="11:00" data-close="23:00" data-close-label="11 PM" data-open-label="11 AM"></span><div class="row"><a class="btn btn-w btn-sm" href="#menu">Order pickup</a></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="big">Stay<br>hungry.</div>
+    <div class="grid">
+      <div><h5>Get the secret menu</h5><p style="color:#cfc6ba;margin-bottom:14px">New drops, deals and burger-of-the-month. No spam.</p><form data-demo><label class="sr" for="em">Email</label><input id="em" type="email" required placeholder="you@email.com"><button class="btn btn-y" type="submit">Join</button></form></div>
+      <div><h5>Eat</h5><ul><li><a href="#build">Build a burger</a></li><li><a href="#menu">Menu</a></li><li><a href="#deals">Deals</a></li></ul></div>
+      <div><h5>Hours</h5><ul><li>Daily 11 AM – 11 PM</li><li>Gachibowli till midnight</li><li>+91 00000 00000</li></ul></div>
+    </div>
+    <div class="bot"><span>© <span id="yr"></span> The Hungry Fork. Fictional business, concept demo.</span><a href="../../index.html#projects" target="_top">Website by Rohid Baig</a></div>
+  </div>
+</footer>
+
+<script src="../_premium/art.js"></script>
+<script src="../_premium/common.js"></script>
+<script>
+{
+  const { $, $$, esc, fmt, addToCart, toast } = window.Demo
+  const Art = window.Art
+  $('#yr').textContent = new Date().getFullYear()
+
+  // sunburst rays
+  const rays = [...Array(18)].map((_, i) => `<path d="M0 0 L${Math.cos(i * 0.349) * 140} ${Math.sin(i * 0.349) * 140} L${Math.cos(i * 0.349 + 0.17) * 140} ${Math.sin(i * 0.349 + 0.17) * 140}Z"/>`).join('')
+  $('#rays').innerHTML = rays; $('.rays2').innerHTML = rays
+
+  $('#heroBurger').innerHTML = Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'beef', 'cheese', 'onion', 'tomato', 'lettuce', 'bunTop'])
+  $('#dealArt').innerHTML = Art.burger(['bunBottom', 'mayo', 'beef', 'cheese', 'beef', 'cheese', 'lettuce', 'bunTop'], '#ffc233')
+
+  // builder
+  const OPTS = {
+    patty: [['beef', 'Smash Beef', 129, '#5a2c14'], ['chicken', 'Crispy Chicken', 119, '#d9902f'], ['paneer', 'Tandoori Paneer 🌱', 109, '#f2dca8'], ['veg', 'Garden Veg 🌱', 89, '#8a5a2b']],
+    cheese: [['cheese', 'Cheddar', 30, '#ffbe1a'], ['cheese2', 'Double cheddar', 55, '#ffbe1a']],
+    top: [['lettuce', 'Lettuce', 0, '#6fb33c'], ['tomato', 'Tomato', 10, '#e0301f'], ['onion', 'Red onion', 10, '#b56ac6'], ['jalapeno', 'Jalapeño', 20, '#3f8a2a'], ['egg', 'Fried egg', 35, '#f4a51c'], ['beef2', 'Extra patty', 99, '#5a2c14']],
+    sauce: [['sauce', 'Smoky chipotle', 0, '#c9411a'], ['mayo', 'Garlic mayo', 0, '#fbf1d6'], ['none', 'No sauce', 0, 'transparent']],
+    meal: [['no', 'Just the burger', 0, 'transparent'], ['meal', 'Meal (+fries, drink)', 99, '#ffc233']],
+  }
+  const state = { patty: 'beef', cheese: new Set(['cheese']), top: new Set(['lettuce', 'tomato']), sauce: 'sauce', meal: 'no' }
+  $$('.choices').forEach((g) => {
+    const key = g.dataset.group
+    g.innerHTML = OPTS[key].map(([id, name, p, c]) => `<button class="ch" data-id="${id}" aria-pressed="false"><span class="sw" style="background:${c}"></span>${esc(name)} ${p ? `<small>+${fmt(p)}</small>` : ''}</button>`).join('')
+    g.addEventListener('click', (e) => {
+      const b = e.target.closest('.ch'); if (!b) return
+      const id = b.dataset.id
+      if ('single' in g.dataset) state[key] = id
+      else if (key === 'cheese') { const had = state.cheese.has(id); state.cheese.clear(); if (!had) state.cheese.add(id) }
+      else state[key].has(id) ? state[key].delete(id) : state[key].add(id)
+      renderBuilder(true)
+    })
+  })
+  function stack() {
+    const s = ['bunBottom']
+    if (state.sauce !== 'none') s.push(state.sauce)
+    s.push(state.patty)
+    if (state.cheese.size) s.push('cheese')
+    if (state.top.has('beef2')) { s.push('beef'); if (state.cheese.has('cheese2')) s.push('cheese') }
+    ;['egg', 'onion', 'jalapeno', 'tomato', 'lettuce'].forEach((t) => state.top.has(t) && s.push(t))
+    s.push('bunTop')
+    return s
+  }
+  const price = () => {
+    const f = (k, id) => (OPTS[k].find((o) => o[0] === id) || [0, 0, 0])[2]
+    return 60 + f('patty', state.patty) + [...state.cheese].reduce((a, id) => a + f('cheese', id), 0) + [...state.top].reduce((a, id) => a + f('top', id), 0) + f('meal', state.meal)
+  }
+  const label = () => {
+    const p = { beef: 'Smash', chicken: 'Cluck', paneer: 'Tikka', veg: 'Garden' }[state.patty]
+    const hot = state.top.has('jalapeno') ? 'Fire ' : ''
+    const big = state.top.has('beef2') ? 'Double ' : ''
+    return `The ${big}${hot}${p}${state.top.has('egg') ? ' Sunrise' : ''}`
+  }
+  let lastLen = 0
+  function renderBuilder(changed) {
+    $$('.choices').forEach((g) => {
+      const key = g.dataset.group, v = state[key]
+      $$('.ch', g).forEach((b) => b.setAttribute('aria-pressed', v instanceof Set ? v.has(b.dataset.id) : v === b.dataset.id))
+    })
+    const s = stack()
+    const cv = $('#canvas')
+    cv.innerHTML = Art.burger(s)
+    // only animate newly added layers on top
+    if (changed) {
+      const lys = $$('.ly', cv)
+      lys.forEach((l, i) => { l.style.animationDelay = `${Math.max(0, i - Math.min(lastLen, lys.length) + 1) * 60}ms`; if (i < lastLen - 1) l.style.animation = 'none' })
     }
-  </script>
-  <script src="../_engine/engine.js"></script>
+    lastLen = s.length
+    $('#bprice').textContent = fmt(price())
+    $('#bcal').textContent = Art.burgerCal(s) + (state.top.has('beef2') ? 290 : 0) + (state.meal === 'meal' ? 480 : 0)
+    $('#blayers').textContent = s.length
+    $('#bname').textContent = label()
+    cv.setAttribute('aria-label', `${label()}: ${s.join(', ')}`)
+  }
+  $('#badd').addEventListener('click', () => {
+    const note = [state.patty, ...state.cheese, ...state.top, state.sauce !== 'none' ? state.sauce : '', state.meal === 'meal' ? 'meal' : ''].filter(Boolean).sort().join('+')
+    addToCart({ id: 'custom-' + note, name: label(), price: price(), note: state.meal === 'meal' ? 'Meal' : 'Custom' })
+  })
+  $('#brand').addEventListener('click', () => {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)]
+    state.patty = pick(OPTS.patty)[0]; state.sauce = pick(OPTS.sauce)[0]
+    state.cheese = new Set(Math.random() > 0.3 ? [pick(OPTS.cheese)[0]] : [])
+    state.top = new Set(OPTS.top.filter(() => Math.random() > 0.5).map((o) => o[0]))
+    lastLen = 0; renderBuilder(true); toast(`Say hello to ${label()}`)
+  })
+  $('#breset').addEventListener('click', () => { Object.assign(state, { patty: 'beef', cheese: new Set(), top: new Set(), sauce: 'none', meal: 'no' }); lastLen = 0; renderBuilder(true) })
+  renderBuilder(false)
+
+  // menu
+  const MENU = [
+    { id: 'smash', n: 'Smash Classic', d: 'Beef, cheddar, pickles, house sauce', p: 199, c: 'burgers', art: () => Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'lettuce', 'bunTop'], '#ffc233'), tag: 'Bestseller' },
+    { id: 'cluck', n: 'Cluck Norris', d: 'Crispy chicken, slaw, chipotle mayo', p: 229, c: 'burgers', art: () => Art.burger(['bunBottom', 'mayo', 'chicken', 'lettuce', 'bunTop'], '#ff9ec4') },
+    { id: 'tikka', n: 'Tikka Stack 🌱', d: 'Tandoori paneer, onion, mint mayo', p: 209, c: 'burgers veg', art: () => Art.burger(['bunBottom', 'mayo', 'paneer', 'onion', 'lettuce', 'bunTop'], '#9fe0bb'), tag: 'Veg' },
+    { id: 'fire', n: 'Fire Starter', d: 'Double beef, jalapeños, ghost-chilli sauce', p: 289, c: 'burgers', art: () => Art.burger(['bunBottom', 'sauce', 'beef', 'cheese', 'jalapeno', 'beef', 'cheese', 'bunTop'], '#ff4d1c'), tag: '🌶 Hot' },
+    { id: 'fries', n: 'Loaded Fries 🌱', d: 'Cheese sauce, jalapeños, spring onion', p: 169, c: 'sides veg', art: () => Art.fries('#ffc233', 4) },
+    { id: 'wings', n: 'Sticky Wings', d: '8 pcs, honey-chilli glaze, ranch', p: 259, c: 'sides', art: () => Art.wings('#2f8f5b', 6), tag: 'Fan fave' },
+    { id: 'tacos', n: 'Street Tacos', d: '3 soft tacos, chicken or veg', p: 219, c: 'sides', art: () => Art.tacos('#ff9ec4', 8) },
+    { id: 'caramel', n: 'Salted Caramel Shake 🌱', d: 'Thick, creamy, whipped top', p: 179, c: 'shakes veg', art: () => Art.shake('caramel', '#9fe0bb', 3) },
+    { id: 'choco', n: 'Choco Lava Shake 🌱', d: 'Brownie bits, fudge drizzle', p: 189, c: 'shakes veg', art: () => Art.shake('choco', '#ffc233', 6), tag: 'New' },
+  ]
+  const F = [['all', 'All'], ['burgers', 'Burgers'], ['sides', 'Sides'], ['shakes', 'Shakes'], ['veg', '🌱 Veg']]
+  $('.fil').innerHTML = F.map(([k, l], i) => `<button data-f="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')
+  function renderCards(f) {
+    $$('.fil button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.f === f))
+    $('#cards').innerHTML = MENU.filter((m) => f === 'all' || m.c.split(' ').includes(f)).map((m, i) => `
+      <article class="box fc" style="animation-delay:${i * 60}ms"><div class="art">${m.art()}${m.tag ? `<span class="sticker">${esc(m.tag)}</span>` : ''}</div>
+      <div class="in"><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p><div class="row"><b>${fmt(m.p)}</b><button class="plus" data-add='${esc(JSON.stringify({ id: m.id, name: m.n, price: m.p }))}' aria-label="Add ${esc(m.n)}">+</button></div></div></article>`).join('')
+  }
+  $('.fil').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) renderCards(b.dataset.f) })
+  renderCards('all')
+}
+</script>
 </body>
 </html>

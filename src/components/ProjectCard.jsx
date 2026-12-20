@@ -41,8 +41,13 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onPreview }, ref)
             <Eye className="size-4" /> Quick preview
           </span>
         </span>
-        <span className="absolute top-3 left-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">
-          {ready ? 'Concept demo' : 'Coming soon'}
+        <span className="absolute top-3 left-3 flex gap-1.5">
+          {project.featured && (
+            <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-white">Featured</span>
+          )}
+          <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">
+            {ready ? 'Concept demo' : 'Coming soon'}
+          </span>
         </span>
       </button>
 
@@ -59,7 +64,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onPreview }, ref)
           ))}
         </ul>
 
-        <div className="mt-5 flex items-center gap-2 border-t border-line pt-5">
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-5">
           <button onClick={() => (ready ? onPreview(project) : soon())} className="btn-line flex-1 !py-2.5">
             <Eye className="size-4" /> Live Demo
           </button>
