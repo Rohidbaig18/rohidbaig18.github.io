@@ -40,7 +40,7 @@ export const personalInfo = {
 
   // ── SOCIAL ─────────────────────────────────────────────────
   github: 'https://github.com/Rohidbaig18',
-  linkedin: '', // e.g. 'https://www.linkedin.com/in/your-profile'
+  linkedin: 'https://www.linkedin.com/in/rohid-baig-4b9b87349/',
 
   // ── ABOUT ──────────────────────────────────────────────────
   about:
