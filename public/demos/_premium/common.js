@@ -25,6 +25,17 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch { /* storage unavailable */ } },
   }
 
+  /* real photos: window.PHOTOS (photos.js) holds every site's picks; data-photo="slot:i" paints one */
+  const SITE = document.body.dataset.site
+  const P = (window.PHOTOS || {})[SITE] || {}
+  function photo(spec, eager) {
+    const [k, i = 0] = String(spec).split(':')
+    const p = (P[k] || [])[+i]
+    if (!p) return ''
+    return `<img class="photo" src="${esc(p.src)}" alt="${esc(p.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+  }
+  $$('[data-photo]').forEach((el) => { el.innerHTML = photo(el.dataset.photo, 'eager' in el.dataset) + el.innerHTML })
+
   /* ribbon */
   const rib = document.createElement('div')
   rib.className = 'd-ribbon'
@@ -182,7 +193,7 @@
       modal = $('.d-modal')
       modal.addEventListener('click', (e) => { if (e.target === modal || e.target.closest('.d-x')) closeDish() })
     }
-    $('.art', modal).innerHTML = window.Art ? window.Art.draw(d.art) : ''
+    $('.art', modal).innerHTML = photo(d.photo, true)
     const heat = d.spice != null ? `<p><b>Spice</b> ${'<span style="color:var(--accent)">●</span>'.repeat(d.spice)}${'<span style="opacity:.25">●</span>'.repeat(3 - d.spice)}</p>` : ''
     $('.in', modal).innerHTML = `<button class="d-x" aria-label="Close">×</button>
       <span class="chip">${esc(d.tag || 'Signature')}</span>
@@ -205,7 +216,7 @@
   let lb, lbItems = [], lbI = 0
   function showLb() {
     const it = lbItems[lbI]
-    $('.fig', lb).innerHTML = window.Art ? window.Art.draw(it.dataset.art) : ''
+    $('.fig', lb).innerHTML = it.dataset.photo ? photo(it.dataset.photo, true) : ''
     $('p', lb).textContent = it.dataset.caption || ''
   }
   $$('[data-lightbox]').forEach((g) => {
@@ -277,5 +288,10 @@
     render()
   })
 
-  window.Demo = { toast, fmt, esc, addToCart, openCart, $, $$ }
+  /* photo credits (licences ask for attribution) */
+  const all = Object.values(P).flat().filter((p, i, a) => a.findIndex((x) => x.page === p.page) === i)
+  const foot = $('footer .wrap')
+  if (all.length && foot) foot.insertAdjacentHTML('beforeend', `<details class="d-credits"><summary>Photo credits</summary><ul>${all.map((c) => `<li><a href="${esc(c.page)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a> by ${esc(c.artist)}, ${esc(c.license)}</li>`).join('')}</ul></details>`)
+
+  window.Demo = { toast, fmt, esc, addToCart, openCart, photo, $, $$ }
 })()

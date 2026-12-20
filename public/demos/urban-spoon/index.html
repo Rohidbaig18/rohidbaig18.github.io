@@ -44,7 +44,7 @@ em { font-style: italic; font-weight: 400; color: var(--accent); }
 .stage { position: relative; aspect-ratio: 1; max-width: 560px; justify-self: center; width: 100%; }
 .stage .disc { position: absolute; inset: 6%; border-radius: 50%; background: var(--mustard); }
 .stage .plate { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; will-change: transform; clip-path: circle(46% at 50% 50%); }
-.stage .plate svg { width: 100%; height: 100%; }
+
 .float { position: absolute; background: var(--surface); border-radius: 18px; padding: 14px 16px; box-shadow: 0 24px 50px -24px rgba(40,20,5,.45); display: flex; align-items: center; gap: 12px; font-size: 14px; animation: bob 6s ease-in-out infinite; }
 .float b { display: block; font-size: 15px; } .float small { color: var(--muted); }
 .float .add { width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: #fff; font-size: 20px; flex: none; }
@@ -62,7 +62,7 @@ em { font-style: italic; font-weight: 400; color: var(--accent); }
 
 .story .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .story .pic { border-radius: 200px 200px var(--radius) var(--radius); overflow: hidden; aspect-ratio: 4/4.6; }
-.story .pic svg { width: 100%; height: 100%; }
+
 .story p.body { color: var(--muted); font-size: 18px; margin-top: 20px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
 .stats div { border-top: 2px solid var(--ink); padding-top: 14px; }
@@ -72,8 +72,8 @@ em { font-style: italic; font-weight: 400; color: var(--accent); }
 /* signature cards */
 .sig { background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); cursor: pointer; transition: transform .4s, box-shadow .4s; display: flex; flex-direction: column; }
 .sig:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(40,20,5,.4); }
-.sig .art { aspect-ratio: 1/.86; overflow: hidden; } .sig .art svg { width: 100%; height: 100%; transition: transform .8s; }
-.sig:hover .art svg { transform: scale(1.06) rotate(-4deg); }
+.sig .art { aspect-ratio: 1/.86; overflow: hidden; } .sig .art .photo { transition: transform .8s; }
+.sig:hover .art .photo { transform: scale(1.06); }
 .sig .in { padding: 22px 22px 24px; display: grid; gap: 8px; flex: 1; }
 .sig h3 { font-size: 26px; } .sig p { color: var(--muted); font-size: 15px; }
 .sig .row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; }
@@ -113,7 +113,7 @@ em { font-style: italic; font-weight: 400; color: var(--accent); }
 .brunch ul { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
 .brunch li { display: flex; justify-content: space-between; border-bottom: 1px solid #ffffff2e; padding-bottom: 12px; font-size: 17px; }
 .brunch .art { border-radius: 50%; overflow: hidden; aspect-ratio: 1; max-width: 460px; justify-self: center; width: 100%; box-shadow: 0 40px 80px -40px #000; }
-.brunch .art svg { width: 100%; height: 100%; }
+
 
 /* booking */
 .book .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
@@ -127,7 +127,7 @@ em { font-style: italic; font-weight: 400; color: var(--accent); }
 .gal { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
 .gal > div { border-radius: var(--radius); overflow: hidden; position: relative; }
 .gal > div:nth-child(1) { grid-column: span 2; grid-row: span 2; } .gal > div:nth-child(6) { grid-column: span 2; }
-.gal svg { width: 100%; height: 100%; transition: transform .8s; } .gal > div:hover svg { transform: scale(1.07); }
+.gal .photo { transition: transform .8s; } .gal > div:hover .photo { transform: scale(1.07); }
 
 /* visit */
 .visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
@@ -168,7 +168,7 @@ details p { color: var(--muted); margin-top: 10px; }
 }
 </style>
 </head>
-<body data-tax="0.05">
+<body data-tax="0.05" data-site="urban-spoon">
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -205,7 +205,7 @@ details p { color: var(--muted); margin-top: 10px; }
       </div>
       <div class="stage" aria-hidden="true">
         <div class="disc"></div>
-        <div class="plate" id="spin" data-art="plate:paneer:#efe5d3:9"></div>
+        <div class="plate" id="spin" data-photo="hero:0" data-eager></div>
         <div class="float f1"><div><small>Chef’s pick</small><b>Smoked Paneer Steak</b><small>₹420</small></div><button class="add" data-add='{"id":"paneer","name":"Smoked Paneer Steak","price":420}' aria-label="Add Smoked Paneer Steak">+</button></div>
         <div class="float f2"><div><small>This weekend</small><b>Brunch · 9 AM – 1 PM</b></div></div>
       </div>
@@ -216,7 +216,7 @@ details p { color: var(--muted); margin-top: 10px; }
 
   <section class="sec story" id="story">
     <div class="wrap">
-      <div class="pic" data-reveal data-art="interior:warm"></div>
+      <div class="pic" data-reveal data-photo="story:0"></div>
       <div>
         <p class="eyebrow" data-reveal>Our story</p>
         <h2 style="font-size:clamp(38px,5vw,62px);margin-top:10px;--d:1" data-reveal>A kitchen built around the <em>table.</em></h2>
@@ -271,7 +271,7 @@ details p { color: var(--muted); margin-top: 10px; }
           </ul>
           <div class="ctas"><a class="btn" style="background:#f6f1e8;color:var(--sage)" href="#book">Book brunch</a></div>
         </div>
-        <div class="art" data-art="plate:salad:#4f6c44:21" data-reveal></div>
+        <div class="art" data-photo="brunch:0" data-reveal></div>
       </div>
     </div>
   </section>
@@ -296,12 +296,12 @@ details p { color: var(--muted); margin-top: 10px; }
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">Gallery</p><h2>Inside The Urban <em>Spoon.</em></h2></div><p>Tap any photo to view it larger.</p></div>
       <div class="gal" data-lightbox>
-        <div data-art="interior:warm:#2a1a12:3" data-caption="The dining room at golden hour"></div>
-        <div data-art="plate:pasta:#e8dfcf:5" data-caption="Pesto pasta with burrata"></div>
-        <div data-art="bowl:ramen:#2b2622:8" data-caption="Urban Ramen Bowl"></div>
-        <div data-art="plate:cheesecake:#efe5d3:4" data-caption="Burnt Basque cheesecake"></div>
-        <div data-art="pizza:#1c1a17:6" data-caption="From the wood-fired oven"></div>
-        <div data-art="plate:steak:#e5dccb:12" data-caption="Mushroom steak, herb butter"></div>
+        <div data-photo="gallery:0" data-caption="The dining room at golden hour"></div>
+        <div data-photo="gallery:1" data-caption="Pesto pasta with burrata"></div>
+        <div data-photo="gallery:2" data-caption="Urban Ramen Bowl"></div>
+        <div data-photo="gallery:3" data-caption="Burnt Basque cheesecake"></div>
+        <div data-photo="gallery:4" data-caption="From the wood-fired oven"></div>
+        <div data-photo="gallery:5" data-caption="Mushroom steak, herb butter"></div>
       </div>
     </div>
   </section>
@@ -344,11 +344,11 @@ details p { color: var(--muted); margin-top: 10px; }
   </div>
 </footer>
 
-<script src="../_premium/art.js"></script>
+<script src="../_premium/photos.js"></script>
 <script src="../_premium/common.js"></script>
 <script>
 {
-  const { $, $$, esc, fmt } = window.Demo
+  const { $, $$, esc, fmt, photo } = window.Demo
   document.getElementById('yr').textContent = new Date().getFullYear()
 
   // header border + plate rotation on scroll
@@ -356,21 +356,21 @@ details p { color: var(--muted); margin-top: 10px; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
   addEventListener('scroll', () => {
     hdr.classList.toggle('scrolled', scrollY > 10)
-    if (!reduce && spin) spin.style.transform = `rotate(${scrollY * 0.12}deg)`
+    if (!reduce && spin) spin.style.transform = `scale(${1 + Math.min(scrollY, 600) / 6000})`
   }, { passive: true })
 
   // signature dishes
   const sigs = [
-    { id: 'paneer', name: 'Smoked Paneer Steak', text: 'Charred paneer, roasted peppers, herb butter and garlic mash.', price: 420, art: 'plate:paneer:#efe5d3:9', ingredients: 'Paneer, bell peppers, garlic, potato, butter, microgreens', allergens: 'Dairy', spice: 1, tag: 'Chef’s pick' },
-    { id: 'ramen', name: 'Urban Ramen Bowl', text: 'Slow-cooked broth, noodles, soft egg, greens and chilli oil.', price: 360, art: 'bowl:ramen:#2b2622:8', ingredients: 'Wheat noodles, mushroom broth, egg, bok choy, nori, chilli oil', allergens: 'Gluten, egg, soy', spice: 2, tag: 'Bestseller' },
-    { id: 'pasta', name: 'Pesto Burrata Pasta', text: 'Hand-rolled pasta, basil pesto, burrata and blistered tomatoes.', price: 410, art: 'plate:pasta:#e8dfcf:5', ingredients: 'Pasta, basil, pine nuts, burrata, cherry tomatoes, parmesan', allergens: 'Gluten, dairy, nuts', spice: 0, tag: 'Vegetarian' },
-    { id: 'steak', name: 'Mushroom Steak', text: 'Pressed portobello, chimichurri, crushed potatoes and greens.', price: 440, art: 'plate:steak:#e5dccb:12', ingredients: 'Portobello, parsley, garlic, potato, greens', allergens: 'None listed', spice: 1, tag: 'Vegan' },
-    { id: 'pizza', name: 'Wood-fired Margherita', text: 'San Marzano tomato, fior di latte and basil from the oven.', price: 380, art: 'pizza:#1c1a17:6', ingredients: 'Sourdough base, tomato, mozzarella, basil, olive oil', allergens: 'Gluten, dairy', spice: 0, tag: 'From the oven' },
-    { id: 'cheesecake', name: 'Burnt Basque Cheesecake', text: 'Caramelised top, creamy centre, berry compote.', price: 280, art: 'plate:cheesecake:#efe5d3:4', ingredients: 'Cream cheese, eggs, sugar, berries', allergens: 'Dairy, egg', spice: 0, tag: 'Dessert' },
+    { id: 'paneer', name: 'Smoked Paneer Steak', text: 'Charred paneer, roasted peppers, herb butter and garlic mash.', price: 420, photo: 'sig:0', ingredients: 'Paneer, bell peppers, garlic, potato, butter, microgreens', allergens: 'Dairy', spice: 1, tag: 'Chef’s pick' },
+    { id: 'ramen', name: 'Urban Ramen Bowl', text: 'Slow-cooked broth, noodles, soft egg, greens and chilli oil.', price: 360, photo: 'sig:1', ingredients: 'Wheat noodles, mushroom broth, egg, bok choy, nori, chilli oil', allergens: 'Gluten, egg, soy', spice: 2, tag: 'Bestseller' },
+    { id: 'pasta', name: 'Pesto Burrata Pasta', text: 'Hand-rolled pasta, basil pesto, burrata and blistered tomatoes.', price: 410, photo: 'sig:2', ingredients: 'Pasta, basil, pine nuts, burrata, cherry tomatoes, parmesan', allergens: 'Gluten, dairy, nuts', spice: 0, tag: 'Vegetarian' },
+    { id: 'steak', name: 'Mushroom Steak', text: 'Pressed portobello, chimichurri, crushed potatoes and greens.', price: 440, photo: 'sig:3', ingredients: 'Portobello, parsley, garlic, potato, greens', allergens: 'None listed', spice: 1, tag: 'Vegan' },
+    { id: 'pizza', name: 'Wood-fired Margherita', text: 'San Marzano tomato, fior di latte and basil from the oven.', price: 380, photo: 'sig:4', ingredients: 'Sourdough base, tomato, mozzarella, basil, olive oil', allergens: 'Gluten, dairy', spice: 0, tag: 'From the oven' },
+    { id: 'cheesecake', name: 'Burnt Basque Cheesecake', text: 'Caramelised top, creamy centre, berry compote.', price: 280, photo: 'sig:5', ingredients: 'Cream cheese, eggs, sugar, berries', allergens: 'Dairy, egg', spice: 0, tag: 'Dessert' },
   ]
   $('#sigs').innerHTML = sigs.map((d) => `
     <article class="sig" data-dish='${esc(JSON.stringify(d))}' tabindex="0" aria-label="${esc(d.name)}, ${fmt(d.price)}. Open details">
-      <div class="art">${window.Art.draw(d.art)}</div>
+      <div class="art">${photo(d.photo)}</div>
       <div class="in"><span class="chip" style="justify-self:start">${esc(d.tag)}</span><h3>${esc(d.name)}</h3><p>${esc(d.text)}</p>
       <div class="row"><b>${fmt(d.price)}</b><button class="addb" data-add='${esc(JSON.stringify({ id: d.id, name: d.name, price: d.price }))}'>+ Add</button></div></div>
     </article>`).join('')

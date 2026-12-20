@@ -57,7 +57,7 @@ def main():
                 [
                     browser, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                     f"--user-data-dir={tmp}/profile", f"--window-size={W},{H}",
-                    "--virtual-time-budget=6000", f"--screenshot={png}",
+                    "--virtual-time-budget=12000", f"--screenshot={png}",
                     f"http://127.0.0.1:{PORT}/demos/{demo}/index.html",
                 ],
                 check=True, capture_output=True, timeout=90,

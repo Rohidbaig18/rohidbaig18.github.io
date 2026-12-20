@@ -55,3 +55,17 @@ scripts/         demos.config.mjs, build-demos.mjs, make_thumbs.py
 
 The live site is https://rohidbaig18.github.io (GitHub Pages, served from the `gh-pages` branch).
 After any change: commit and push your code to `main`, then run `npm run deploy`. It's live about a minute later.
+
+## Photos in the demo sites
+
+Every demo uses real, openly licensed photographs from Wikimedia Commons (CC0, public domain,
+CC BY or CC BY-SA, so commercial use is allowed). They are loaded straight from Wikimedia's
+image servers, and each site lists its photo credits in the footer, as the licences require.
+
+- `scripts/photos.json` holds every pick (URL, alt text, author, licence, source page).
+- The 12 engine sites get their photos when you run `npm run demos`.
+- The 3 hand-built sites read `public/demos/_premium/photos.js`.
+- `scripts/photo-picker/` has the tools used to search Commons and choose photos
+  (`slots.py` lists what each slot shows, `overrides.json` holds the hand-picked choices).
+  To swap one photo, change its entry in `scripts/photos.json` (and `photos.js` for the top 3),
+  then run `npm run demos` and `npm run thumbs`.

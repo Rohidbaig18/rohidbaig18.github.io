@@ -50,7 +50,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 .hero-art .ring { position: absolute; inset: -4%; border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); border-radius: 50%; }
 .hero-art .ring.b { inset: -10%; border-style: dashed; opacity: .4; animation: turn 90s linear infinite reverse; }
 .hero-art .dish { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; clip-path: circle(48%); box-shadow: 0 60px 120px -40px #000; }
-.hero-art .dish svg { width: 100%; height: 100%; }
+
 .steam { position: absolute; left: 50%; top: -6%; width: 160px; margin-left: -80px; height: 140px; pointer-events: none; }
 .steam i { position: absolute; bottom: 0; width: 14px; height: 90px; border-radius: 50%; background: linear-gradient(transparent, rgba(255,240,220,.18), transparent); filter: blur(6px); animation: steam 4.5s ease-in infinite; }
 .steam i:nth-child(1) { left: 40px; } .steam i:nth-child(2) { left: 74px; animation-delay: 1.5s; } .steam i:nth-child(3) { left: 108px; animation-delay: 3s; }
@@ -96,7 +96,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 .route { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-dasharray: 4 6; opacity: .6; }
 .region { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; min-height: 420px; }
 .region .art { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--line); }
-.region .art svg { width: 100%; height: 100%; }
+
 .region .txt > * { animation: fadeUp .6s both; } .region .txt > *:nth-child(2) { animation-delay: .08s; } .region .txt > *:nth-child(3) { animation-delay: .16s; } .region .txt > *:nth-child(4) { animation-delay: .24s; }
 .region .art { animation: zoomIn .7s both; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } }
@@ -131,7 +131,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 .flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
 @media (hover: hover) { .flip:hover .inner { transform: rotateY(180deg); } }
 .flip .f, .flip .b { position: absolute; inset: 0; backface-visibility: hidden; border: 1px solid var(--line); overflow: hidden; border-radius: var(--radius); }
-.flip .f svg { width: 100%; height: 100%; }
+
 .flip .f .lbl { position: absolute; left: 0; right: 0; bottom: 0; padding: 50px 20px 18px; background: linear-gradient(transparent, rgba(10,5,4,.92)); }
 .flip .f .lbl b { font-family: var(--display); font-size: 28px; display: block; color: var(--ink); }
 .flip .f .lbl small { color: var(--accent); letter-spacing: .2em; text-transform: uppercase; font-size: 10px; }
@@ -170,7 +170,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 .strip { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 14px; height: 440px; margin-top: 60px; }
 .strip > div { overflow: hidden; border-radius: var(--radius); position: relative; transition: flex .5s; }
 .strip > div:nth-child(2) { margin-top: 50px; } .strip > div:nth-child(3) { margin-bottom: 50px; }
-.strip svg { width: 100%; height: 100%; transition: transform 1s; } .strip > div:hover svg { transform: scale(1.08); }
+.strip .photo { transition: transform 1s; } .strip > div:hover .photo { transform: scale(1.08); }
 .strip > div::after { content: attr(data-caption); position: absolute; left: 16px; bottom: 14px; font-family: var(--display); font-size: 20px; font-style: italic; text-shadow: 0 2px 10px #000; }
 
 /* reserve */
@@ -218,7 +218,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 @media (max-width: 480px) { .spices { grid-template-columns: 1fr 1fr; gap: 10px; } .flip .f .lbl b { font-size: 21px; } .flip .b { padding: 16px 14px; } .flip .b h4 { font-size: 22px; } .flip .b p { font-size: 12.5px; } }
 </style>
 </head>
-<body data-tax="0.05">
+<body data-tax="0.05" data-site="spice-route">
 
 <header class="hdr" id="hdr">
   <div class="wrap">
@@ -244,7 +244,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="ring b"></div><div class="ring"></div>
-        <div class="dish" data-art="thali:#2a0f0d:7"></div>
+        <div class="dish" data-photo="hero:0" data-eager></div>
         <div class="steam"><i></i><i></i><i></i></div>
         <div class="badge"><svg viewBox="0 0 132 132"><defs><path id="cp" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text font-size="9.5" letter-spacing="3.2" fill="#1a0e08" font-family="Jost"><textPath href="#cp">HAND-GROUND MASALAS · DAILY · </textPath></text></svg><div><b>32</b><small>Spices</small></div></div>
       </div>
@@ -258,7 +258,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
         <span class="eyebrow" data-reveal>Our philosophy</span>
         <p class="q" style="margin-top:26px" data-reveal>Every region of India has its own story. We tell them through the spices, the fire, and the patience of slow cooking.</p>
         <p class="b" data-reveal>Our masalas are roasted and ground in-house every morning. Curries simmer for hours, breads come straight from the clay tandoor, and every dish is plated in hand-beaten brass.</p>
-        <div class="chef" data-reveal><div class="av" data-art="spice:saffron:#2a0f0d:3"></div><div><b>Head Chef</b><small>Kitchen team of 14</small></div></div>
+        <div class="chef" data-reveal><div class="av" data-photo="chef:0"></div><div><b>Head Chef</b><small>Kitchen team of 14</small></div></div>
       </div>
       <div class="nums" data-reveal>
         <div><b data-count="32">0</b><span>Spices ground in-house</span></div>
@@ -317,10 +317,10 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
     <div class="wrap">
       <div class="center"><span class="eyebrow c">Gallery</span><h2 class="title">From our <em>kitchen.</em></h2></div>
       <div class="strip" data-lightbox>
-        <div data-art="biryani:#2a0f0d:11" data-caption="Dum biryani, sealed with dough"></div>
-        <div data-art="kebab:#1e1110:13" data-caption="Off the tandoor"></div>
-        <div data-art="bowl:butter:#1e1110:15" data-caption="Butter chicken"></div>
-        <div data-art="interior:royal:#140a09:4" data-caption="The dining hall"></div>
+        <div data-photo="gallery:0" data-caption="Dum biryani, sealed with dough"></div>
+        <div data-photo="gallery:1" data-caption="Off the tandoor"></div>
+        <div data-photo="gallery:2" data-caption="Butter chicken"></div>
+        <div data-photo="gallery:3" data-caption="The dining hall"></div>
       </div>
     </div>
   </section>
@@ -360,11 +360,11 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
   </div>
 </footer>
 
-<script src="../_premium/art.js"></script>
+<script src="../_premium/photos.js"></script>
 <script src="../_premium/common.js"></script>
 <script>
 {
-  const { $, $$, esc, fmt } = window.Demo
+  const { $, $$, esc, fmt, photo } = window.Demo
   $('#yr').textContent = new Date().getFullYear()
   const hdr = $('#hdr')
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 30), { passive: true })
@@ -377,12 +377,12 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 
   // journey
   const R = [
-    { id: 'punjab', name: 'Punjab', x: 118, y: 92, dish: 'Dal Makhani & Tandoori Roti', text: 'Black lentils simmered overnight on the tandoor’s embers with butter and cream. Rich, smoky and endlessly comforting.', price: 380, art: 'bowl:dal:#1e1110:3', spice: 1 },
-    { id: 'lucknow', name: 'Lucknow', x: 196, y: 140, dish: 'Galouti Kebab', text: 'Melt-in-the-mouth minced kebabs from the Awadhi kitchens, spiced with over twenty aromatics and served on saffron paratha.', price: 520, art: 'kebab:#1e1110:9', spice: 1 },
-    { id: 'bengal', name: 'Bengal', x: 290, y: 190, dish: 'Chingri Malai Curry', text: 'Prawns in a silky coconut-milk gravy, gently sweet and tempered with mustard oil and green chilli.', price: 590, art: 'bowl:moilee:#1e1110:6', spice: 1 },
-    { id: 'hyderabad', name: 'Hyderabad', x: 172, y: 262, dish: 'Hyderabadi Dum Biryani', text: 'Fragrant basmati and marinated meat or vegetables layered and slow-cooked under a dough seal, the way the Nizams liked it.', price: 480, art: 'biryani:#1e1110:11', spice: 2 },
-    { id: 'chettinad', name: 'Chettinad', x: 182, y: 352, dish: 'Chettinad Pepper Chicken', text: 'Fiery, aromatic and deeply savoury. Black pepper, star anise and kalpasi roasted and ground fresh for every batch.', price: 460, art: 'bowl:chettinad:#1e1110:2', spice: 3 },
-    { id: 'kerala', name: 'Kerala', x: 150, y: 382, dish: 'Kerala Fish Moilee', text: 'Delicate fish in turmeric-gold coconut milk with curry leaves and ginger. Served with lacy appam.', price: 540, art: 'bowl:moilee:#1e1110:9', spice: 1 },
+    { id: 'punjab', name: 'Punjab', x: 118, y: 92, dish: 'Dal Makhani & Tandoori Roti', text: 'Black lentils simmered overnight on the tandoor’s embers with butter and cream. Rich, smoky and endlessly comforting.', price: 380, spice: 1 },
+    { id: 'lucknow', name: 'Lucknow', x: 196, y: 140, dish: 'Galouti Kebab', text: 'Melt-in-the-mouth minced kebabs from the Awadhi kitchens, spiced with over twenty aromatics and served on saffron paratha.', price: 520, spice: 1 },
+    { id: 'bengal', name: 'Bengal', x: 290, y: 190, dish: 'Chingri Malai Curry', text: 'Prawns in a silky coconut-milk gravy, gently sweet and tempered with mustard oil and green chilli.', price: 590, spice: 1 },
+    { id: 'hyderabad', name: 'Hyderabad', x: 172, y: 262, dish: 'Hyderabadi Dum Biryani', text: 'Fragrant basmati and marinated meat or vegetables layered and slow-cooked under a dough seal, the way the Nizams liked it.', price: 480, spice: 2 },
+    { id: 'chettinad', name: 'Chettinad', x: 182, y: 352, dish: 'Chettinad Pepper Chicken', text: 'Fiery, aromatic and deeply savoury. Black pepper, star anise and kalpasi roasted and ground fresh for every batch.', price: 460, spice: 3 },
+    { id: 'kerala', name: 'Kerala', x: 150, y: 382, dish: 'Kerala Fish Moilee', text: 'Delicate fish in turmeric-gold coconut milk with curry leaves and ginger. Served with lacy appam.', price: 540, spice: 1 },
   ]
   const route = R.map((r) => `${r.x},${r.y}`).join(' ')
   $('#map').innerHTML = `<svg viewBox="0 0 400 440" role="img" aria-label="Map of India with six regions">
@@ -397,7 +397,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
     const r = R[i]
     $$('.pin').forEach((p) => p.classList.toggle('on', p.dataset.r === r.id))
     $$('#jtabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.r === r.id))
-    $('#region').innerHTML = `<div class="art">${window.Art.draw(r.art)}</div>
+    $('#region').innerHTML = `<div class="art">${photo('region:' + i, true)}</div>
       <div class="txt"><span class="eyebrow">${esc(r.name)}</span><h3>${esc(r.dish)}</h3><p>${esc(r.text)}</p>
       <div class="dl"><b>${fmt(r.price)}</b><span class="heat" aria-label="Spice level ${r.spice} of 3">${'🌶'.repeat(r.spice)}</span><button class="mini" data-add='${esc(JSON.stringify({ id: r.id, name: r.dish, price: r.price }))}'>Add to order</button></div></div>`
   }
@@ -427,7 +427,7 @@ em { font-style: italic; color: var(--accent); font-weight: 500; }
 
   // spices
   const S = [['cardamom', 'Green Cardamom', 'Idukki, Kerala', 'The queen of spices. Floral and cooling, it lifts our biryani, kulfi and chai.', 'Used in 14 dishes'], ['saffron', 'Saffron', 'Pampore, Kashmir', 'Hand-picked stigmas, bloomed in warm milk for sheermal, biryani and shahi tukda.', 'Used in 8 dishes'], ['chilli', 'Mathania Chilli', 'Jodhpur, Rajasthan', 'Deep red and smoky, the backbone of our laal maas.', 'Used in 6 dishes'], ['pepper', 'Black Pepper', 'Wayanad, Kerala', 'The original spice of the route. Freshly cracked for Chettinad dishes.', 'Used in 11 dishes'], ['staranise', 'Star Anise', 'Northeast India', 'Sweet, liquorice-like warmth for slow braises and garam masala.', 'Used in 7 dishes'], ['turmeric', 'Turmeric', 'Erode, Tamil Nadu', 'Earthy and golden. Gives the moilee its colour and the dal its depth.', 'Used in 22 dishes'], ['cinnamon', 'Cinnamon', 'Western Ghats', 'True cinnamon bark, toasted whole for rice and rich gravies.', 'Used in 12 dishes'], ['clove', 'Clove', 'Kanyakumari', 'Intense and numbing, used sparingly for the smoked dhungar finish.', 'Used in 9 dishes']]
-  $('#spicegrid').innerHTML = S.map(([k, n, o, d, u], i) => `<button class="flip" data-reveal style="--d:${i % 4}" aria-pressed="false" aria-label="${esc(n)}: ${esc(d)}"><div class="inner"><div class="f">${window.Art.spice(k, '#1e1110', i + 3)}<div class="lbl"><small>${esc(o)}</small><b>${esc(n)}</b></div></div><div class="b"><h4>${esc(n)}</h4><p>${esc(d)}</p><small>${esc(o)} · ${esc(u)}</small></div></div></button>`).join('')
+  $('#spicegrid').innerHTML = S.map(([k, n, o, d, u], i) => `<button class="flip" data-reveal style="--d:${i % 4}" aria-pressed="false" aria-label="${esc(n)}: ${esc(d)}"><div class="inner"><div class="f">${photo('spice:' + i)}<div class="lbl"><small>${esc(o)}</small><b>${esc(n)}</b></div></div><div class="b"><h4>${esc(n)}</h4><p>${esc(d)}</p><small>${esc(o)} · ${esc(u)}</small></div></div></button>`).join('')
   $$('.flip').forEach((f) => { f.addEventListener('click', () => f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true')); new IntersectionObserver(([e], o) => { if (e.isIntersecting) { f.classList.add('in'); o.disconnect() } }).observe(f) })
 
   // tasting builder

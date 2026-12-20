@@ -241,3 +241,17 @@ section[id] { scroll-margin-top: 80px; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* real photos in art slots */
+.photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card .art .photo, .gallery .photo { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.card:hover .art .photo { transform: scale(1.06); }
+.gallery div:hover .photo { transform: scale(1.07); }
+.hero-full .bgart .photo { animation: kb 24s ease-out both; }
+@keyframes kb { from { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .hero-full .bgart .photo { animation: none; } }
+.credits { margin-top: 18px; font-size: 12px; opacity: .7; }
+.credits summary { cursor: pointer; }
+.credits ul { margin: 10px 0 0; padding-left: 18px; columns: 2 280px; column-gap: 32px; }
+.credits li { margin-bottom: 4px; break-inside: avoid; }
+.credits a { text-decoration: underline; text-underline-offset: 2px; }
