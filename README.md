@@ -1,7 +1,7 @@
 # Rohid Baig: Freelance Web Developer Portfolio
 
 React + Vite + Tailwind CSS v4 + Framer Motion + Lucide.
-A portfolio for winning restaurant, café, bakery and hotel clients, with 15 working demo websites.
+A portfolio for winning restaurant, café, bakery and hotel clients, with 17 working demo websites.
 
 ```
 npm install
@@ -24,10 +24,10 @@ The contact form never pretends to send: with `formEndpoint` it POSTs, with only
 
 ## Projects: `src/data/projects.js`
 
-All 15 projects (name, category, filters, description, tech badges, `demoUrl`).
+All 17 projects (name, category, filters, description, tech badges, `demoUrl`).
 - **Replace a demo with a real site:** change its `demoUrl` (e.g. to a hosted URL).
 - **Mark as coming soon:** set `demoUrl: ''`. The card stays, and its buttons show a notice.
-- Filters: `restaurants`, `cafes`, `hotels`, `bakeries` (a project can be in several).
+- Filters: `restaurants`, `cafes`, `hotels`, `bakeries`, `clinics`, `education` (a project can be in several).
 
 ## Demo websites: `public/demos/<id>/`
 
@@ -47,7 +47,7 @@ Every demo carries a "concept demo for a fictional business" ribbon, and its for
 src/components/  Navbar, Hero, ProjectGrid, ProjectFilters, ProjectCard, PreviewModal, About, Contact, Footer, ui
 src/data/        personalInfo.js, projects.js
 src/assets/images/projects/   card thumbnails
-public/demos/    15 demo websites + shared engine
+public/demos/    17 demo websites + shared engine
 scripts/         demos.config.mjs, build-demos.mjs, make_thumbs.py
 ```
 

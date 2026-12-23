@@ -32,7 +32,7 @@ export default function ProjectGrid() {
           </Reveal>
           <Reveal delay={0.1}>
             <p className="text-base leading-relaxed text-muted lg:pb-2">
-              Exploring digital experiences for restaurants, cafés, hotels and local businesses.
+              Exploring digital experiences for restaurants, cafés, hotels, clinics, coaching centres and local businesses.
               <span className="mt-2 block text-xs text-muted/80">
                 Concept demos for fictional brands, built to show what your business website could look like.
               </span>

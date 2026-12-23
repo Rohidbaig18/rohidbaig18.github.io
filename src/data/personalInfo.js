@@ -17,7 +17,7 @@ export const personalInfo = {
 
   heading: 'Building Websites That Help Businesses Grow.',
   description:
-    "I'm a freelance web developer creating modern, responsive and visually attractive websites for restaurants, cafés, hotels and growing businesses. I turn business ideas into professional online experiences that help attract customers and build trust.",
+    "I'm a freelance web developer creating modern, responsive and visually attractive websites for restaurants, cafés, hotels, clinics, coaching centres and growing businesses. I turn business ideas into professional online experiences that help attract customers and build trust.",
 
   // ── PHOTO ──────────────────────────────────────────────────
   // Put your portrait in /public/images/ (e.g. rohid.jpg, ideally

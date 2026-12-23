@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PROJECTS — the 15 website showcases.
+//  PROJECTS — the 17 website showcases.
 //
 //  These are DEMONSTRATION projects for fictional businesses, built to
 //  show what a website for each kind of business can look like. They are
@@ -9,7 +9,7 @@
 //    id          used for the thumbnail file name
 //    name        business name
 //    category    label shown on the card
-//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries
+//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries | clinics | education
 //    description one or two lines for the card
 //    tech        badges
 //    featured    true for the hand-built flagship demos (shows a "Featured" badge)
@@ -33,6 +33,8 @@ export const filters = [
   { id: 'cafes', label: 'Cafés' },
   { id: 'hotels', label: 'Hotels' },
   { id: 'bakeries', label: 'Bakeries' },
+  { id: 'clinics', label: 'Clinics' },
+  { id: 'education', label: 'Coaching' },
 ]
 
 const raw = [
@@ -67,6 +69,29 @@ const raw = [
     featured: true,
     demoUrl: 'demos/hungry-fork/index.html',
   },
+  // ── Clinics and coaching centres ─────────────────────────
+  {
+    id: 'mogra-dental',
+    name: 'Mogra Dental House',
+    category: 'Dental Clinic',
+    filters: ['clinics'],
+    description: 'Dental clinic site with a tap-the-tooth guide, clear price list, live opening status and a visit booking form that writes the WhatsApp message.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    featured: true,
+    demoUrl: 'demos/mogra-dental/index.html',
+  },
+  {
+    id: 'palaka-academy',
+    name: 'Palaka Academy',
+    category: 'Coaching Centre',
+    filters: ['education'],
+    description: 'Coaching centre site with a slate students can write on, worked solutions, batches and fees by class, and free trial class booking.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    featured: true,
+    demoUrl: 'demos/palaka-academy/index.html',
+  },
+
+  // ── More restaurants ─────────────────────────────────────
   {
     id: 'olive-plate',
     name: 'Olive & Plate',

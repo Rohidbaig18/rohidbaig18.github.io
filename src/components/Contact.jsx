@@ -3,7 +3,7 @@ import { ArrowUpRight, Loader2, Mail, MapPin, Send, User } from 'lucide-react'
 import { links, personalInfo } from '../data/personalInfo'
 import { LinkedinIcon, Reveal, SmartLink, WhatsappIcon } from './ui'
 
-const businessTypes = ['Restaurant', 'Café / Coffee shop', 'Bakery', 'Hotel / Resort', 'Other local business']
+const businessTypes = ['Restaurant', 'Café / Coffee shop', 'Bakery', 'Hotel / Resort', 'Clinic / Dentist', 'Coaching centre', 'Other local business']
 const initial = { name: '', email: '', business: '', message: '' }
 
 export default function Contact() {
@@ -77,7 +77,7 @@ export default function Contact() {
             Have a Business? <em className="text-accent">Let’s Build</em> Your Website.
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            Whether you own a restaurant, café, hotel or small business, I’d love to help you create a professional website for your brand.
+            Whether you own a restaurant, café, hotel, clinic, coaching centre or small business, I’d love to help you create a professional website for your brand.
           </p>
         </Reveal>
 
@@ -100,7 +100,7 @@ export default function Contact() {
         </Reveal>
 
         <div className="mt-12 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <Reveal delay={0.05}>
+          <Reveal delay={0.05} className="min-w-0">
             <dl className="divide-y divide-line rounded-2xl border border-line bg-white">
               {[
                 [User, 'Name', p.name],
@@ -110,8 +110,8 @@ export default function Contact() {
               ].map(([Icon, k, v]) => (
                 <div key={k} className="flex items-center gap-4 p-5">
                   <Icon className="size-4 shrink-0 text-accent" />
-                  <dt className="w-24 text-sm text-muted">{k}</dt>
-                  <dd className="min-w-0 truncate text-sm font-medium">{v}</dd>
+                  <dt className="w-20 shrink-0 text-sm text-muted">{k}</dt>
+                  <dd className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -120,7 +120,7 @@ export default function Contact() {
             </p>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <form onSubmit={submit} noValidate className="rounded-3xl border border-line bg-white p-6 sm:p-8">
               <div className="grid gap-5 sm:grid-cols-2">
                 <div>
