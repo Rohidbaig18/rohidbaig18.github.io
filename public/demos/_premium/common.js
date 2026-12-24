@@ -7,7 +7,7 @@
    form[data-demo]        never pretends to send: shows an honest note
    data-add='{"id","name","price"}'   adds to the cart drawer
    data-cart-open         opens the cart; [data-cart-count] shows the count
-   data-booking           table-booking widget (data-windows="12:00-15:30,19:00-23:00")
+   data-booking           table-booking widget (data-windows="12:00-15:30,19:00-23:00", optional data-weekend-windows)
    data-lightbox          children with data-art + data-caption open full screen
    data-open-now          "Open now / Closed" pill (data-open="12:00" data-close="23:00")
    data-countdown         time left until midnight
@@ -126,7 +126,7 @@
   }))
 
   /* ── cart ─────────────────────────────────────────── */
-  const cartKey = 'cart:' + location.pathname
+  const cartKey = 'cart:' + (SITE || location.pathname) // one order across all pages of a site
   const cart = new Map(Object.entries(store.get(cartKey) || {}))
   const tax = +(document.body.dataset.tax || 0.05)
   let drawer
@@ -234,7 +234,7 @@
             if (e.target.closest('.nx')) { lbI = (lbI + 1) % lbItems.length; showLb() }
           })
         }
-        lbItems = items; lbI = i; showLb(); lb.classList.add('on'); $('.x', lb).focus()
+        lbItems = items.filter((x) => !x.hidden); lbI = lbItems.indexOf(it); showLb(); lb.classList.add('on'); $('.x', lb).focus()
       }
       it.addEventListener('click', open)
       it.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open() } })
@@ -250,7 +250,9 @@
 
   /* ── booking widget ───────────────────────────────── */
   $$('[data-booking]').forEach((root) => {
-    const windows = (root.dataset.windows || '12:00-15:00,19:00-23:00').split(',').map((w) => w.split('-').map((t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m }))
+    const parse = (s) => s.split(',').map((w) => w.split('-').map((t) => { const [h, m] = t.split(':').map(Number); return h * 60 + m }))
+    const windows = parse(root.dataset.windows || '12:00-15:00,19:00-23:00')
+    const weekend = root.dataset.weekendWindows ? parse(root.dataset.weekendWindows) : windows
     const days = [...Array(7)].map((_, i) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); return d })
     const label = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${((h + 11) % 12) + 1}:${mm} ${h < 12 ? 'AM' : 'PM'}` }
     let day = 0, party = 2, slot = null
@@ -266,7 +268,7 @@
       $$('.bk-day', root).forEach((b) => b.setAttribute('aria-pressed', +b.dataset.day === day))
       const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes()
       const slots = []
-      windows.forEach(([a, b]) => { for (let m = a; m <= b - 60; m += 30) slots.push(m) })
+      ;(days[day].getDay() % 6 ? windows : weekend).forEach(([a, b]) => { for (let m = a; m <= b - 60; m += 30) slots.push(m) })
       $('.bk-slots', root).innerHTML = slots.map((m) => {
         const full = (day === 0 && m < nowMin + 30) || hash(`${days[day].toDateString()}${m}${party > 6 ? 'big' : ''}`) % 4 === 0
         return `<button type="button" class="bk-slot" data-m="${m}" ${full ? 'disabled' : ''} aria-pressed="${slot === m && !full}">${label(m)}</button>`

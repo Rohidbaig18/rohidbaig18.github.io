@@ -44,7 +44,7 @@ const raw = [
     name: 'The Urban Spoon',
     category: 'Restaurant',
     filters: ['restaurants'],
-    description: 'Full restaurant site: searchable menu with filters, dish detail pop-ups, live order cart, table booking with time slots and a gallery lightbox.',
+    description: 'Five page restaurant website: home, a searchable menu, gallery, about and contact, with an order cart that follows you between pages and table booking.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     featured: true,
     demoUrl: 'demos/urban-spoon/index.html',
