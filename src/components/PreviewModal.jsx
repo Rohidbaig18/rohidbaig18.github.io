@@ -61,7 +61,7 @@ export default function PreviewModal({ project, onClose }) {
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold">{project.name}</p>
                 <p className="truncate text-xs text-muted">
-                  {project.category} · concept demo for a fictional business
+                  {project.category} · {project.label?.toLowerCase() ?? 'concept demo for a fictional business'}
                 </p>
               </div>
               <div className="hidden items-center rounded-full bg-paper p-1 md:flex" role="group" aria-label="Preview size">

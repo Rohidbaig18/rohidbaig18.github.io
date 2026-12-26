@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
-//  PROJECTS — the 17 website showcases.
+//  PROJECTS — 17 website showcases and one personal web app.
 //
-//  These are DEMONSTRATION projects for fictional businesses, built to
+//  The websites are DEMONSTRATION projects for fictional businesses, built to
 //  show what a website for each kind of business can look like. They are
 //  not client work, and the portfolio labels them as concept demos.
 //
@@ -9,7 +9,7 @@
 //    id          used for the thumbnail file name
 //    name        business name
 //    category    label shown on the card
-//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries | clinics | education
+//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries | clinics | education | apps
 //    description one or two lines for the card
 //    tech        badges
 //    featured    true for the hand-built flagship demos (shows a "Featured" badge)
@@ -17,6 +17,8 @@
 //                ▸ To use your own build or a hosted site, replace this URL.
 //                ▸ Set it to '' to mark the project as "coming soon": the card
 //                  stays, but its buttons show a notice instead of a broken link.
+//    label       optional text instead of "Concept demo" (for work that is not a demo business)
+//    codeUrl     optional link to the source code
 //    thumbnail   screenshot in /src/assets/images/projects/ (regenerate with
 //                `npm run thumbs` after changing a demo)
 // ─────────────────────────────────────────────────────────────
@@ -35,6 +37,7 @@ export const filters = [
   { id: 'bakeries', label: 'Bakeries' },
   { id: 'clinics', label: 'Clinics' },
   { id: 'education', label: 'Coaching' },
+  { id: 'apps', label: 'Web apps' },
 ]
 
 const raw = [
@@ -89,6 +92,18 @@ const raw = [
     tech: ['HTML', 'CSS', 'JavaScript'],
     featured: true,
     demoUrl: 'demos/palaka-academy/index.html',
+  },
+  // ── Web apps ─────────────────────────────────────────────
+  {
+    id: 'job-tracker',
+    name: 'Applied',
+    category: 'Job application tracker',
+    filters: ['apps'],
+    label: 'Personal project',
+    description: 'A web app that shows which job applications need a follow-up today. It draws each one as a timeline, and saves everything in your own browser.',
+    tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
+    demoUrl: 'https://rohidbaig18.github.io/job-tracker/',
+    codeUrl: 'https://github.com/Rohidbaig18/job-tracker',
   },
 
   // ── More restaurants ─────────────────────────────────────

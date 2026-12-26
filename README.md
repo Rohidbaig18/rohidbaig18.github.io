@@ -24,7 +24,7 @@ The contact form never pretends to send: with `formEndpoint` it POSTs, with only
 
 ## Projects: `src/data/projects.js`
 
-All 17 projects (name, category, filters, description, tech badges, `demoUrl`).
+All 18 projects (name, category, filters, description, tech badges, `demoUrl`).
 - **Replace a demo with a real site:** change its `demoUrl` (e.g. to a hosted URL).
 - **Mark as coming soon:** set `demoUrl: ''`. The card stays, and its buttons show a notice.
 - Filters: `restaurants`, `cafes`, `hotels`, `bakeries`, `clinics`, `education` (a project can be in several).

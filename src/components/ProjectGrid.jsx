@@ -25,7 +25,7 @@ export default function ProjectGrid() {
       <div className="wrap">
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
           <Reveal>
-            <p className="eyebrow">Selected work · {projects.length} websites</p>
+            <p className="eyebrow">Selected work · {projects.length} projects</p>
             <h2 className="mt-3 font-serif text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
               Websites I’ve Designed <em className="text-accent">&amp;</em> Developed
             </h2>
@@ -34,7 +34,7 @@ export default function ProjectGrid() {
             <p className="text-base leading-relaxed text-muted lg:pb-2">
               Exploring digital experiences for restaurants, cafés, hotels, clinics, coaching centres and local businesses.
               <span className="mt-2 block text-xs text-muted/80">
-                Concept demos for fictional brands, built to show what your business website could look like.
+                Concept demos for fictional brands, built to show what your business website could look like. One personal web app is included too.
               </span>
             </p>
           </Reveal>

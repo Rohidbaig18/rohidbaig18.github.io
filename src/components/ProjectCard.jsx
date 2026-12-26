@@ -26,7 +26,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onPreview }, ref)
         {project.thumbnail ? (
           <img
             src={project.thumbnail}
-            alt={`Homepage of the ${project.name} demo website`}
+            alt={project.label ? `${project.name}, ${project.category}` : `Homepage of the ${project.name} demo website`}
             width="1280"
             height="800"
             loading="lazy"
@@ -46,7 +46,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onPreview }, ref)
             <span className="rounded-full bg-accent px-2.5 py-1 text-[11px] font-medium text-white">Featured</span>
           )}
           <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-medium text-ink backdrop-blur">
-            {ready ? 'Concept demo' : 'Coming soon'}
+            {ready ? (project.label ?? 'Concept demo') : 'Coming soon'}
           </span>
         </span>
       </button>
@@ -76,6 +76,16 @@ const ProjectCard = forwardRef(function ProjectCard({ project, onPreview }, ref)
             <button onClick={soon} className="btn-dark flex-1 !py-2.5 opacity-60">
               View Website <ArrowUpRight className="size-4" />
             </button>
+          )}
+          {project.codeUrl && (
+            <a
+              href={project.codeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full py-1 text-center text-sm text-muted underline underline-offset-4 hover:text-ink"
+            >
+              See the code on GitHub
+            </a>
           )}
         </div>
       </div>
