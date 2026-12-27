@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────
-//  PROJECTS — 17 website showcases and one personal web app.
+//  PROJECTS — 19 website showcases and one personal web app.
 //
 //  The websites are DEMONSTRATION projects for fictional businesses, built to
 //  show what a website for each kind of business can look like. They are
@@ -9,7 +9,7 @@
 //    id          used for the thumbnail file name
 //    name        business name
 //    category    label shown on the card
-//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries | clinics | education | apps
+//    filters     which filter tabs show it: restaurants | cafes | hotels | bakeries | clinics | education | shops | interiors | apps
 //    description one or two lines for the card
 //    tech        badges
 //    featured    true for the hand-built flagship demos (shows a "Featured" badge)
@@ -37,10 +37,34 @@ export const filters = [
   { id: 'bakeries', label: 'Bakeries' },
   { id: 'clinics', label: 'Clinics' },
   { id: 'education', label: 'Coaching' },
+  { id: 'shops', label: 'Online shops' },
+  { id: 'interiors', label: 'Interiors' },
   { id: 'apps', label: 'Web apps' },
 ]
 
 const raw = [
+  // ── Online shops and interiors ───────────────────────────
+  {
+    id: 'lipora',
+    name: 'Lipora',
+    category: 'Skincare Shop',
+    filters: ['shops'],
+    description: 'Six page skincare shop that changes between morning and evening, with a routine finder, filters, three currencies and a shopping bag.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Blender'],
+    featured: true,
+    demoUrl: 'demos/lipora/index.html',
+  },
+  {
+    id: 'noon-and-sill',
+    name: 'Noon & Sill',
+    category: 'Interior Design Studio',
+    filters: ['interiors'],
+    description: 'Interior and fit-out studio with a floor plan you can tap, a before and after slider, and a guided planner that writes a brief with a price range.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'Blender'],
+    featured: true,
+    demoUrl: 'demos/noon-and-sill/index.html',
+  },
+
   // ── Restaurants ──────────────────────────────────────────
   {
     id: 'urban-spoon',

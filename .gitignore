@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+dist-studio
+studio/out
+studio/art/*.png
+studio/art/scr
+studio/art/boards
+studio/art/src

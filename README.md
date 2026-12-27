@@ -1,7 +1,7 @@
 # Rohid Baig: Freelance Web Developer Portfolio
 
 React + Vite + Tailwind CSS v4 + Framer Motion + Lucide.
-A portfolio for winning restaurant, café, bakery and hotel clients, with 17 working demo websites.
+A portfolio for winning restaurant, café, bakery and hotel clients, with 19 working demo websites.
 
 ```
 npm install
@@ -24,7 +24,7 @@ The contact form never pretends to send: with `formEndpoint` it POSTs, with only
 
 ## Projects: `src/data/projects.js`
 
-All 18 projects (name, category, filters, description, tech badges, `demoUrl`).
+All 20 projects (name, category, filters, description, tech badges, `demoUrl`).
 - **Replace a demo with a real site:** change its `demoUrl` (e.g. to a hosted URL).
 - **Mark as coming soon:** set `demoUrl: ''`. The card stays, and its buttons show a notice.
 - Filters: `restaurants`, `cafes`, `hotels`, `bakeries`, `clinics`, `education` (a project can be in several).
@@ -47,7 +47,7 @@ Every demo carries a "concept demo for a fictional business" ribbon, and its for
 src/components/  Navbar, Hero, ProjectGrid, ProjectFilters, ProjectCard, PreviewModal, About, Contact, Footer, ui
 src/data/        personalInfo.js, projects.js
 src/assets/images/projects/   card thumbnails
-public/demos/    17 demo websites + shared engine
+public/demos/    19 demo websites + shared engine
 scripts/         demos.config.mjs, build-demos.mjs, make_thumbs.py
 ```
 
@@ -69,3 +69,11 @@ image servers, and each site lists its photo credits in the footer, as the licen
   (`slots.py` lists what each slot shows, `overrides.json` holds the hand-picked choices).
   To swap one photo, change its entry in `scripts/photos.json` (and `photos.js` for the top 3),
   then run `npm run demos` and `npm run thumbs`.
+
+## Current site (December 2026 redesign)
+
+The live site is built from `studio/`. Text is in `studio/src/data.mjs` and `studio/src/projects.mjs`.
+
+- `node studio/build.mjs` builds the pages, `node studio/serve.mjs` previews them on port 5185
+- `npm run deploy` publishes the site together with `public/` (demos and samples)
+- `npm run deploy:old-design` publishes the earlier React version kept in `src/`

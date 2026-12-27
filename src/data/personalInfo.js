@@ -46,6 +46,15 @@ export const personalInfo = {
   about:
     "I'm Rohid Baig, a passionate developer focused on creating attractive, responsive and functional websites for businesses. I enjoy combining modern design with technology to help local businesses establish a strong online presence.",
   education: 'B.Tech Computer Science and Engineering',
+  // Newest first. Keep titles and dates the same as your CV.
+  experience: [
+    {
+      title: 'Full Stack Developer Intern',
+      company: 'TensorGo, Hyderabad',
+      dates: 'Jan 2025 – Jun 2025, part-time',
+      work: 'Built backend APIs and React pages, worked with a database, and tested and fixed bugs.',
+    },
+  ],
   skills: [
     'Frontend Development',
     'Backend Development',

@@ -1,4 +1,4 @@
-import { GraduationCap } from 'lucide-react'
+import { Briefcase, GraduationCap } from 'lucide-react'
 import { personalInfo } from '../data/personalInfo'
 import { Reveal } from './ui'
 
@@ -25,6 +25,24 @@ export default function About() {
             <div>
               <p className="text-xs font-medium tracking-wide text-muted uppercase">Education</p>
               <p className="mt-1 font-medium">{p.education}</p>
+            </div>
+          </div>
+          <div className="mt-4 flex items-start gap-4 rounded-2xl border border-line bg-white p-5">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+              <Briefcase className="size-5" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium tracking-wide text-muted uppercase">Experience</p>
+              <ul className="space-y-4">
+                {p.experience.map((e) => (
+                  <li key={e.company} className="mt-1">
+                    <p className="font-medium">{e.title}</p>
+                    <p className="text-sm text-ink/80">{e.company}</p>
+                    <p className="text-sm text-muted">{e.dates}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{e.work}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </Reveal>

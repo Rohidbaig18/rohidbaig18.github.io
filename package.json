@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "demos": "node scripts/build-demos.mjs",
     "thumbs": "python scripts/make_thumbs.py",
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node studio/publish.mjs --push",
+    "deploy:old-design": "node scripts/deploy.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
