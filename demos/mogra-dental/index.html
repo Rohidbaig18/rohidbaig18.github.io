@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en" data-handbuilt>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mogra Dental House | Family dental clinic in Hyderabad</title>
+<meta name="description" content="Concept website for a fictional family dental clinic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23114b3c'/%3E%3Cg fill='%23fff'%3E%3Cellipse cx='20' cy='11.5' rx='4.6' ry='7'/%3E%3Cellipse cx='20' cy='11.5' rx='4.6' ry='7' transform='rotate(72 20 20)'/%3E%3Cellipse cx='20' cy='11.5' rx='4.6' ry='7' transform='rotate(144 20 20)'/%3E%3Cellipse cx='20' cy='11.5' rx='4.6' ry='7' transform='rotate(216 20 20)'/%3E%3Cellipse cx='20' cy='11.5' rx='4.6' ry='7' transform='rotate(288 20 20)'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..700&display=swap">
+<style>
+:root{--leaf:#114b3c;--leaf-2:#2c6a58;--mist:#e9f2ec;--petal:#fff;--gum:#f4b9b1;--gum-2:#e58f86;--bud:#d9e88f;--ink:#12302a;--soft:#4c665e;--line:#cbdcd2}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--mist);color:var(--ink);font:400 17px/1.6 Gabarito,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-weight:600;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.1rem,4.6vw,3.5rem)}
+h3{font-weight:600;font-size:1.25rem;line-height:1.25}
+.wrap{width:100%;max-width:1200px;margin-inline:auto;padding-inline:24px}
+section[id]{scroll-margin-top:84px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:3px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ribbon{background:var(--ink);color:#dfeae4;font-size:13px;line-height:1.4;padding:8px 24px;text-align:center}
+.ribbon a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:14px;border:0;background:var(--leaf);color:#fff;font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:#0b3529}
+.btn.quiet{background:none;color:var(--leaf);box-shadow:inset 0 0 0 2px var(--leaf)}
+.btn.quiet:hover{background:#dce9e1}
+
+header{position:sticky;top:0;z-index:20;background:var(--mist)}
+.bar{display:flex;align-items:center;gap:28px;height:74px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto;color:var(--leaf)}
+.logo svg{width:34px}
+.bar nav{display:flex;gap:24px}
+.bar nav a{text-decoration:none;font-weight:500}
+.bar nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.bar .btn{min-height:44px;padding-inline:18px}
+
+/* hero: the mouth map */
+.hero{padding:clamp(16px,1.8vw,28px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(2.8rem,5.4vw,4.7rem);color:var(--leaf)}
+.lede{margin-top:14px;font-size:1.18rem;max-width:34ch;color:var(--soft)}
+.ask{margin-top:20px;font-weight:600}
+.feels{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.feels button{border:0;background:#fff;border-radius:12px;padding:10px 15px;font-weight:500;box-shadow:inset 0 0 0 1.5px var(--line)}
+.feels button:hover{box-shadow:inset 0 0 0 1.5px var(--leaf)}
+.feels button[aria-pressed=true]{background:var(--leaf);color:#fff;box-shadow:none}
+.answer{margin-top:16px;background:var(--bud);border-radius:6px 26px 26px 26px;padding:22px 24px;min-height:196px}
+.answer h2{font-size:1.45rem;letter-spacing:-.015em;line-height:1.2}
+.answer p{margin-top:8px;max-width:52ch}
+.answer .go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
+.answer .note{font-size:.93rem;margin:0}
+.answer.urgent{background:#ffd9cf}
+.mouth{position:relative;max-width:510px;width:100%;margin-inline:auto}
+.mouth svg{width:100%;height:auto;overflow:visible}
+.gum{fill:none;stroke:var(--gum);stroke-width:88;stroke-linecap:round}
+.tooth{cursor:pointer;outline:none}
+.tooth rect{fill:#fff;stroke:#e9d4cf;stroke-width:1.5;transition:fill .18s}
+.tooth path{fill:none;stroke:#dccac5;stroke-width:2;stroke-linecap:round}
+.tooth:hover rect{fill:#f4f9d9}
+.tooth[aria-checked=true] rect{fill:var(--leaf);stroke:var(--leaf)}
+.tooth[aria-checked=true] path{stroke:#6ea391}
+.tooth:focus-visible rect{stroke:var(--leaf);stroke-width:4}
+.tooth g{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1) backwards;animation-delay:calc(var(--i)*28ms + .15s)}
+@keyframes pop{from{transform:scale(0)}}
+.side{font:500 16px Gabarito,sans-serif;fill:var(--soft)}
+.mid{font:600 21px Gabarito,sans-serif;fill:var(--leaf);text-anchor:middle}
+
+/* first visit */
+.visit{background:var(--leaf);color:#eef6f1}
+.visit .wrap{display:grid;grid-template-columns:1.05fr 1fr;padding-inline:0;max-width:none}
+.visit figure{min-height:420px}
+.visit img{width:100%;height:100%;object-fit:cover}
+.visit .txt{padding:clamp(44px,7vw,104px) clamp(24px,6vw,96px);max-width:700px}
+.steps{margin-top:32px;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:86px 1fr;gap:18px}
+.steps b{font-weight:600;color:var(--bud)}
+.steps span{display:block;color:#c4dad0}
+.steps h3{font-size:1.15rem}
+
+/* price list */
+.prices{padding:clamp(64px,9vw,120px) 0}
+.prices .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:34px}
+.prices .top p{max-width:42ch;color:var(--soft)}
+.plist{border-top:2px solid var(--leaf)}
+.plist details{border-bottom:1.5px solid var(--line)}
+.plist summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 130px 24px;gap:8px 24px;align-items:center;padding:19px 0;cursor:pointer;list-style:none}
+.plist summary::-webkit-details-marker{display:none}
+.plist summary::after{content:"";width:12px;height:12px;border:solid var(--leaf);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-3px,-3px);justify-self:center;transition:transform .2s}
+.plist details[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.plist strong{font-weight:600;font-size:1.2rem}
+.plist summary span{color:var(--soft)}
+.plist summary em{font-style:normal;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.plist details p{padding:0 48px 22px 0;max-width:66ch;color:var(--soft)}
+
+/* rooms */
+.rooms{padding-bottom:clamp(64px,9vw,120px)}
+.rooms .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:20px;align-items:stretch}
+.rooms figure{position:relative;border-radius:28px;overflow:hidden;min-height:340px}
+.rooms figure:first-child{border-radius:28px 28px 28px 4px}
+.rooms img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rooms .say{display:flex;flex-direction:column;gap:20px}
+.rooms .say figure{flex:1;min-height:200px;border-radius:4px 28px 28px 28px}
+.rooms .say p{font-size:1.18rem;line-height:1.5}
+
+/* booking */
+.book{background:#fff;padding:clamp(60px,9vw,112px) 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,88px)}
+.book .left p{margin-top:16px;color:var(--soft);max-width:36ch}
+dl{margin-top:30px;display:grid;gap:16px}
+dt{font-weight:600}dd{color:var(--soft)}
+.open{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:var(--leaf)}
+.open i{width:11px;height:11px;border-radius:50%;background:#3ba372}
+.open.shut i{background:var(--gum-2)}
+form{display:grid;gap:26px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,label.t{font-weight:600;padding:0;margin-bottom:10px;display:block}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pick input{position:absolute;opacity:0;pointer-events:none}
+.pick span{display:grid;place-items:center;text-align:center;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--line);min-height:48px;padding:6px;cursor:pointer;line-height:1.25}
+.pick small{color:var(--soft);font-size:.86rem}
+.pick span:hover{box-shadow:inset 0 0 0 1.5px var(--leaf)}
+.pick input:checked+span{background:var(--leaf);color:#fff;box-shadow:none}
+.pick input:checked+span small{color:#c4dad0}
+.pick input:focus-visible+span{outline:3px solid var(--leaf);outline-offset:3px}
+.pick input:disabled+span{color:#8ca097;background:#f1f5f2;text-decoration:line-through;box-shadow:none;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{width:100%;min-height:52px;border:0;border-radius:12px;background:var(--mist);padding:0 16px}
+.field[aria-invalid=true]{box-shadow:inset 0 0 0 2px #c2463a}
+.err{color:#a5352a;font-size:.95rem;min-height:1.5em;margin-top:4px}
+.sum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.sum p{color:var(--soft);max-width:36ch}
+
+footer{background:var(--ink);color:#bfd1c9;padding:52px 0;font-size:.98rem}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:28px 60px}
+footer strong{color:#fff;font-size:1.2rem}
+footer a{color:#fff;text-underline-offset:3px}
+footer details{font-size:.9rem}footer summary{cursor:pointer}
+footer li{margin-top:8px}
+
+dialog{border:0;padding:0;border-radius:26px;max-width:440px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(9,38,30,.6)}
+.dlg{padding:28px}
+.dlg h2{font-size:1.7rem}
+.dlg>p{margin-top:10px;color:var(--soft)}
+.bubble{margin:18px 0;background:#d8f5cf;border-radius:16px 16px 4px 16px;padding:14px 16px;white-space:pre-line;line-height:1.5}
+.callbar{display:none}
+
+@media(max-width:900px){
+ .bar nav{display:none}
+ .hero .wrap,.visit .wrap,.rooms .wrap,.book .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .visit figure{min-height:0;height:270px}
+ .hero .copy{display:contents}
+ .hero .intro{order:0}.mouth{order:1;max-width:440px}.hero .tell{order:2}
+ .hero .wrap{gap:20px}
+ .ask{margin-top:4px}
+}
+@media(max-width:600px){
+ body{font-size:16.5px}
+ .bar{height:64px}.bar .btn{display:none}
+ .wrap{padding-inline:20px}
+ .plist summary{grid-template-columns:1fr auto 24px}
+ .plist summary span{grid-column:1/-1;grid-row:2}
+ .plist details p{padding-right:0}
+ .days{grid-template-columns:repeat(3,1fr)}.slots{grid-template-columns:repeat(3,1fr)}
+ .two{grid-template-columns:1fr}
+ .steps li{grid-template-columns:1fr;gap:2px}
+ .callbar{display:flex;position:fixed;inset:auto 0 0;z-index:30;background:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -1px 0 var(--line)}
+ .callbar .btn{flex:1}
+ footer{padding-bottom:120px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="ribbon">Sample website for a clinic that does not exist. Prices and times are examples. <a href="../../index.html#contact">Ask Rohid for one like this</a></p>
+<header><div class="wrap bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#114b3c"><ellipse cx="20" cy="10" rx="5.6" ry="9"/><ellipse cx="20" cy="10" rx="5.6" ry="9" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10" rx="5.6" ry="9" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10" rx="5.6" ry="9" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10" rx="5.6" ry="9" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="3.4" fill="#d9e88f"/></svg>Mogra Dental House</a>
+  <nav aria-label="Main"><a href="#visit">First visit</a><a href="#prices">Prices</a><a href="#book">Hours and address</a></nav>
+  <a class="btn" href="#book">Book a visit</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="copy">
+    <div class="intro">
+      <h1>Show us where it hurts</h1>
+      <p class="lede">Tap the tooth, tell us how it feels, and see what your first visit will be like.</p>
+    </div>
+    <div class="tell">
+      <p class="ask" id="ask">How does it feel?</p>
+      <div class="feels" role="group" aria-labelledby="ask"></div>
+      <div class="answer" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="mouth"><svg viewBox="0 0 560 640" role="radiogroup" aria-label="Choose a tooth. Use the arrow keys to move."></svg></div>
+</div></section>
+
+<section class="visit" id="visit"><div class="wrap">
+  <figure><img src="img/room.webp" alt="Bright treatment room with a dental chair beside a large window" loading="lazy"></figure>
+  <div class="txt">
+    <h2>Your first visit takes about 30 minutes</h2>
+    <ol class="steps">
+      <li><b>5 minutes</b><div><h3>We listen</h3><span>Tell the dentist what bothers you, in Telugu, Hindi or English.</span></div></li>
+      <li><b>10 minutes</b><div><h3>We look</h3><span>A gentle check of every tooth. If an X-ray is needed, we ask you first.</span></div></li>
+      <li><b>10 minutes</b><div><h3>You see it too</h3><span>We show you the problem on a screen and explain your choices.</span></div></li>
+      <li><b>5 minutes</b><div><h3>You get a written price</h3><span>Take it home and think. Nothing starts until you say yes.</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="prices" id="prices"><div class="wrap">
+  <div class="top"><h2>What it costs</h2><p>Most people want to know this before they call. Tap a treatment to read what is included.</p></div>
+  <div class="plist"></div>
+</div></section>
+
+<section class="rooms" aria-label="Inside the clinic"><div class="wrap">
+  <figure><img src="img/garden-room.webp" alt="White dental room with a blue chair and a door open to a garden" loading="lazy"></figure>
+  <div class="say">
+    <p>Nervous? Ask for the garden room. It is quiet, and you can raise your hand at any time and we stop.</p>
+    <figure><img src="img/chair.webp" alt="Grey dental chair in a clean white room" loading="lazy"></figure>
+  </div>
+</div></section>
+
+<section class="book" id="book"><div class="wrap">
+  <div class="left">
+    <h2>Book a visit</h2>
+    <p>Choose a time. The clinic gets your request on WhatsApp and confirms it.</p>
+    <dl>
+      <div><dt><span class="open"><i></i><span></span></span></dt></div>
+      <div><dt>Hours</dt><dd>Monday to Saturday, 10 am to 8 pm<br>Sunday, 10 am to 1 pm</dd></div>
+      <div><dt>Address</dt><dd>Sample address, Hyderabad<br>Your map and directions go here</dd></div>
+    </dl>
+  </div>
+  <form novalidate>
+    <fieldset><legend>Day</legend><div class="days"></div></fieldset>
+    <fieldset><legend>Time</legend><div class="slots"></div></fieldset>
+    <div class="two">
+      <div><label class="t" for="n">Your name</label><input class="field" id="n" autocomplete="off" aria-describedby="ne"><p class="err" id="ne"></p></div>
+      <div><label class="t" for="p">Mobile number</label><input class="field" id="p" inputmode="numeric" autocomplete="off" aria-describedby="pe"><p class="err" id="pe"></p></div>
+    </div>
+    <div class="sum"><p id="sum"></p><button class="btn">Book this visit</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>Mogra Dental House</strong><p>A concept website by <a href="../../index.html">Rohid Baig</a>. The clinic, prices and address are made up. The tooth guide is general information, not a diagnosis.</p></div>
+  <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Constantin_T._Schuler_Zahnarzt.jpg" rel="noopener" target="_blank">Constantin T. Schuler Zahnarzt</a> by Cts88, CC BY-SA 3.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:1._Dental_surgery.jpg" rel="noopener" target="_blank">Dental surgery</a> by Roseneath Dental Care, CC BY-SA 4.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:Dentist_(Unsplash).jpg" rel="noopener" target="_blank">Dentist (Unsplash)</a> by Daniel Frank, CC0. Resized.</li></ul></details>
+</div></footer>
+<div class="callbar"><a class="btn" href="#book">Book a visit</a></div>
+
+<dialog aria-labelledby="dt"><div class="dlg">
+  <h2 id="dt">This is what the clinic would receive</h2>
+  <p>On a real website this message opens in WhatsApp, ready to send. This is a sample, so nothing was sent.</p>
+  <div class="bubble"></div>
+  <button class="btn">Close</button>
+</div></dialog>
+
+<script>
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+const el=(n,a={},p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p&&p.append(e);return e};
+
+/* ---- mouth map ---- */
+const NAMES=['front tooth','second front tooth','canine','first premolar','second premolar','first molar','second molar','wisdom tooth'];
+const WID=[34,29,31,31,31,41,41,36], DEP=[33,31,37,40,41,46,46,41];
+const svg=$('.mouth svg'); const teeth=[];
+function arch(cy,dir,upper){
+  const cx=280,rx=196,ry=210;
+  el('path',{class:'gum',d:`M${cx-rx} ${cy} A${rx} ${ry} 0 0 ${upper?1:0} ${cx+rx} ${cy}`},svg);
+  const N=1600,pts=[];let len=0,prev;                       // arc-length table, so teeth sit evenly on the curve
+  for(let i=0;i<=N;i++){const t=Math.PI*i/N,x=cx-rx*Math.cos(t),y=cy+dir*ry*Math.sin(t);if(prev)len+=Math.hypot(x-prev[0],y-prev[1]);pts.push([x,y,len,t]);prev=[x,y]}
+  const order=[7,6,5,4,3,2,1,0,0,1,2,3,4,5,6,7],sum=order.reduce((s,k)=>s+WID[k],0),k=len/sum;let at=0;
+  order.forEach((ty,i)=>{
+    const w=WID[ty]*k,c=at+w/2;at+=w;const p=pts.find(q=>q[2]>=c),a=Math.atan2(dir*ry*Math.cos(p[3]),rx*Math.sin(p[3]))*180/Math.PI;
+    const left=i<8,W=w-4,D=DEP[ty];
+    const name=`${upper?'Upper':'Lower'} ${left?'left':'right'} ${NAMES[ty]}`;
+    const g=el('g',{class:'tooth',role:'radio','aria-checked':'false','aria-label':name,tabindex:-1,transform:`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${a.toFixed(1)})`,style:`--i:${teeth.length%16}`},svg);
+    const q=el('g',{},g);
+    el('rect',{x:-W/2,y:-D/2,width:W,height:D,rx:ty>4?13:ty>2?14:11},q);
+    if(ty>4)el('path',{d:`M${-W*.24} 0H${W*.24}M0 ${-D*.2}V${D*.2}`},q); else if(ty>2)el('path',{d:`M${-W*.16} 0H${W*.16}`},q);
+    const n=teeth.length;teeth.push({g,name,ty,upper});
+    g.addEventListener('click',()=>pick(n));
+    g.addEventListener('keydown',e=>{const s={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(s){e.preventDefault();const m=(n+s+32)%32;pick(m);teeth[m].g.focus()}});
+  });
+}
+arch(262,-1,true); arch(378,1,false);
+const tx=(x,y,c,t,a)=>{el('text',{x,y,class:c,...(a||{})},svg).textContent=t};
+tx(280,316,'mid','Tap a tooth'); tx(280,341,'side','As you see it in a mirror',{'text-anchor':'middle'});
+
+const FEEL={
+ cold:{b:'Cold or sweet hurts',t:'It may be a small cavity or a worn spot',p:'We dry the tooth, test it gently and look for a cavity. If it is small, one filling often settles it.',c:'Filling from ₹900'},
+ bite:{b:'Hurts when I bite',t:'It may be a crack or a deep cavity',p:'We check your bite and usually take one small X-ray to see the root before suggesting anything.',c:'X-ray ₹200'},
+ throb:{b:'Throbbing pain',t:'The nerve may be irritated. Come today if you can',p:'We ease the pain first. Then an X-ray shows whether the tooth can be saved with a root canal.',c:'Root canal from ₹4,500'},
+ chip:{b:'Chipped or broken',t:'Keep the broken piece if you have it',p:'We smooth any sharp edge at once. Many chips are repaired in one visit with tooth-coloured filling.',c:'Repair from ₹1,200'},
+ gum:{b:'Gums bleed',t:'This is common, and often easy to treat early',p:'We measure your gums and clean below the gum line. Keep brushing gently until you come.',c:'Cleaning from ₹1,000'},
+ swell:{b:'Swelling',t:'Please do not wait with swelling',p:'Call the clinic now for the next open slot. If you have fever, or trouble breathing or swallowing, go to a hospital emergency department straight away.',c:'',u:1},
+ check:{b:'Just a check-up',t:'Good idea. Twice a year is enough for most people',p:'We check all your teeth and tell you plainly if nothing needs doing.',c:'Check-up ₹300'}};
+let tooth=5,feel='cold';
+Object.entries(FEEL).forEach(([k,f])=>{const b=document.createElement('button');b.type='button';b.textContent=f.b;b.dataset.k=k;b.onclick=()=>{feel=k;show()};$('.feels').append(b)});
+function pick(n){tooth=n;show()}
+function show(){
+  teeth.forEach((t,i)=>{t.g.setAttribute('aria-checked',i===tooth);t.g.setAttribute('tabindex',i===tooth?0:-1)});
+  document.querySelectorAll('.feels button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===feel));
+  const f=FEEL[feel],t=teeth[tooth],a=$('.answer');a.classList.toggle('urgent',!!f.u);
+  a.innerHTML=`<h2>${f.t}</h2><p>${feel==='check'?'':t.name+'. '}${f.p}</p><div class="go"><a class="btn" href="#book">${f.u?'Find the next slot':feel==='check'?'Book a check-up':'Book for this tooth'}</a><p class="note">${f.c}</p></div>`;
+  sum();
+}
+
+/* ---- prices ---- */
+[['Check-up','30 minutes','₹300','A full check of teeth and gums, and a written plan. If you start treatment within a week, this is taken off your bill.'],
+ ['Cleaning','40 minutes','₹1,000','Removes hard deposits above and below the gum line, then polishing.'],
+ ['Tooth-coloured filling','45 minutes','from ₹900','Price is per tooth and depends on the size of the cavity. Numbing is included.'],
+ ['Root canal','1 to 2 visits','from ₹4,500','Includes numbing and X-rays during treatment. A crown is separate, and we tell you the price before we begin.'],
+ ['Crown','2 visits','from ₹5,000','Choose metal-ceramic or zirconia. We show you both and explain the difference.'],
+ ['Braces and aligners','12 to 18 months','from ₹35,000','Paid in monthly parts. The first consultation tells you the likely time and total cost.'],
+ ["Children's visit",'20 minutes','₹250','A slow, friendly first visit. Parents stay in the room.']
+].forEach(r=>$('.plist').insertAdjacentHTML('beforeend',`<details><summary><strong>${r[0]}</strong><span>${r[1]}</span><em>${r[2]}</em></summary><p>${r[3]}</p></details>`));
+
+/* ---- opening status and booking (India time) ---- */
+const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+const close=d=>d.getDay()===0?13:20, fmt=h=>`${((Math.floor(h)+11)%12)+1}${h%1?':30':''} ${h<12?'am':'pm'}`;
+{const h=ist.getHours()+ist.getMinutes()/60,o=h>=10&&h<close(ist),t=new Date(ist);t.setDate(t.getDate()+1);
+ $('.open').classList.toggle('shut',!o);$('.open>span').textContent=o?`Open now, until ${fmt(close(ist))}`:h<10?'Closed now, opens at 10 am':'Closed now, opens tomorrow at 10 am'}
+const days=[];for(let i=0;days.length<6;i++){const d=new Date(ist);d.setDate(d.getDate()+i);if(i===0&&ist.getHours()>=close(d)-2)continue;days.push([i,d])}
+$('.days').innerHTML=days.map(([i,d],n)=>`<label class="pick"><input type="radio" name="day" value="${n}" ${n?'':'checked'}><span><b>${i===0?'Today':i===1?'Tomorrow':d.toLocaleDateString('en-IN',{weekday:'short'})}</b><small>${d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</small></span></label>`).join('');
+function slots(){
+  const [i,d]=days[+document.querySelector('[name=day]:checked').value],all=d.getDay()===0?[10,10.5,11,11.5,12,12.5]:[10,11,12,12.5,16,17,18,19];let first=true;
+  $('.slots').innerHTML=all.map((h,n)=>{const off=(i===0&&h<=ist.getHours()+1)||((d.getDate()*7+n*5)%6===0),c=!off&&first;if(c)first=false;return `<label class="pick"><input type="radio" name="slot" value="${fmt(h)}" ${off?'disabled':''} ${c?'checked':''}><span>${fmt(h)}${off?'<span class="sr" style="position:absolute">not available</span>':''}</span></label>`}).join('');sum()}
+function info(){const d=document.querySelector('[name=day]:checked'),s=document.querySelector('[name=slot]:checked');if(!d||!s)return null;
+  return {day:days[+d.value][1].toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'}),slot:s.value,why:feel==='check'?'Check-up':`${teeth[tooth].name}: ${FEEL[feel].b.toLowerCase()}`}}
+function sum(){const i=info();$('#sum').textContent=i?`${i.day}, ${i.slot}. ${i.why}.`:'No times left that day. Choose another day.'}
+$('.days').addEventListener('change',slots);$('.slots').addEventListener('change',sum);
+slots();show();
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),p=$('#p'),i=info();
+  const bad=(f,x,m)=>{f.setAttribute('aria-invalid',!!m);x.textContent=m;return !!m};
+  const a=bad(n,$('#ne'),n.value.trim()?'':'Enter your name.'),b=bad(p,$('#pe'),/^[6-9]\d{9}$/.test(p.value.replace(/\D/g,''))?'':'Enter a 10-digit mobile number.');
+  if(a)return n.focus();if(b)return p.focus();if(!i)return;
+  $('.bubble').textContent=`Hello, I would like to book a visit.\nName: ${n.value.trim()}\nMobile: ${p.value.trim()}\nWhen: ${i.day}, ${i.slot}\nReason: ${i.why}`;$('dialog').showModal()});
+$('dialog .btn').onclick=()=>$('dialog').close();
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en" data-handbuilt>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Palaka Academy | Maths and science coaching in Hyderabad</title>
+<meta name="description" content="Concept website for a fictional coaching centre.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23c58a4b'/%3E%3Crect x='6' y='6' width='28' height='28' rx='2' fill='%23344a55'/%3E%3Cpath d='M12 21l5 6 11-14' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wdth,wght@75..125,400..800&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{--slate:#344a55;--slate-2:#2a3d47;--wood:#c58a4b;--wood-2:#a56d33;--sky:#dbe8f0;--paper:#fbfdfe;--chalk:#f7f9f6;--yellow:#ffdf6b;--ink:#1d2f39;--soft:#506570;--line:#bfd0da;--blue:#1d5fa8}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 "Anek Telugu",system-ui,sans-serif;overflow-x:clip}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2{font-stretch:78%;font-weight:750;letter-spacing:-.012em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(2.9rem,7vw,5.5rem)}
+h2{font-size:clamp(2.3rem,5vw,3.9rem)}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:24px}
+section[id]{scroll-margin-top:78px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.ribbon{background:var(--ink);color:#dce7ed;font-size:14px;line-height:1.4;padding:8px 24px;text-align:center}
+.ribbon a{color:#fff;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:3px 24px 0;border:0;border-radius:6px;background:var(--yellow);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#ffd23a}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:11px;margin-right:auto;text-decoration:none;font-weight:750;font-stretch:84%;font-size:1.45rem}
+.logo span{padding-top:4px}
+.logo svg{width:36px}
+.bar nav{display:flex;gap:24px;font-weight:500}
+.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.bar .btn{min-height:42px;padding-inline:18px}
+
+/* hero */
+.hero{padding:clamp(24px,3.4vw,44px) 0 clamp(60px,8vw,104px)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;margin-bottom:24px}
+.head p{color:var(--soft);font-size:1.14rem;margin-top:10px;max-width:52ch}
+.classes{display:flex;border:2px solid var(--ink);border-radius:8px;overflow:hidden}
+.classes button{border:0;background:none;padding:12px 18px 8px;font-weight:600;white-space:nowrap}
+.classes button+button{border-left:2px solid var(--ink)}
+.classes button[aria-pressed=true]{background:var(--ink);color:#fff}
+.classes button:focus-visible{outline-offset:-5px}
+.slate{border:clamp(11px,1.7vw,20px) solid var(--wood);border-radius:14px;background:var(--slate);color:var(--chalk);box-shadow:inset 0 0 0 2px var(--wood-2),0 0 0 1.5px var(--wood-2);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);min-height:410px;position:relative}
+.q{padding:clamp(22px,3vw,40px);display:flex;flex-direction:column}
+.q .sub{color:#b9cbd4}
+.q h2{font:700 clamp(1.45rem,2.5vw,2.05rem)/1.35 Kalam,cursive;letter-spacing:0;margin-top:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.opts button{background:none;border:2px solid #7f98a4;border-radius:8px;color:inherit;font:400 1.2rem/1.3 Kalam,cursive;padding:12px 14px;text-align:left}
+.opts button:hover:not(:disabled){border-color:#fff;background:#3d5561}
+.opts button:disabled{cursor:default;opacity:.55}
+.opts button.right{border-color:var(--yellow);color:var(--yellow);opacity:1;font-weight:700}
+.opts button.wrong{text-decoration:line-through;opacity:.9}
+.say{margin-top:auto;padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.say p{max-width:30ch}
+.work{position:relative;border-left:2px dashed #587080;min-height:300px}
+.work canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.work .hint{position:absolute;left:28px;right:28px;top:clamp(22px,3vw,40px);color:#b9cbd4;pointer-events:none}
+.wipe{position:absolute;right:16px;bottom:14px;background:var(--slate-2);border:0;color:var(--chalk);border-radius:6px;padding:9px 16px 6px}
+.wipe:hover{background:#213139}
+.steps{position:absolute;inset:0;padding:clamp(22px,3vw,40px) 28px;font:400 clamp(1.15rem,1.9vw,1.5rem)/1.5 Kalam,cursive;display:none;align-content:start;gap:12px;overflow:auto}
+.solved .steps{display:grid}.solved canvas,.solved .hint,.solved .wipe{display:none}
+.steps li{clip-path:inset(-10% 100% -10% 0);animation:write .75s linear forwards;animation-delay:calc(var(--i)*.8s)}
+.steps li:last-child{color:var(--yellow);font-weight:700}
+@keyframes write{to{clip-path:inset(-10% -2% -10% 0)}}
+
+/* batches */
+.batches{background:var(--sky);padding:clamp(60px,8vw,108px) 0}
+.batches .head{margin-bottom:30px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid var(--ink)}
+caption{text-align:left;padding-bottom:12px;color:var(--soft)}
+th,td{text-align:left;padding:18px 20px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+thead th{font-weight:600;color:var(--soft);padding-block:12px 8px}
+tbody th{font-weight:700;font-size:1.25rem;font-stretch:88%}
+td.fee{font-weight:700;white-space:nowrap}
+td:last-child{text-align:right}
+td .btn{min-height:42px;padding-inline:16px;white-space:nowrap}
+.fine{margin-top:16px;color:var(--soft);max-width:70ch}
+
+/* parent report */
+.parents{padding:clamp(64px,9vw,124px) 0}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(32px,6vw,92px);align-items:center}
+.parents .t p{margin-top:18px;font-size:1.14rem;max-width:44ch;color:var(--soft)}
+.sheet{background:repeating-linear-gradient(#fff 0 39px,#cfe0ea 39px 40px);border:1px solid var(--line);border-left:0;position:relative;padding:40px 26px 40px 74px;line-height:40px;font-family:Kalam,cursive;font-size:1.12rem;transform:rotate(1.2deg)}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:54px;width:2px;background:#e58b8b}
+.sheet h3{font-size:1.3rem;font-weight:700;line-height:40px}
+.sheet li{display:flex;justify-content:space-between;gap:16px;height:40px;white-space:nowrap}
+.sheet b{color:var(--blue)}
+.sheet p{line-height:40px}
+
+/* rooms */
+.rooms{display:grid;grid-template-columns:1.5fr 1fr;gap:6px}
+.rooms img{width:100%;height:clamp(240px,36vw,500px);object-fit:cover}
+.rooms figcaption{padding:12px 24px 0;color:var(--soft)}
+
+/* join */
+.join{padding:clamp(64px,9vw,120px) 0}
+.join .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,88px)}
+.join .l p{margin-top:16px;color:var(--soft);max-width:38ch}
+.join .l ul{margin-top:26px;display:grid;gap:14px}
+.join .l li b{display:block}
+form{background:var(--slate);color:var(--chalk);border:14px solid var(--wood);border-radius:12px;padding:clamp(20px,3.4vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;align-content:start}
+form label{font-weight:600;display:block;margin-bottom:4px}
+form .full{grid-column:1/-1}
+.field{width:100%;min-height:50px;border:0;border-radius:6px;background:#fff;color:var(--ink);padding:3px 14px 0}
+form :focus-visible{outline-color:var(--yellow)}
+.field[aria-invalid=true]{box-shadow:0 0 0 3px #ffb3a7}
+.err{color:#ffc9c0;font-size:.96rem;min-height:1.6em}
+
+footer{background:var(--ink);color:#bccdd6;padding:48px 0}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px}
+footer strong{display:block;color:#fff;font-size:1.3rem}
+footer a{color:#fff;text-underline-offset:3px}
+footer details{font-size:.94rem}footer summary{cursor:pointer}footer li{margin-top:8px}
+
+dialog{border:0;padding:0;border-radius:12px;max-width:450px;width:calc(100% - 32px);color:var(--ink)}
+dialog::backdrop{background:rgba(20,34,42,.66)}
+.dlg{padding:28px}.dlg h2{font-size:1.9rem}.dlg>p{margin-top:10px;color:var(--soft)}
+.bubble{margin:18px 0;background:#d8f5cf;border-radius:12px 12px 2px 12px;padding:14px 16px;white-space:pre-line}
+
+@media(max-width:900px){
+ .bar nav{display:none}
+ .head,.slate,.parents .wrap,.join .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .work{border-left:0;border-top:2px dashed #587080;min-height:270px}
+ .solved .steps{position:static}
+ .work .hint{left:22px;top:18px}
+ .classes{justify-self:start}
+}
+@media(max-width:640px){
+ body{font-size:17px}
+ .wrap{padding-inline:18px}
+ .bar .btn{padding-inline:14px}.logo{font-size:1.25rem}
+ .classes{width:100%}.classes button{flex:1;padding:11px 4px 7px;font-size:.98rem}
+ table,caption,tbody,tr,th,td{display:block}thead{display:none}
+ table{border:0;background:none}
+ tbody tr{background:var(--paper);border:2px solid var(--ink);padding:16px 18px;margin-bottom:12px}
+ tbody th,td{border:0;padding:3px 0}td:last-child{text-align:left;padding-top:12px}td .btn{width:100%}
+ .rooms{grid-template-columns:1fr}.rooms figcaption{padding:8px 18px 14px}
+ form{grid-template-columns:1fr;border-width:10px}
+ .sheet{padding-left:58px;padding-right:14px;font-size:1rem}.sheet::before{left:42px}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="ribbon">Sample website for a coaching centre that does not exist. Batches and fees are examples. <a href="../../index.html#contact">Ask Rohid for one like this</a></p>
+<header><div class="wrap bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#c58a4b"/><rect x="6" y="6" width="28" height="28" rx="2" fill="#344a55"/><path d="M12 21l5 6 11-14" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg><span>Palaka Academy</span></a>
+  <nav aria-label="Main"><a href="#batches">Batches and fees</a><a href="#parents">For parents</a><a href="#join">Contact</a></nav>
+  <a class="btn" href="#join">Try a free class</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <div class="head">
+    <div><h1>Solve one with us</h1><p>This is how we teach: you try first, then we work through it together, one line at a time.</p></div>
+    <div class="classes" role="group" aria-label="Choose your class"></div>
+  </div>
+  <div class="slate" id="slate">
+    <div class="q"><p class="sub"></p><h2></h2><div class="opts"></div><div class="say"><p aria-live="polite"></p><button class="btn" type="button" hidden>Next problem</button></div></div>
+    <div class="work"><p class="hint">Rough work. Write here with your finger or mouse.</p><canvas aria-label="Rough work area"></canvas><button class="wipe" type="button">Wipe slate</button><ol class="steps" aria-live="polite"></ol></div>
+  </div>
+</div></section>
+
+<section class="batches" id="batches"><div class="wrap">
+  <div class="head"><h2>Batches and fees</h2><div class="classes" role="group" aria-label="Choose your class"></div></div>
+  <table><caption></caption><thead><tr><th scope="col">Batch</th><th scope="col">Days and time</th><th scope="col">Subjects</th><th scope="col">Fee</th><th scope="col"><span hidden>Join</span></th></tr></thead><tbody></tbody></table>
+  <p class="fine">At most 25 students sit in one batch. Pay month by month, and leave with one week's notice.</p>
+</div></section>
+
+<section class="parents" id="parents"><div class="wrap">
+  <div class="t"><h2>Parents hear from us every Saturday</h2><p>One page on WhatsApp: classes attended, the test mark, and the one topic to work on next week. If your child misses a class, we message you the same evening.</p></div>
+  <div class="sheet" role="img" aria-label="Example weekly report: Class 10, Week 6. Attended 5 of 5 classes. Maths test 18 out of 25. Science test 21 out of 25. Work on: trigonometry word problems.">
+    <h3>Sample report, Class 10</h3>
+    <ul><li><span>Classes attended</span><b>5 of 5</b></li><li><span>Maths test</span><b>18 / 25</b></li><li><span>Science test</span><b>21 / 25</b></li></ul>
+    <p>Next week: trigonometry word problems.</p>
+  </div>
+</div></section>
+
+<section aria-label="Our classrooms">
+  <div class="rooms"><figure><img src="img/hall.webp" alt="Bright classroom with long desks and chairs" loading="lazy"><figcaption>Test hall, every Saturday</figcaption></figure><figure><img src="img/classroom.webp" alt="Classroom with rows of wooden benches" loading="lazy"><figcaption>Main classroom</figcaption></figure></div>
+</section>
+
+<section class="join" id="join"><div class="wrap">
+  <div class="l"><h2>Sit in one class, free</h2><p>Come with your books and your doubts. Decide after the class.</p>
+    <ul><li><b>Office hours</b>Monday to Saturday, 3 pm to 9 pm</li><li><b>Address</b>Sample address, Hyderabad. Your map goes here.</li></ul></div>
+  <form novalidate>
+    <div><label for="n">Student's name</label><input class="field" id="n" autocomplete="off" aria-describedby="ne"><p class="err" id="ne"></p></div>
+    <div><label for="p">Parent's mobile number</label><input class="field" id="p" inputmode="numeric" autocomplete="off" aria-describedby="pe"><p class="err" id="pe"></p></div>
+    <div><label for="c">Class</label><select class="field" id="c"></select></div>
+    <div><label for="b">Batch</label><select class="field" id="b"></select></div>
+    <div class="full" style="margin-top:14px"><button class="btn">Book free class</button></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><strong>Palaka Academy</strong><p>"Palaka" is Telugu for slate. A concept website by <a href="../../index.html">Rohid Baig</a>. The academy, batches and fees are made up.</p></div>
+  <details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Class_Room_Side.jpg" rel="noopener" target="_blank">Class Room Side</a> by Rcheth, CC BY-SA 3.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:A_classroom_of_the_CU,_Kolkata.jpg" rel="noopener" target="_blank">A classroom of the CU, Kolkata</a> by Billjones94, CC BY-SA 4.0. Resized.</li></ul></details>
+</div></footer>
+
+<dialog aria-labelledby="dt"><div class="dlg">
+  <h2 id="dt">This is what the academy would receive</h2>
+  <p>On a real website this message opens in WhatsApp, ready to send. This is a sample, so nothing was sent.</p>
+  <div class="bubble"></div><button class="btn">Close</button>
+</div></dialog>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DATA={
+ school:{label:'Class 8 to 10',
+  batches:[['Early evening','Mon to Fri, 4:30 to 6:00 pm','Maths, Science','₹2,000 a month'],['Late evening','Mon to Fri, 6:15 to 7:45 pm','Maths, Science','₹2,000 a month'],['Weekend','Sat and Sun, 9:00 am to 12:00 pm','Maths only','₹1,400 a month']],
+  qs:[{s:'Percentages',q:'A shop takes 20% off, then another 10% off. What is the total discount?',o:['30%','28%','25%','32%'],a:1,w:['Start with ₹100.','20% off: 100 − 20 = ₹80','10% off the ₹80, not the ₹100: 80 − 8 = ₹72','You pay 72, so you saved 28%.']},
+      {s:'Linear equations',q:'Two numbers add up to 15. Their difference is 3. What is the larger one?',o:['12','8','9','10'],a:2,w:['x + y = 15','x − y = 3','Add both lines: 2x = 18','x = 9, and y = 6.']}]},
+ mpc:{label:'Inter MPC',
+  batches:[['Morning','Mon to Sat, 6:00 to 8:00 am','Maths, Physics, Chemistry','₹3,500 a month'],['Evening','Mon to Sat, 5:30 to 7:30 pm','Maths, Physics, Chemistry','₹3,500 a month']],
+  qs:[{s:'Motion under gravity',q:'A ball is thrown straight up at 20 m/s. How high does it go? Take g = 10 m/s².',o:['10 m','40 m','20 m','200 m'],a:2,w:['At the top, the speed is zero: v = 0','v² = u² − 2gh','0 = 20² − 2 × 10 × h','20h = 400, so h = 20 m.']},
+      {s:'Derivatives',q:'How many turning points does y = x³ − 3x have?',o:['0','1','3','2'],a:3,w:['At a turning point, dy/dx = 0','3x² − 3 = 0','x² = 1, so x = 1 or x = −1','The sign changes at both: 2 turning points.']}]},
+ bipc:{label:'Inter BiPC',
+  batches:[['Morning','Mon to Sat, 6:00 to 8:00 am','Botany, Zoology, Physics, Chemistry','₹3,500 a month'],['Evening','Mon to Sat, 5:30 to 7:30 pm','Botany, Zoology, Physics, Chemistry','₹3,500 a month']],
+  qs:[{s:'Genetics',q:'Two Tt pea plants are crossed and give 64 plants. About how many should be tall?',o:['48','32','16','64'],a:0,w:['Tt × Tt gives TT, Tt, Tt, tt','T is tall, so 3 out of 4 are tall','64 × 3/4','About 48 tall plants.']},
+      {s:'Circulation',q:'A heart beats 72 times a minute and pumps 70 ml each time. How much blood is that in a minute?',o:['About 1 litre','About 5 litres','About 7 litres','About 10 litres'],a:1,w:['Output = beats × volume per beat','72 × 70 ml','5,040 ml in one minute','That is about 5 litres.']}]}};
+let cls='school',qi=0;
+
+$$('.classes').forEach(g=>Object.entries(DATA).forEach(([k,d])=>{const b=document.createElement('button');b.type='button';b.textContent=d.label;b.dataset.k=k;b.onclick=()=>choose(k);g.append(b)}));
+$('#c').innerHTML=Object.entries(DATA).map(([k,d])=>`<option value="${k}">${d.label}</option>`).join('');
+$('#c').onchange=e=>choose(e.target.value);
+
+function choose(k){                                    // one choice of class drives the slate, the table and the form
+  cls=k;qi=0;$$('.classes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+  const d=DATA[k];$('#c').value=k;
+  $('caption').textContent=`Showing batches for ${d.label}`;
+  $('tbody').innerHTML=d.batches.map((b,i)=>`<tr><th scope="row">${b[0]}</th><td>${b[1]}</td><td>${b[2]}</td><td class="fee">${b[3]}</td><td><a class="btn" href="#join" data-i="${i}">Try this batch</a></td></tr>`).join('');
+  $('#b').innerHTML=d.batches.map((b,i)=>`<option value="${i}">${b[0]}, ${b[1]}</option>`).join('');
+  ask();
+}
+$('tbody').addEventListener('click',e=>{const a=e.target.closest('a');if(a)$('#b').value=a.dataset.i});
+
+/* ---- slate ---- */
+const slate=$('#slate'),nextB=$('.say .btn'),msg=$('.say p');
+function ask(){
+  const x=DATA[cls].qs[qi];slate.classList.remove('solved');nextB.hidden=true;msg.textContent='';$('.steps').innerHTML='';
+  $('.q .sub').textContent=x.s;$('.q h2').textContent=x.q;
+  $('.opts').innerHTML='';x.o.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>answer(i);$('.opts').append(b)});
+  size();
+}
+function answer(i){
+  const x=DATA[cls].qs[qi];[...$('.opts').children].forEach((b,n)=>{b.disabled=true;b.classList.toggle('right',n===x.a);b.classList.toggle('wrong',n===i&&i!==x.a)});
+  msg.textContent=i===x.a?'Correct. Here is the working.':`Not quite. It is ${x.o[x.a]}. Follow the working.`;
+  $('.steps').innerHTML=x.w.map((w,n)=>`<li style="--i:${n}">${w}</li>`).join('');slate.classList.add('solved');nextB.hidden=false;
+}
+nextB.onclick=()=>{qi=(qi+1)%DATA[cls].qs.length;ask();$('.opts button').focus({preventScroll:true})};
+
+const cv=$('canvas'),cx=cv.getContext('2d');let last=null;
+function size(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.strokeStyle='#f7f9f6';cx.lineWidth=3.4;$('.hint').style.visibility=''}
+const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{last=at(e);cv.setPointerCapture(e.pointerId);$('.hint').style.visibility='hidden';cx.beginPath();cx.moveTo(...last);cx.lineTo(last[0]+.1,last[1]);cx.stroke()});
+cv.addEventListener('pointermove',e=>{if(!last)return;const p=at(e);cx.beginPath();cx.moveTo(...last);cx.lineTo(...p);cx.stroke();last=p});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>last=null));
+$('.wipe').onclick=size;let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w0){w0=innerWidth;size()}});
+choose('school');
+
+/* ---- form ---- */
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),p=$('#p');
+  const bad=(f,x,m)=>{f.setAttribute('aria-invalid',!!m);x.textContent=m;return !!m};
+  const a=bad(n,$('#ne'),n.value.trim()?'':"Enter the student's name."),b=bad(p,$('#pe'),/^[6-9]\d{9}$/.test(p.value.replace(/\D/g,''))?'':'Enter a 10-digit mobile number.');
+  if(a)return n.focus();if(b)return p.focus();const t=DATA[cls].batches[+$('#b').value];
+  $('.bubble').textContent=`Hello, we would like to try a free class.\nStudent: ${n.value.trim()}\nParent's mobile: ${p.value.trim()}\nClass: ${DATA[cls].label}\nBatch: ${t[0]}, ${t[1]}`;$('dialog').showModal()});
+$('dialog .btn').onclick=()=>$('dialog').close();
+</script>
+</body>
+</html>

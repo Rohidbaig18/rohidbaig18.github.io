@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sample website for Body Beast Gym, by Rohid Baig</title>
+<meta name="description" content="A free sample design by freelance web developer Rohid Baig. Not the gym's official website.">
+<meta property="og:title" content="Sample website for Body Beast Gym">
+<meta property="og:description" content="A free sample design by Rohid Baig, freelance web developer. Not the official website.">
+<meta property="og:image" content="https://rohidbaig18.github.io/samples/body-beast-gym/img/preview.jpg">
+<meta property="og:url" content="https://rohidbaig18.github.io/samples/body-beast-gym/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23f7d51d'/%3E%3Cpath d='M5 20h30M10 12v16M15 9v22M25 9v22M30 12v16' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap">
+<style>
+:root{--y:#f7d51d;--y2:#ffe45c;--k:#000;--steel:#e4e6e8;--mid:#4b4f53;--w:#fff}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--w);color:var(--k);font:450 17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
+img,svg{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-stretch:58%;font-weight:850;line-height:.92;letter-spacing:-.005em;text-wrap:balance}
+h1{font-size:clamp(4rem,10.4vw,9rem)}
+h2{font-size:clamp(2.8rem,6vw,5rem)}
+h3{font-stretch:75%;font-weight:750;font-size:1.6rem;line-height:1.1}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:24px}
+section[id]{scroll-margin-top:66px}
+:focus-visible{outline:3px solid #0a56c2;outline-offset:3px}
+.ribbon{background:var(--w);font-size:14px;line-height:1.4;padding:9px 20px;text-align:center}
+.ribbon a{font-weight:700;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;background:var(--k);color:var(--w);font-weight:700;text-decoration:none}
+.btn:hover{background:#2b2b2b}
+.btn.y{background:var(--y);color:var(--k)}.btn.y:hover{background:var(--y2)}
+
+header{position:sticky;top:0;z-index:20;background:var(--k);color:var(--w)}
+.bar{display:flex;align-items:center;gap:26px;height:64px}
+.logo{margin-right:auto;text-decoration:none;font-stretch:60%;font-weight:850;font-size:1.75rem;color:var(--y)}
+.bar nav{display:flex;gap:24px;font-weight:550}.bar nav a{text-decoration:none}.bar nav a:hover{color:var(--y)}
+.bar .btn{min-height:42px;padding-inline:18px}
+
+.hero{background:var(--y);display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);min-height:min(660px,calc(100vh - 104px))}
+.hero .t{padding:clamp(36px,5vw,72px) clamp(20px,3vw,44px) clamp(36px,5vw,64px) max(24px,calc((100vw - 1192px)/2));display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.hero p{font-size:1.2rem;font-weight:500;max-width:36ch;margin:22px 0 28px}
+.hero figure{position:relative;min-height:300px;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.open{margin-top:22px;font-weight:650;display:flex;align-items:center;gap:10px}
+.open i{width:12px;height:12px;border-radius:50%;background:#0a7a37}.open.shut i{background:#a91515}
+
+/* bar loader */
+.load{background:var(--k);color:var(--w);padding:clamp(56px,7vw,96px) 0}
+.load .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px}
+.load .top p{color:#c9cdd0;max-width:44ch;margin-top:12px}
+.kg{font-stretch:58%;font-weight:850;font-size:clamp(4rem,9vw,7.4rem);line-height:.85;color:var(--y);font-variant-numeric:tabular-nums;white-space:nowrap}
+.barbell{margin:26px 0 10px}
+.barbell svg{width:100%;height:auto}
+.plate{animation:on .28s cubic-bezier(.2,.8,.3,1)}
+@keyframes on{from{transform:translateX(var(--from));opacity:0}}
+.plates{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plates button{min-width:76px;min-height:54px;border:0;font-weight:800;font-stretch:75%;font-size:1.2rem}
+.plates .off{background:none;color:#fff;box-shadow:inset 0 0 0 2px #6b7075;font-size:1.05rem;padding-inline:18px}
+.plates button:hover{filter:brightness(1.12)}
+.per{margin-top:18px;color:#c9cdd0;min-height:1.6em}
+
+.floor{padding:clamp(60px,8vw,112px) 0}
+.floor h2{max-width:13ch}
+.note{margin-top:14px;color:var(--mid)}
+.shots{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:34px}
+.shots figure{display:flex;flex-direction:column}
+.shots img{width:100%;height:clamp(300px,36vw,460px);object-fit:cover}
+.shots h3{margin-top:14px}.shots p{color:var(--mid)}
+
+.join{background:var(--steel);padding:clamp(60px,8vw,108px) 0}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,90px)}
+.plan{margin-top:26px;border-top:3px solid var(--k)}
+.plan li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid #aab0b5;font-weight:700;font-size:1.15rem}
+.plan span{font-weight:450;font-size:1rem;color:var(--mid)}
+form{display:grid;gap:8px;align-content:start;background:var(--w);padding:clamp(20px,3vw,36px)}
+form h3{margin-bottom:10px}
+label{font-weight:650}
+.f{width:100%;min-height:50px;border:2px solid var(--k);border-radius:0;background:#fff;padding:0 12px}
+.f[aria-invalid=true]{border-color:#b3261e}
+.err{color:#b3261e;font-size:.95rem;min-height:1.5em}
+form .btn{margin-top:14px}
+
+.find{background:var(--y);padding:clamp(56px,7vw,96px) 0}
+.find .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 80px;align-items:start}
+.find dl{display:grid;gap:18px;font-size:1.1rem}.find dt{font-weight:750}
+.find .btn{margin-top:26px}
+
+footer{background:var(--k);color:#c9cdd0;padding:44px 0}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px}
+footer a{color:#fff;text-underline-offset:3px}footer li{margin-top:7px;font-size:.93rem}footer summary{cursor:pointer}
+dialog{border:0;padding:0;max-width:440px;width:calc(100% - 32px);color:#000}
+dialog::backdrop{background:rgba(0,0,0,.7)}.dlg{padding:28px}.dlg h2{font-size:2.4rem}.dlg>p{margin-top:10px;color:var(--mid)}
+.bub{margin:18px 0;background:#d8f5cf;padding:14px 16px;border-radius:12px 12px 2px 12px;white-space:pre-line}
+@media(max-width:860px){
+ .bar nav{display:none}
+ .hero,.join .wrap,.find .wrap,footer .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero{min-height:0}.hero figure{order:-1;min-height:270px;clip-path:polygon(0 0,100% 0,100% 100%,0 91%)}
+ .hero .t{padding:26px 20px 44px}.wrap{padding-inline:20px}
+ .shots{grid-template-columns:1fr 1fr}.shots figure:first-child{grid-column:1/-1}.shots img{height:260px}
+ .plates button{flex:1 1 28%}.barbell{margin-inline:-12px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="ribbon">Sample design by Rohid Baig for Body Beast Gym. This is not the gym's official website. <a href="https://wa.me/917416147720?text=Hi%20Rohid%2C%20I%20saw%20the%20sample%20website%20for%20Body%20Beast%20Gym.">Message Rohid</a></p>
+<header><div class="wrap bar"><a class="logo" href="#top">Body Beast Gym</a>
+<nav aria-label="Main"><a href="#load">Load the bar</a><a href="#floor">Training floor</a><a href="#join">Membership</a><a href="#find">Find us</a></nav>
+<a class="btn y" href="#join">Join</a></div></header>
+<main id="top">
+<section class="hero"><div class="t"><h1>Kukatpally lifts from 5 am</h1><p>Body Beast Gym is open every day, 5 am to 10 pm. Train before work, after college, or late.</p><a class="btn" href="#join">Ask about joining</a><div class="open"><i></i><span></span></div></div>
+<figure><img src="img/racks.webp" alt="Barbell resting on a row of yellow squat racks"></figure></section>
+
+<section class="load" id="load"><div class="wrap">
+<div class="top"><div><h2>Load the bar</h2><p>Tap a plate to add one to each side. The total includes the 20 kg bar.</p></div><div class="kg" aria-live="polite"></div></div>
+<div class="barbell"><svg viewBox="0 0 1200 270" role="img" aria-label="Barbell with your plates"></svg></div>
+<div class="plates"></div><p class="per"></p>
+</div></section>
+
+<section class="floor" id="floor"><div class="wrap"><h2>Room for every kind of training</h2>
+<p class="note">Sample photos. Pictures of your own gym go here.</p>
+<div class="shots">
+<figure><img loading="lazy" src="img/floor.webp" alt="Gym floor with benches, cable machines and treadmills"><h3>Weights and cardio</h3><p>Benches, cables and treadmills.</p></figure>
+<figure><img loading="lazy" src="img/dumbbells.webp" alt="Person lifting a dumbbell from a full rack"><h3>Dumbbells</h3><p>For beginners and heavy days.</p></figure>
+<figure><img loading="lazy" src="img/kettlebells.webp" alt="Red kettlebells and black dumbbells on a gym floor"><h3>Functional</h3><p>Kettlebells, slam balls and more.</p></figure>
+</div></div></section>
+
+<section class="join" id="join"><div class="wrap">
+<div><h2>Membership</h2><ul class="plan"><li>1 month <span>Your price goes here</span></li><li>3 months <span>Your price goes here</span></li><li>12 months <span>Your price goes here</span></li><li>Personal training <span>Your price goes here</span></li></ul></div>
+<form novalidate><h3>Ask about joining</h3>
+<label for="n">Your name</label><input class="f" id="n" autocomplete="off" aria-describedby="ne"><p class="err" id="ne"></p>
+<label for="g">Your goal</label><select class="f" id="g"><option>Build muscle</option><option>Lose weight</option><option>Get stronger</option><option>Start from zero</option></select><p class="err"></p>
+<label for="w">When would you train?</label><select class="f" id="w"><option>Early morning, 5 to 8 am</option><option>Daytime, 8 am to 4 pm</option><option>Evening, 4 to 8 pm</option><option>Late, 8 to 10 pm</option></select>
+<button class="btn">Send on WhatsApp</button></form></div></section>
+
+<section class="find" id="find"><div class="wrap"><div><h2>4.8 stars from 486 Google reviews</h2><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Body+Beast+Gym+Kukatpally+Hyderabad">Get directions</a></div>
+<dl><div><dt>Address</dt><dd>Vijaya Residency Rd, Bagh Ameer, Sumitra Nagar Colony, Kukatpally, Hyderabad 500072</dd></div><div><dt>Hours</dt><dd>Every day, 5 am to 10 pm</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+919966000616">+91 99660 00616</a></dd></div><div><dt>At the gym</dt><dd>Free Wi-Fi</dd></div></dl></div></section>
+</main>
+<footer><div class="wrap"><p>Sample design by <a href="https://rohidbaig18.github.io/">Rohid Baig</a>, made to show Body Beast Gym what its website could look like. The gym has not ordered or approved it. Address, hours, phone and rating come from its Google listing on 23 December 2026. Photos are stock pictures, not the gym itself. To have this page removed, message Rohid.</p>
+<details><summary>Photo credits</summary><ul>
+<li><a href="https://commons.wikimedia.org/wiki/File:Baldwin_Wallace_Packard_Athletic_Center_(10240204415).jpg">Packard Athletic Center</a> by Erik Drost, CC BY 2.0. Resized.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Design_and_equipment_in_modern_gym.jpg">Equipment in modern gym</a> by Shixart1985, CC BY 2.0. Resized.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Attractive_man_lifting_dumbbell_weight_for_exercise_in_fitness_gym.jpg">Man lifting dumbbell</a> by Nenad Stojkovic, CC BY 2.0. Resized.</li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Brightly_colored_kettlebells_and_dumbbells.jpg">Kettlebells and dumbbells</a> by Shixart1985, CC BY 2.0. Resized.</li></ul></details></div></footer>
+<dialog aria-labelledby="dt"><div class="dlg"><h2 id="dt">This is what you would receive</h2><p>On the real website this opens in WhatsApp, addressed to the gym. This is a sample, so nothing was sent.</p><div class="bub"></div><button class="btn">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const h=(()=>{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));return d.getHours()})(),o=h>=5&&h<22;
+$('.open').classList.toggle('shut',!o);$('.open span').textContent=o?'Open now, until 10 pm':'Closed now, opens at 5 am';
+/* weight: [colour, text colour, height, thickness] */
+const P={25:['#c8201f','#fff',236,34],20:['#1e4fa3','#fff',236,29],15:['#f7d51d','#000',204,26],10:['#1c7c3c','#fff',170,23],5:['#f2f3f4','#000',122,19],2.5:['#8d9499','#000',94,15]};
+let on=[20,10];const MAX=8;
+function draw(add){on.sort((a,b)=>b-a);
+ let s='<rect x="20" y="128" width="1160" height="14" rx="3" fill="#aab0b5"/><rect x="20" y="121" width="300" height="28" rx="3" fill="#d5d9dc"/><rect x="880" y="121" width="300" height="28" rx="3" fill="#d5d9dc"/><rect x="318" y="108" width="16" height="54" rx="3" fill="#8d9499"/><rect x="866" y="108" width="16" height="54" rx="3" fill="#8d9499"/>';
+ let x=0;const last=add==null?-1:on.lastIndexOf(add);
+ on.forEach((w,i)=>{const [c,t,H,T]=P[w],y=135-H/2,cl=i===last?'plate':'';
+  s+=`<g class="${cl}" style="--from:-90px"><rect x="${314-x-T}" y="${y}" width="${T-2}" height="${H}" rx="5" fill="${c}"/></g><g class="${cl}" style="--from:90px"><rect x="${886+x+2}" y="${y}" width="${T-2}" height="${H}" rx="5" fill="${c}"/></g>`;x+=T});
+ $('.barbell svg').innerHTML=s;const kg=20+2*on.reduce((a,b)=>a+b,0);$('.kg').textContent=kg+' kg';
+ $('.per').textContent=on.length>=MAX?'The bar is full. Take a plate off to add another.':on.length?`Each side: ${on.join(' + ')} kg`:'Just the bar. Everyone starts here.'}
+Object.keys(P).map(Number).sort((a,b)=>b-a).forEach(w=>{const b=document.createElement('button');b.type='button';b.textContent=w+' kg';b.style.background=P[w][0];b.style.color=P[w][1];b.setAttribute('aria-label',`Add ${w} kg to each side`);b.onclick=()=>{if(on.length<MAX){on.push(w);draw(w)}else draw()};$('.plates').append(b)});
+[['Take one off',()=>on.pop()],['Empty bar',()=>on=[]]].forEach(([t,f])=>{const b=document.createElement('button');b.type='button';b.className='off';b.textContent=t;b.onclick=()=>{f();draw()};$('.plates').append(b)});
+draw();
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),m=n.value.trim()?'':'Enter your name.';n.setAttribute('aria-invalid',!!m);$('#ne').textContent=m;if(m)return n.focus();
+ $('.bub').textContent=`Hi, I want to join Body Beast Gym.\nName: ${n.value.trim()}\nGoal: ${$('#g').value}\nTime: ${$('#w').value}`;$('dialog').showModal()});
+$('dialog .btn').onclick=()=>$('dialog').close();
+</script>
+</body></html>

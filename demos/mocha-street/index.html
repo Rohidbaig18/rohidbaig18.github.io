@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mocha Street Café | Trendy urban café</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../_engine/engine.css">
+</head>
+<body>
+  <!-- Concept demo for a fictional business, by Rohid Baig.
+       Edit the config below, or replace this whole file with a hand-built site. -->
+  <script>
+    window.DEMO = {
+      "name": "Mocha Street Café",
+      "tagline": "Trendy urban café",
+      "layout": "full",
+      "palette": [
+        "#2a211c",
+        "#f2efe9",
+        "#ff6b4a",
+        "#ffb547",
+        "#4fc3a1",
+        "#120e0c"
+      ],
+      "theme": {
+        "bg": "#121212",
+        "surface": "#1b1b1b",
+        "card": "#1b1b1b",
+        "ink": "#f2efe9",
+        "muted": "#a39f98",
+        "line": "#2c2c2c",
+        "accent": "#ff6b4a",
+        "accentInk": "#121212",
+        "heroInk": "#fff",
+        "footerBg": "#0b0b0b",
+        "footerInk": "#f2efe9",
+        "radius": "14px",
+        "heroShade": "linear-gradient(180deg, rgba(18,18,18,.5), rgba(18,18,18,.9))"
+      },
+      "fonts": {
+        "display": "Bebas Neue",
+        "body": "Work Sans",
+        "weight": 400,
+        "upper": true,
+        "spacing": "0.01em",
+        "axes": {
+          "Bebas Neue": "wght@400"
+        }
+      },
+      "nav": [
+        [
+          "Menu",
+          "menu"
+        ],
+        [
+          "Events",
+          "events"
+        ],
+        [
+          "Gallery",
+          "gallery"
+        ],
+        [
+          "Visit",
+          "reserve"
+        ]
+      ],
+      "cta": [
+        "Visit tonight",
+        "reserve"
+      ],
+      "hero": {
+        "eyebrow": "Coffee by day · Music by night",
+        "title": "Where the city<br>comes to <span style=\"color:var(--accent)\">refuel.</span>",
+        "text": "Specialty coffee, all-day food and live sets every weekend, right in the middle of the street.",
+        "primary": [
+          "See the menu",
+          "menu"
+        ],
+        "secondary": [
+          "Upcoming events",
+          "events"
+        ],
+        "art": [
+          {
+            "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Coffeehouse_Five_-_November_2023_-_Sarah_Stierch_02.jpg/1920px-Coffeehouse_Five_-_November_2023_-_Sarah_Stierch_02.jpg",
+            "alt": "Coffeehouse interior"
+          }
+        ]
+      },
+      "sections": [
+        "hero",
+        "menu",
+        "cards",
+        "gallery",
+        "band",
+        "reserve"
+      ],
+      "menu": {
+        "center": true,
+        "eyebrow": "All-day menu",
+        "title": "What we serve",
+        "groups": [
+          {
+            "name": "Coffee",
+            "items": [
+              [
+                "Street Espresso",
+                "Bold house blend",
+                "₹130"
+              ],
+              [
+                "Mocha Street Special",
+                "Espresso, dark chocolate, sea salt",
+                "₹240",
+                "Signature"
+              ],
+              [
+                "Iced Spanish Latte",
+                "Sweet and strong",
+                "₹230"
+              ],
+              [
+                "Affogato",
+                "Espresso over gelato",
+                "₹210"
+              ]
+            ]
+          },
+          {
+            "name": "Coolers",
+            "items": [
+              [
+                "Cold Brew Tonic",
+                "Citrus, fizz",
+                "₹220"
+              ],
+              [
+                "Watermelon Mojito",
+                "Mint, lime",
+                "₹190"
+              ],
+              [
+                "Blue Lagoon",
+                "Curaçao syrup, soda",
+                "₹180"
+              ]
+            ]
+          },
+          {
+            "name": "Eats",
+            "items": [
+              [
+                "Loaded Fries",
+                "Cheese, jalapeños",
+                "₹220"
+              ],
+              [
+                "Chicken Burger",
+                "Sriracha mayo, slaw",
+                "₹320"
+              ],
+              [
+                "Paneer Wrap",
+                "Tikka, mint chutney",
+                "₹260"
+              ],
+              [
+                "Pancake Stack",
+                "Maple, berries",
+                "₹250"
+              ]
+            ]
+          }
+        ]
+      },
+      "cards": {
+        "id": "events",
+        "tone": "alt",
+        "eyebrow": "Events",
+        "title": "This month at Mocha Street",
+        "items": [
+          {
+            "art": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Acoustic_Syndicate_with_Larry_Keel_Smilefest_Pinnacle_NC_May_2010.jpg/960px-Acoustic_Syndicate_with_Larry_Keel_Smilefest_Pinnacle_NC_May_2010.jpg",
+              "alt": "Live music cafe"
+            },
+            "name": "Friday Acoustic Nights",
+            "text": "Local artists, unplugged sets from 8 PM.",
+            "chips": [
+              "Every Friday",
+              "Free entry"
+            ]
+          },
+          {
+            "art": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Matcha_tea_latte_with_rosetta_latte_art.jpg/960px-Matcha_tea_latte_with_rosetta_latte_art.jpg",
+              "alt": "Latte art"
+            },
+            "name": "Latte Art Throwdown",
+            "text": "Baristas battle it out. Audience picks the winner.",
+            "chips": [
+              "Last Saturday",
+              "Register at counter"
+            ]
+          },
+          {
+            "art": {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Wiki_Club_SATI_Open_Mic_5_002.png/960px-Wiki_Club_SATI_Open_Mic_5_002.png",
+              "alt": "Open mic"
+            },
+            "name": "Open Mic Sunday",
+            "text": "Poetry, comedy and music. Sign-ups at 6 PM.",
+            "chips": [
+              "Sundays",
+              "7 PM onwards"
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "eyebrow": "Gallery",
+        "title": "The street vibe",
+        "items": [
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Caff%C3%A8_roasting.jpg/960px-Caff%C3%A8_roasting.jpg",
+              "alt": "Coffee roasting"
+            },
+            "Roasted in-house"
+          ],
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Iced_Mont_Blanc_%26_Terry%27s_Iced_Chocolate_-_T_%40_The_Dials_2026-07-08.jpg/960px-Iced_Mont_Blanc_%26_Terry%27s_Iced_Chocolate_-_T_%40_The_Dials_2026-07-08.jpg",
+              "alt": "Iced latte glass"
+            }
+          ],
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg/960px-Flat_white_coffee_at_Sainsbury%27s%2C_Chingford%2C_London%2C_England_4.jpg",
+              "alt": "Flat white"
+            }
+          ],
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Outdoor_acoustic_guitar_performance_%28Unsplash%29.jpg/960px-Outdoor_acoustic_guitar_performance_%28Unsplash%29.jpg",
+              "alt": "Acoustic guitar performance"
+            },
+            "Weekend sets"
+          ],
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Donut_Selection.jpg/960px-Donut_Selection.jpg",
+              "alt": "Donuts"
+            }
+          ],
+          [
+            {
+              "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Brownie_IMG_001.jpg/960px-Brownie_IMG_001.jpg",
+              "alt": "Chocolate brownie"
+            }
+          ]
+        ]
+      },
+      "band": {
+        "title": "Work from Mocha Street. <em>Fast Wi-Fi, plug points, bottomless filter coffee.</em>"
+      },
+      "reserve": {
+        "eyebrow": "Visit",
+        "title": "Pull up a stool",
+        "text": "Book a table for events or groups.",
+        "formTitle": "Reserve for an event",
+        "button": "Request booking",
+        "fields": [
+          [
+            "Name",
+            "text",
+            "Your name"
+          ],
+          [
+            "Phone",
+            "tel",
+            "+91"
+          ],
+          [
+            "Date",
+            "date"
+          ],
+          [
+            "Event",
+            "select",
+            [
+              "Friday Acoustic Night",
+              "Latte Art Throwdown",
+              "Open Mic Sunday",
+              "Just a table"
+            ]
+          ],
+          [
+            "Notes",
+            "textarea",
+            "Group size, requests…"
+          ]
+        ]
+      },
+      "info": [
+        [
+          "pin",
+          "Address",
+          "44 Hauz Khas Village, New Delhi"
+        ],
+        [
+          "clock",
+          "Hours",
+          "Daily · 9:00 AM – 1:00 AM"
+        ],
+        [
+          "phone",
+          "Phone",
+          "+91 00000 00000"
+        ]
+      ],
+      "credits": [
+        {
+          "title": "Coffeehouse Five - November 2023 - Sarah Stierch 02",
+          "artist": "Missvain",
+          "license": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Coffeehouse_Five_-_November_2023_-_Sarah_Stierch_02.jpg"
+        },
+        {
+          "title": "Acoustic Syndicate with Larry Keel Smilefest Pinnacle NC May 2010",
+          "artist": "-ted from Raleigh, NC, USA",
+          "license": "CC BY 2.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Acoustic_Syndicate_with_Larry_Keel_Smilefest_Pinnacle_NC_May_2010.jpg"
+        },
+        {
+          "title": "Matcha tea latte with rosetta latte art",
+          "artist": "Irvan Ary Maulana",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg"
+        },
+        {
+          "title": "Wiki Club SATI Open Mic 5 002",
+          "artist": "WarmaFiesta",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Wiki_Club_SATI_Open_Mic_5_002.png"
+        },
+        {
+          "title": "Caffè roasting",
+          "artist": "MarcoMotti123",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Caff%C3%A8_roasting.jpg"
+        },
+        {
+          "title": "Iced Mont Blanc & Terry's Iced Chocolate - T @ The Dials 2026-07-08",
+          "artist": "Andy Li",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Iced_Mont_Blanc_%26_Terry%27s_Iced_Chocolate_-_T_@_The_Dials_2026-07-08.jpg"
+        },
+        {
+          "title": "Flat white coffee at Sainsbury's, Chingford, London, England 4",
+          "artist": "Acabashi",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Flat_white_coffee_at_Sainsbury%27s,_Chingford,_London,_England_4.jpg"
+        },
+        {
+          "title": "Outdoor acoustic guitar performance (Unsplash)",
+          "artist": "Mariana Vusiatytska mariana_",
+          "license": "CC0",
+          "page": "https://commons.wikimedia.org/wiki/File:Outdoor_acoustic_guitar_performance_(Unsplash).jpg"
+        },
+        {
+          "title": "Donut Selection",
+          "artist": "Ivan Popov",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Donut_Selection.jpg"
+        },
+        {
+          "title": "Brownie IMG 001",
+          "artist": "Phadke09",
+          "license": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Brownie_IMG_001.jpg"
+        }
+      ]
+    }
+  </script>
+  <script src="../_engine/engine.js"></script>
+</body>
+</html>

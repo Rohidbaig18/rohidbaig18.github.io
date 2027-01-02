@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Book a cleaning, Galvan Housekeeper</title>
+<meta name="description" content="Sample booking page: choose the cleaning, the day and the place. The office is open Monday to Friday, 8 am to 5 pm.">
+<meta property="og:title" content="Sample website for Galvan Housekeeper, Roanoke">
+<meta property="og:description" content="A sample design by Rohid Baig, freelance web developer. Not the company’s official website.">
+<meta property="og:image" content="https://rohidbaig18.github.io/samples/galvan-housekeeper/img/preview.jpg">
+<meta property="og:url" content="https://rohidbaig18.github.io/samples/galvan-housekeeper/book.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 0h32v32H0z' fill='%230b3f47'/%3E%3Cpath d='M16 6 27 16v11H5V16z' fill='%23bfe24a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..600&amp;family=Gabarito:wght@600&amp;display=swap">
+<link rel="stylesheet" href="site.css?v=myabsjz2">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<p class="note">Sample design by Rohid Baig. This is not the company’s official website. <a href="mailto:rohidbaiggvl2000@gmail.com?subject=Galvan%20Housekeeper%20sample%20website">Email Rohid</a></p>
+<header class="top"><div class="wrap top__in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 30 15.500V29H2V15.500z" fill="var(--color-teal)"/><path d="M9 14h14v4H9zM14.500 18h3v8h-3z" fill="var(--color-lime)"/></svg>Galvan Housekeeper</a>
+  <nav aria-label="Main"><button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links"><li><a href="services.html">Services</a></li><li><a href="index.html#areas">Areas</a></li><li><a href="index.html#questions">Questions</a></li><li><a class="btn" href="book.html" aria-current="page">Book a cleaning</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<section class="page"><div class="wrap">
+  <div class="page__head"><h1>Book a cleaning</h1><p class="lead">Ask for a day here. The office calls you back to confirm it.</p></div>
+  <div class="book"><form data-book novalidate>
+    <fieldset><legend>What needs cleaning?</legend><div class="picks"><label><input type="radio" name="kind" value="Home cleaning" checked><span>Home cleaning</span></label><label><input type="radio" name="kind" value="Office cleaning"><span>Office cleaning</span></label><label><input type="radio" name="kind" value="Deep cleaning"><span>Deep cleaning</span></label><label><input type="radio" name="kind" value="Move-in or move-out cleaning"><span>Move-in or move-out cleaning</span></label></div></fieldset>
+    <fieldset><legend>How often?</legend><div class="picks picks--4"><label><input type="radio" name="often" value="Just once"><span>Just once</span></label><label><input type="radio" name="often" value="Every week"><span>Every week</span></label><label><input type="radio" name="often" value="Every two weeks" checked><span>Every two weeks</span></label><label><input type="radio" name="often" value="Every month"><span>Every month</span></label></div></fieldset>
+    <fieldset><legend>First visit</legend><div class="days" data-days></div></fieldset>
+    <fieldset><legend>Best time</legend><div class="picks"><label><input type="radio" name="time" value="Morning" checked><span>Morning</span></label><label><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label></div></fieldset>
+    <div class="field"><label for="area">Where is it?</label><select id="area" name="area"><option>Roanoke</option><option>Salem</option><option>Vinton</option><option>Hollins</option><option>Cave Spring</option><option>Daleville</option><option>Cloverdale</option><option>Bonsack</option><option>Blue Ridge</option></select></div>
+    <div class="pair"><div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name"></div><div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div></div>
+    <div><button class="btn" type="submit">Send request</button><p class="msg" data-msg role="status"></p></div>
+  </form>
+  <aside class="slip"><h2>What the office will see</h2><dl data-note></dl><p>Prefer to talk? <a href="tel:+15409158377">(540) 915-8377</a></p></aside></div>
+</div></section>
+
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="foot__in">
+    <div><h2>Rather talk to someone?</h2><a class="btn" href="tel:+15409158377">Call (540) 915-8377</a></div>
+    <div><h3>Office hours</h3><p>Monday to Friday, 8 am to 5 pm</p><p data-open></p></div>
+    <div><h3>Find the office</h3><address>5524 Williamson Rd #19<br>Roanoke, VA 24012<br><a href="tel:+15409158377">(540) 915-8377</a><br><a href="mailto:galvanhousekeeper@gmail.com">galvanhousekeeper@gmail.com</a></address></div>
+  </div>
+  <small>Room photographs are stand-ins from <a href="https://unsplash.com/license">Unsplash</a>, to be replaced with the company’s own. Company details from its website and Google listing, December 2026.</small>
+</div></footer>
+<script type="module" src="app/site.js?v=myabsjz2"></script>
+<script type="module" src="app/book.js?v=myabsjz2"></script>
+</body>
+</html>

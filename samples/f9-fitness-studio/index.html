@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Sample website for F9 Fitness Studio, by Rohid Baig</title>
+<meta name="description" content="A free sample design by freelance web developer Rohid Baig. Not the gym's official website.">
+<meta property="og:title" content="Sample website for F9 Fitness Studio"><meta property="og:description" content="A free sample design by Rohid Baig, freelance web developer. Not the official website."><meta property="og:image" content="https://rohidbaig18.github.io/samples/f9-fitness-studio/img/preview.jpg"><meta property="og:url" content="https://rohidbaig18.github.io/samples/f9-fitness-studio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%231c6b34'/%3E%3Crect x='4' y='3' width='32' height='30' rx='7' fill='%2349c46b'/%3E%3Ctext x='20' y='25' font-family='Arial' font-weight='800' font-size='17' text-anchor='middle' fill='%23082713'%3EF9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}img,svg{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:24px}
+section[id]{scroll-margin-top:70px}
+.ribbon{font-size:14px;line-height:1.4;padding:9px 20px;text-align:center}.ribbon a{font-weight:700;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;font-weight:700;text-decoration:none}
+header{position:sticky;top:0;z-index:20}.bar{display:flex;align-items:center;gap:26px;height:66px}
+.logo{margin-right:auto;text-decoration:none}.bar nav{display:flex;gap:24px;font-weight:500}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bar .btn{min-height:42px;padding-inline:18px}
+.open{display:flex;align-items:center;gap:10px;font-weight:650}.open i{width:12px;height:12px;border-radius:50%;background:#28b463;flex:none}.open.shut i{background:#ffb02e}
+label{font-weight:650;display:block;margin-bottom:4px}.f{width:100%;min-height:50px;padding:0 12px;background:#fff;color:#111}
+.err{font-size:.95rem;min-height:1.6em}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px}footer{padding:44px 0}footer a{text-underline-offset:3px}footer li{margin-top:7px;font-size:.93rem}footer summary{cursor:pointer}
+dialog{border:0;padding:0;max-width:440px;width:calc(100% - 32px);color:#111;background:#fff}dialog::backdrop{background:rgba(0,0,0,.65)}.dlg{padding:28px}.dlg h2{font-size:1.7rem}.dlg>p{margin-top:10px}
+.bub{margin:18px 0;background:#d8f5cf;padding:14px 16px;border-radius:12px 12px 2px 12px;white-space:pre-line}
+.plan li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;font-weight:700}.plan span{font-weight:450}
+@media(max-width:860px){.bar nav{display:none}.wrap{padding-inline:20px}footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--g:#49c46b;--g2:#1c6b34;--dk:#0c2a17;--b:#e6ecf1;--key:#fff;--line:#c4cfd8}
+body{background:var(--b);color:var(--dk);font:400 17px/1.6 Sora,system-ui,sans-serif}
+h1,h2{font-weight:750;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}h1{font-size:clamp(2.7rem,5.7vw,4.9rem)}h2{font-size:clamp(2rem,4.2vw,3.3rem)}h3{font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:4px;border-radius:10px}
+.ribbon{background:var(--dk);color:#e3efe7}.btn{background:var(--g2);color:#fff;border-radius:12px}.btn:hover{background:#14532a}
+header{background:var(--b)}.logo{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.03em;font-size:1.15rem}.logo b{background:var(--g);border-radius:8px;padding:5px 9px;box-shadow:0 4px 0 var(--g2)}
+.hero{padding:clamp(18px,3vw,36px) 0 clamp(48px,6vw,80px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:28px 56px;align-items:center}
+.hero .lead{margin-top:18px;max-width:40ch;font-size:1.1rem}.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:24px}
+.f9{justify-self:center;border:0;width:clamp(180px,22vw,268px);aspect-ratio:1/.94;border-radius:34px;background:var(--g);color:var(--dk);font-weight:800;font-size:clamp(4.4rem,8.4vw,7rem);letter-spacing:-.06em;line-height:1;box-shadow:inset 0 0 0 10px #62d582,0 24px 0 var(--g2);position:relative;transition:transform .09s,box-shadow .09s;margin-bottom:24px;touch-action:manipulation}
+.f9 small{display:block;font-size:1rem;letter-spacing:-.01em;font-weight:650;margin-top:8px}
+.f9:active,.f9.down{transform:translateY(17px);box-shadow:inset 0 0 0 10px #62d582,0 7px 0 var(--g2)}
+.keys{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:9px;margin-top:34px}
+.keys li{background:var(--key);border-radius:13px;box-shadow:0 6px 0 var(--line);padding:12px 11px 13px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;font-weight:650;font-size:.95rem;line-height:1.2;letter-spacing:-.02em;animation:k .26s calc(var(--i)*32ms) backwards}
+.keys span{font-weight:450;color:#4a6153;font-size:.86rem}.keys li.x{background:#d3f3dc;box-shadow:0 6px 0 #9fd6af}
+@keyframes k{from{transform:translateY(6px);box-shadow:0 0 0 var(--line);opacity:.25}}
+.tip{margin-top:22px;color:#3c5245}
+.gal{display:grid;grid-template-columns:1.62fr 1fr;grid-template-rows:repeat(2,clamp(190px,23vw,290px));gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:22px}.gal>img:first-child{grid-row:1/3}.gal div{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:14px;min-height:0}
+.cap{margin-top:14px;color:#3c5245}
+.hrs{padding:clamp(56px,7vw,104px) 0}.hrs .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:32px 72px;align-items:center}.hrs p{margin-top:14px;max-width:40ch}
+.slot{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}.slot div{background:#fff;border-radius:16px;box-shadow:0 7px 0 var(--line);padding:18px 20px}.slot b{display:block;font-size:1.25rem;letter-spacing:-.03em}.slot .w{grid-column:1/-1}
+.join{background:#fff;padding:clamp(56px,8vw,108px) 0}.join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.plan{margin-top:22px}.plan li{border-bottom:2px solid var(--b)}.plan span{color:#4a6153}
+form{display:grid;gap:14px;align-content:start;background:var(--b);border-radius:26px;padding:clamp(20px,3vw,36px)}.f{border:2px solid var(--line);border-radius:12px}.err{color:#a5231a}
+.find{background:var(--g);padding:clamp(52px,7vw,92px) 0}.find .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 80px}.find .btn{margin-top:24px;background:var(--dk)}dl{display:grid;gap:16px;align-content:start}dt{font-weight:700}
+footer{background:var(--dk);color:#c8d9ce}dialog{border-radius:24px}
+@media(max-width:960px){.keys{grid-template-columns:repeat(3,1fr)}.keys li{min-height:92px}}
+@media(max-width:860px){.hero .top,.hrs .wrap,.join .wrap,.find .wrap{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:1fr;grid-template-rows:250px 200px 170px}.gal>img:first-child{grid-row:auto}}
+</style></head><body>
+<p class="ribbon">Sample design by Rohid Baig for F9 Fitness Studio. This is not the gym's official website. <a href="https://wa.me/917416147720?text=Hi%20Rohid%2C%20I%20saw%20the%20sample%20website%20for%20F9%20Fitness%20Studio.">Message Rohid</a></p>
+<header><div class="wrap bar"><a class="logo" href="#top"><b>F9</b>Fitness Studio</a><nav aria-label="Main"><a href="#hours">Hours</a><a href="#join">Membership</a><a href="#find">Find us</a></nav><a class="btn" href="#join">Join</a></div></header>
+<main id="top"><section class="hero"><div class="wrap"><div class="top"><div><h1>Feeling slow? Press F9</h1><p class="lead">On a keyboard, F9 refreshes the sheet. Here it refreshes you. Press it for a new nine-minute workout, then come and do it with us.</p><div class="row"><a class="btn" href="#join">Ask about joining</a><div class="open"><i></i><span></span></div></div></div>
+<button class="f9" type="button" aria-label="F9: get a new nine-minute workout">F9<small>New workout</small></button></div><ol class="keys" aria-label="Your nine-minute workout"></ol><p class="tip" aria-live="polite"></p></div></section>
+<section aria-label="Training"><div class="wrap"><div class="gal"><img src="img/raise.webp" alt="Woman lifting dumbbells out to the sides in a gym"><img src="img/cardio.webp" loading="lazy" alt="Row of treadmills in front of weight machines"><div><img src="img/kettlebell.webp" loading="lazy" alt="Person holding a blue kettlebell with both hands"><img src="img/rack.webp" loading="lazy" alt="Close view of a rack of heavy dumbbells"></div></div><p class="cap">Sample photos. Pictures of your own studio go here.</p></div></section>
+<section class="hrs" id="hours"><div class="wrap"><div><h2>Two chances to train, six days a week</h2><p>Come before work or after it. On Sunday, the morning is yours.</p></div><div class="slot"><div>Mon to Sat, morning<b>5:30 to 11 am</b></div><div>Mon to Sat, evening<b>5 to 10 pm</b></div><div class="w">Sunday<b>5:30 to 11 am</b></div></div></div></section>
+<section class="join" id="join"><div class="wrap"><div><h2>Membership</h2><ul class="plan"><li>1 month <span>Your price goes here</span></li><li>3 months <span>Your price goes here</span></li><li>12 months <span>Your price goes here</span></li><li>Personal training <span>Your price goes here</span></li></ul></div><form novalidate><h3>Ask about joining</h3><div><label for="n">Your name</label><input class="f" id="n" autocomplete="off" aria-describedby="ne"><p class="err" id="ne"></p></div>
+<div><label for="g">Your goal</label><select class="f" id="g"><option>Build muscle</option><option>Lose weight</option><option>Get stronger</option><option>Start from zero</option></select></div>
+<div><label for="w">When would you train?</label><select class="f" id="w"><option>Early morning, 5:30 to 8 am</option><option>Morning, 8 to 11 am</option><option>Evening, 5 to 8 pm</option><option>Night, 8 to 10 pm</option></select></div><button class="btn">Send on WhatsApp</button></form></div></section>
+<section class="find" id="find"><div class="wrap"><div><h2>4.9 stars from 277 Google reviews</h2><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=F9+Fitness+Studio+Kukatpally+Hyderabad">Get directions</a></div><dl><div><dt>Address</dt><dd>Plot no 15, HIG, beside HUDA Park, KPHB 5th Phase, Kukatpally, Hyderabad 500085</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+919966699746">+91 99666 99746</a></dd></div></dl></div></section></main>
+<footer><div class="wrap"><p>Sample design by <a href="https://rohidbaig18.github.io/">Rohid Baig</a>, made to show F9 Fitness Studio what its website could look like. The gym has not ordered or approved it. Address, hours, phone and rating come from its Google listing on 23 December 2026. Photos are stock pictures, not the gym itself. To have this page removed, message Rohid.</p><details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Fitness_model_shoulder_exercise_weight_training_(32438477700).jpg">Fitness model shoulder exercise weight training (32438477700)</a> by ThoroughlyReviewed, CC BY 2.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:An_attractive_muscular_athlete.jpg">An attractive muscular athlete</a> by Shixart1985, CC BY 2.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:FitNationInterior.jpg">FitNationInterior</a> by This work was created by Jesse Balay., CC BY-SA 4.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:A_close-up_view_of_a_set_of_heavy_dumbbells.jpg">A close-up view of a set of heavy dumbbells</a> by Shixart1985, CC BY 2.0. Resized.</li></ul></details></div></footer>
+<dialog aria-labelledby="dt"><div class="dlg"><h2 id="dt">This is what you would receive</h2><p>On the real website this opens in WhatsApp, addressed to the gym. This is a sample, so nothing was sent.</p><div class="bub"></div><button class="btn">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+/* opening hours, India time: [open, close] in hours for each day, Sunday first */
+const H=[[[5.5, 11]], [[5.5, 11], [17, 22]], [[5.5, 11], [17, 22]], [[5.5, 11], [17, 22]], [[5.5, 11], [17, 22]], [[5.5, 11], [17, 22]], [[5.5, 11], [17, 22]]],say=h=>`${((Math.floor(h)+11)%12)+1}${h%1?':30':''} ${h<12?'am':'pm'}`;
+{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),t=d.getHours()+d.getMinutes()/60,w=d.getDay(),now=H[w].find(r=>t>=r[0]&&t<r[1]),next=H[w].find(r=>t<r[0]);
+$('.open').classList.toggle('shut',!now);$('.open span').textContent=now?`Open now, until ${say(now[1])}`:next?`Closed now, opens at ${say(next[0])} today`:`Closed now, opens at ${say(H[(w+1)%7][0][0])} tomorrow`}
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),m=n.value.trim()?'':'Enter your name.';n.setAttribute('aria-invalid',!!m);$('#ne').textContent=m;if(m)return n.focus();
+$('.bub').textContent=`Hi, I want to join F9 Fitness Studio.\nName: ${n.value.trim()}\nGoal: ${$('#g').value}\nTime: ${$('#w').value}`;$('dialog').showModal()});
+$('dialog .btn').onclick=()=>$('dialog').close();
+const W=['March on the spot','Arm circles','Hip circles','Step touch'],X=['Squats','Push-ups','Lunges','Plank','Glute bridge','Mountain climbers','Dead bug','Calf raises','Side plank','High knees','Chair dips','Superman hold'],C=['Forward fold','Chest stretch','Quad stretch'];
+const mix=a=>a.map(v=>[Math.random(),v]).sort((p,q)=>p[0]-q[0]).map(v=>v[1]);let n=0,prev='';
+function press(){let s;do{s=[...mix(W).slice(0,2),...mix(X).slice(0,6),mix(C)[0]]}while(s.join()===prev);prev=s.join();
+ $('.keys').innerHTML=s.map((m,i)=>`<li style="--i:${i}" class="${i<2||i===8?'x':''}"><span>Minute ${i+1}</span>${m}</li>`).join('');
+ $('.tip').textContent=(n++?'New workout ready. ':'')+'One minute each. Green keys are the warm-up and the stretch. Go gently, and stop if something hurts.'}
+const key=$('.f9');key.onclick=press;
+addEventListener('keydown',e=>{if(e.key==='F9'){e.preventDefault();key.classList.add('down');if(!e.repeat)press()}});addEventListener('keyup',e=>{if(e.key==='F9')key.classList.remove('down')});press();
+</script></body></html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Book a visit, SPS Dental Clinic</title>
+<meta name="description" content="Sample booking page: choose a day and part of the day, and ask on WhatsApp.">
+<meta property="og:title" content="Sample website for SPS Dental Clinic">
+<meta property="og:description" content="A sample design by Rohid Baig, freelance web developer. Not the clinic's official website.">
+<meta property="og:image" content="https://rohidbaig18.github.io/samples/sps-dental/img/preview.jpg">
+<meta property="og:url" content="https://rohidbaig18.github.io/samples/sps-dental/book.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23f28a1c'/%3E%3Cpath d='M9 18Q20 36 31 18Z' fill='%23fffaf3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body data-handbuilt class="">
+<a class="skip" href="#main">Skip to content</a>
+<p class="ribbon">Sample design by Rohid Baig for SPS Dental Clinic. This is not the clinic’s official website. <a href="https://wa.me/917416147720?text=Hi%20Rohid%2C%20I%20saw%20the%20sample%20website%20for%20SPS%20Dental%20Clinic.">Message Rohid</a></p>
+<header class="top"><div class="container top__in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 3Q20 40 38 3Q20 14 2 3Z"/></svg>SPS Dental Clinic</a>
+  <nav aria-label="Main"><button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul id="links"><li><a href="treatments.html">Treatments</a></li><li><a href="find-us.html">Find us</a></li><li><a href="book.html" aria-current="page">Book a visit</a></li></ul></nav>
+</div></header>
+<main id="main">
+
+<section class="book"><div class="container book__in"><h1>When can you come?</h1>
+  <form data-book novalidate>
+    <fieldset><legend>Day</legend><div class="days" data-days></div></fieldset>
+    <fieldset><legend>Part of the day</legend><div class="parts" data-parts></div></fieldset>
+    <div class="two"><div><label for="nm">Your name</label><input id="nm" name="nm" autocomplete="name" aria-describedby="nm-h"><p class="help" id="nm-h" aria-live="polite"></p></div>
+    <div><label for="for">What is it for?</label><select id="for" name="for"><option>Straightening</option><option>Implants</option><option>Whitening</option><option>Cosmetic work</option><option>Check-ups and pain</option><option>Something else</option></select></div></div>
+    <noscript><p>Please call <a href="tel:+918919199485">+91 89191 99485</a> to book.</p></noscript>
+  </form>
+  <aside><h2>Your message</h2><p class="msg" data-msg aria-live="polite"></p><button class="btn" type="button" data-send>Send on WhatsApp</button><p class="help" data-done aria-live="polite"></p></aside>
+</div></section>
+<section class="soon"><div class="container soon__in"><h2>In pain today? Call instead.</h2><p class="soon__tel"><a href="tel:+918919199485">+91 89191 99485</a></p><table class="hours"><caption class="vh">Opening hours</caption><tbody><tr data-day="1"><th scope="row">Monday</th><td>10 am to 8:30 pm</td></tr><tr data-day="2"><th scope="row">Tuesday</th><td>10 am to 8:30 pm</td></tr><tr data-day="3"><th scope="row">Wednesday</th><td>10 am to 8:30 pm</td></tr><tr data-day="4"><th scope="row">Thursday</th><td>10 am to 8:30 pm</td></tr><tr data-day="5"><th scope="row">Friday</th><td>10 am to 8:30 pm</td></tr><tr data-day="6"><th scope="row">Saturday</th><td>10 am to 8:30 pm</td></tr><tr data-day="0"><th scope="row">Sunday</th><td>10 am to 1 pm</td></tr></tbody></table></div></section>
+
+</main>
+<footer class="foot"><div class="container foot__in">
+  <p class="foot__name">SPS Dental Clinic, MVP Colony</p>
+  <address>2nd floor, Plot 35, near SBI park<br>Ushodaya Center, MVP Colony<br>Visakhapatnam 530017</address>
+  <p>Monday to Saturday, 10 am to 8:30 pm<br>Sunday, 10 am to 1 pm<br><a href="tel:+918919199485">+91 89191 99485</a></p>
+  <p class="foot__note">Sample website, built by Rohid Baig to show what this clinic’s site could be. Address, hours, phone, rating and services are from the clinic’s Google listing on 27 December 2026. The photographs are stand-ins from <a href="https://unsplash.com/">Unsplash</a> and do not show this clinic, its staff or its patients.</p>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

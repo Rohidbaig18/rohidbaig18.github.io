@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Sample website for 300 The Gym, by Rohid Baig</title>
+<meta name="description" content="A free sample design by freelance web developer Rohid Baig. Not the gym's official website.">
+<meta property="og:title" content="Sample website for 300 The Gym"><meta property="og:description" content="A free sample design by Rohid Baig, freelance web developer. Not the official website."><meta property="og:image" content="https://rohidbaig18.github.io/samples/300-the-gym/img/preview.jpg"><meta property="og:url" content="https://rohidbaig18.github.io/samples/300-the-gym/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23b3131f'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='20' r='5'/%3E%3Ccircle cx='20' cy='20' r='5'/%3E%3Ccircle cx='30' cy='20' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}img,svg{display:block;max-width:100%}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+.wrap{width:100%;max-width:1220px;margin-inline:auto;padding-inline:24px}
+section[id]{scroll-margin-top:70px}
+.ribbon{font-size:14px;line-height:1.4;padding:9px 20px;text-align:center}.ribbon a{font-weight:700;text-underline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;font-weight:700;text-decoration:none}
+header{position:sticky;top:0;z-index:20}.bar{display:flex;align-items:center;gap:26px;height:66px}
+.logo{margin-right:auto;text-decoration:none}.bar nav{display:flex;gap:24px;font-weight:500}.bar nav a{text-decoration:none}.bar nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.bar .btn{min-height:42px;padding-inline:18px}
+.open{display:flex;align-items:center;gap:10px;font-weight:650}.open i{width:12px;height:12px;border-radius:50%;background:#28b463;flex:none}.open.shut i{background:#ffb02e}
+label{font-weight:650;display:block;margin-bottom:4px}.f{width:100%;min-height:50px;padding:0 12px;background:#fff;color:#111}
+.err{font-size:.95rem;min-height:1.6em}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:24px 60px}footer{padding:44px 0}footer a{text-underline-offset:3px}footer li{margin-top:7px;font-size:.93rem}footer summary{cursor:pointer}
+dialog{border:0;padding:0;max-width:440px;width:calc(100% - 32px);color:#111;background:#fff}dialog::backdrop{background:rgba(0,0,0,.65)}.dlg{padding:28px}.dlg h2{font-size:1.7rem}.dlg>p{margin-top:10px}
+.bub{margin:18px 0;background:#d8f5cf;padding:14px 16px;border-radius:12px 12px 2px 12px;white-space:pre-line}
+.plan li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;font-weight:700}.plan span{font-weight:450}
+@media(max-width:860px){.bar nav{display:none}.wrap{padding-inline:20px}footer .wrap{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{--r:#b3131f;--d:#3a070c;--p:#f3e9ea;--ink:#210508}
+body{background:#fff;color:var(--ink);font:450 17px/1.55 Archivo,system-ui,sans-serif}
+h1,h2{font-stretch:125%;font-weight:900;letter-spacing:-.035em;line-height:.95;text-wrap:balance}h2{font-size:clamp(1.9rem,4.3vw,3.5rem)}h3{font-stretch:112%;font-weight:800;font-size:1.25rem}
+:focus-visible{outline:3px solid #1356c4;outline-offset:3px}
+.ribbon{background:var(--p)}.btn{background:var(--r);color:#fff}.btn:hover{background:#8f0d17}
+header{background:var(--d);color:#fff}.logo{font-stretch:125%;font-weight:900;font-size:1.3rem;letter-spacing:-.03em}
+.hero{position:relative;background:var(--d);color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(40,4,9,.93) 4%,rgba(40,4,9,.42) 62%,rgba(40,4,9,.2))}
+.hero .wrap{position:relative;z-index:1;min-height:min(680px,calc(100vh - 106px));display:flex;flex-direction:column;justify-content:flex-end;padding-block:40px 48px}
+h1 b{display:block;font-weight:900;font-size:clamp(7rem,27vw,21rem);line-height:.74;letter-spacing:-.07em;margin-left:-.04em}
+h1 span{display:block;font-size:clamp(1.7rem,4.4vw,3.5rem);margin-top:.55em}
+.hero .row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:26px}
+.reps{background:var(--r);color:#fff;padding:clamp(56px,7vw,100px) 0}
+.reps .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:36px clamp(32px,5vw,76px);align-items:start}
+.reps .lead{margin-top:14px;max-width:42ch}
+.lv{display:flex;gap:8px;margin:24px 0 20px}.lv button{flex:1;min-height:48px;border:2px solid #fff;background:none;font-weight:750}.lv button[aria-pressed=true]{background:#fff;color:var(--r)}
+.mv{display:grid;gap:8px}.mv button{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:0 16px;border:0;background:#8f0d17;font-weight:700;text-align:left}.mv button:hover:not(:disabled){background:#760913}.mv button:disabled{background:#fff;color:var(--r);cursor:default}
+.mv span{font-weight:500;font-variant-numeric:tabular-nums}
+.reps :focus-visible{outline-color:#fff}
+.dots svg{width:100%;height:auto}.dots circle{fill:#8f0d17;transition:fill .18s}.dots circle.on{fill:#fff}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}.tot b{font-stretch:125%;font-weight:900;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.04em}.tot button{background:none;border:0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+.hrs{padding:clamp(56px,7vw,104px) 0}.hrs p{margin-top:12px;max-width:50ch}
+.day{display:grid;grid-template-columns:130px 1fr;gap:16px;align-items:center;margin-top:18px}.day strong{font-weight:750}
+.track{position:relative;height:58px;background:var(--p)}.track i{position:absolute;top:0;bottom:0;background:var(--r);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;white-space:nowrap;font-size:1rem}
+.pics{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0}.pics img{width:100%;height:clamp(300px,40vw,540px);object-fit:cover}.cap{padding:14px 24px 0;max-width:1220px;margin:auto}
+.join{padding:clamp(56px,8vw,108px) 0}.join .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px)}
+.plan{margin-top:24px;border-top:4px solid var(--r)}.plan li{border-bottom:1px solid #d9c3c5}.plan span{color:#6d4a4e}
+form{background:var(--p);padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:start}.f{border:0;border-bottom:3px solid var(--r);border-radius:0}.err{color:#a5111c}
+.find{background:var(--d);color:#fff;padding:clamp(52px,7vw,92px) 0}.find .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:32px 80px}.find .btn{margin-top:24px}dl{display:grid;gap:16px;align-content:start}dt{font-weight:750}
+footer{background:#210508;color:#dcc6c8}
+@media(max-width:860px){.reps .wrap,.join .wrap,.find .wrap{grid-template-columns:minmax(0,1fr)}.hero .wrap{min-height:560px}.pics{grid-template-columns:1fr 1fr}.pics img{height:240px}.pics img:first-child{grid-column:1/-1}.day{grid-template-columns:1fr;gap:6px}.track i{font-size:.78rem}}
+</style></head><body>
+<p class="ribbon">Sample design by Rohid Baig for 300 The Gym. This is not the gym's official website. <a href="https://wa.me/917416147720?text=Hi%20Rohid%2C%20I%20saw%20the%20sample%20website%20for%20300%20The%20Gym.">Message Rohid</a></p>
+<header><div class="wrap bar"><a class="logo" href="#top">300 The Gym</a><nav aria-label="Main"><a href="#reps">The 300</a><a href="#hours">Hours</a><a href="#join">Membership</a><a href="#find">Find us</a></nav><a class="btn" href="#join">Join</a></div></header>
+<main id="top"><section class="hero"><img src="img/machines.webp" alt="Row of red weight machines in a gym with blue light"><div class="wrap"><h1><b>300</b><span>One rep at a time, in KPHB</span></h1><div class="row"><a class="btn" href="#join">Ask about joining</a><div class="open"><i></i><span></span></div></div></div></section>
+<section class="reps" id="reps"><div class="wrap"><div><h2>Can you do the 300?</h2><p class="lead">Six moves, 50 reps each. Tap a move each time you finish 25. New to training? Start with 100, and stop if something hurts.</p><div class="lv" role="group" aria-label="How many reps"></div><div class="mv"></div></div>
+<div class="dots"><svg viewBox="0 0 600 450" role="img" aria-label="One dot for every rep"></svg><div class="tot"><b aria-live="polite"></b><button type="button">Start again</button></div></div></div></section>
+<section class="hrs" id="hours"><div class="wrap"><h2>Before work or after it</h2><p>We close in the late morning and open again at 4:30 pm.</p>
+<div class="day"><strong>Monday to Saturday</strong><div class="track"><i style="left:0;width:36.36%">5 to 11 am</i><i style="left:69.7%;width:30.3%">4:30 to 9:30 pm</i></div></div><div class="day"><strong>Sunday</strong><div class="track"><i style="left:0;width:30.3%">5 to 10 am</i></div></div></div></section>
+<section aria-label="Training"><div class="pics"><img loading="lazy" src="img/back.webp" alt="Person training on a bench, seen from behind"><img loading="lazy" src="img/plate.webp" alt="Hand gripping a loaded barbell"><img loading="lazy" src="img/dumbbell.webp" alt="Hand holding a dumbbell"></div><p class="cap">Sample photos. Pictures of your own gym go here.</p></section>
+<section class="join" id="join"><div class="wrap"><div><h2>Membership</h2><ul class="plan"><li>1 month <span>Your price goes here</span></li><li>3 months <span>Your price goes here</span></li><li>12 months <span>Your price goes here</span></li><li>Personal training <span>Your price goes here</span></li></ul></div><form novalidate><h3>Ask about joining</h3><div><label for="n">Your name</label><input class="f" id="n" autocomplete="off" aria-describedby="ne"><p class="err" id="ne"></p></div>
+<div><label for="g">Your goal</label><select class="f" id="g"><option>Build muscle</option><option>Lose weight</option><option>Get stronger</option><option>Start from zero</option></select></div>
+<div><label for="w">When would you train?</label><select class="f" id="w"><option>Early morning, 5 to 8 am</option><option>Morning, 8 to 11 am</option><option>Evening, 4:30 to 7 pm</option><option>Late evening, 7 to 9:30 pm</option></select></div><button class="btn">Send on WhatsApp</button></form></div></section>
+<section class="find" id="find"><div class="wrap"><div><h2>4.8 stars from 601 Google reviews</h2><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=300+The+Gym+Kukatpally+Hyderabad">Get directions</a></div><dl><div><dt>Address</dt><dd>Third Phase, Plot No. 20/6, JNTU Rd, KPHB Phase 3, Kukatpally, Hyderabad 500072</dd></div><div><dt>Phone and WhatsApp</dt><dd><a href="tel:+918008695656">+91 80086 95656</a></dd></div></dl></div></section></main>
+<footer><div class="wrap"><p>Sample design by <a href="https://rohidbaig18.github.io/">Rohid Baig</a>, made to show 300 The Gym what its website could look like. The gym has not ordered or approved it. Address, hours, phone and rating come from its Google listing on 23 December 2026. Photos are stock pictures, not the gym itself. To have this page removed, message Rohid.</p><details><summary>Photo credits</summary><ul><li><a href="https://commons.wikimedia.org/wiki/File:Free_weight.jpg">Free weight</a> by Cobragym1, CC BY-SA 3.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:Back_view_of_young_and_attractive_man_doing_leg_with_machine_in_gym.jpg">Back view of young and attractive man doing leg with machine in gym</a> by Nenad Stojkovic, CC BY 2.0. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:136_Memorial_Workout-_EOD_remembers_fallen_(5890358).jpg">136 Memorial Workout- EOD remembers fallen (5890358)</a> by U.S. Air Force photo by Staff Sgt. Kirby Turbak, Public domain. Resized.</li><li><a href="https://commons.wikimedia.org/wiki/File:Close-up_Hand_holding_dumbbell_in_gym.jpg">Close-up Hand holding dumbbell in gym</a> by Nenad Stojkovic, CC BY 2.0. Resized.</li></ul></details></div></footer>
+<dialog aria-labelledby="dt"><div class="dlg"><h2 id="dt">This is what you would receive</h2><p>On the real website this opens in WhatsApp, addressed to the gym. This is a sample, so nothing was sent.</p><div class="bub"></div><button class="btn">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s);
+/* opening hours, India time: [open, close] in hours for each day, Sunday first */
+const H=[[[5, 10]], [[5, 11], [16.5, 21.5]], [[5, 11], [16.5, 21.5]], [[5, 11], [16.5, 21.5]], [[5, 11], [16.5, 21.5]], [[5, 11], [16.5, 21.5]], [[5, 11], [16.5, 21.5]]],say=h=>`${((Math.floor(h)+11)%12)+1}${h%1?':30':''} ${h<12?'am':'pm'}`;
+{const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'})),t=d.getHours()+d.getMinutes()/60,w=d.getDay(),now=H[w].find(r=>t>=r[0]&&t<r[1]),next=H[w].find(r=>t<r[0]);
+$('.open').classList.toggle('shut',!now);$('.open span').textContent=now?`Open now, until ${say(now[1])}`:next?`Closed now, opens at ${say(next[0])} today`:`Closed now, opens at ${say(H[(w+1)%7][0][0])} tomorrow`}
+$('form').addEventListener('submit',e=>{e.preventDefault();const n=$('#n'),m=n.value.trim()?'':'Enter your name.';n.setAttribute('aria-invalid',!!m);$('#ne').textContent=m;if(m)return n.focus();
+$('.bub').textContent=`Hi, I want to join 300 The Gym.\nName: ${n.value.trim()}\nGoal: ${$('#g').value}\nTime: ${$('#w').value}`;$('dialog').showModal()});
+$('dialog .btn').onclick=()=>$('dialog').close();
+const M=['Squats','Push-ups','Lunges','Rows','Kettlebell swings','Sit-ups'];let goal=300,done=[];
+const G={100:[4,25],200:[4,50],300:[6,50]};
+[100,200,300].forEach(g=>{const b=document.createElement('button');b.type='button';b.textContent=g+' reps';b.dataset.g=g;b.onclick=()=>start(g);$('.lv').append(b)});
+function start(g){goal=g;const [m,r]=G[g];done=Array(m).fill(0);document.querySelectorAll('.lv button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.g===g));
+ const col=20,row=g/col,R=g===300?10.5:11.5;$('.dots svg').innerHTML=Array.from({length:g},(_,i)=>`<circle cx="${15+(i%col)*30}" cy="${15+Math.floor(i/col)*30}" r="${R}"/>`).join('');$('.dots svg').setAttribute('viewBox',`0 0 600 ${row*30}`);
+ $('.lead').textContent=`${m===6?'Six':'Four'} moves, ${r} reps each. Tap a move each time you finish 25. New to training? Start with 100, and stop if something hurts.`;
+ $('.mv').innerHTML='';done.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.onclick=()=>{done[i]+=25;show()};$('.mv').append(b)});show()}
+function show(){const r=G[goal][1],t=done.reduce((a,b)=>a+b,0);[...$('.mv').children].forEach((b,i)=>{b.innerHTML=`${M[i]} <span>${done[i]>=r?'Done':done[i]+' of '+r}</span>`;b.disabled=done[i]>=r});
+ document.querySelectorAll('.dots circle').forEach((c,i)=>{c.classList.toggle('on',i<t)});$('.tot b').textContent=t>=goal?`All ${goal} done`:`${t} of ${goal}`}
+$('.tot button').onclick=()=>start(goal);start(300);
+</script></body></html>
